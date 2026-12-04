@@ -11,7 +11,7 @@ def test_pipeline_produces_edges_with_source_url():
     mistral = FakeMistral([{"person": "Ong", "from_venue": "Betelnut", "to_venue": None,
                             "role": "exec chef", "date": None,
                             "evidence": "leaves Betelnut", "confidence": "high"}])
-    out = run_pipeline(["https://x.com/a"], fetch=fetch, extract=mistral.chat_parse, fetch_batch=True)
+    out = run_pipeline(["https://x.com/a"], fetch=fetch, extract=mistral.chat_parse)
     assert len(out) == 1
     assert out[0]["source_url"] == "https://x.com/a"
 
