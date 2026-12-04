@@ -3,23 +3,23 @@
 Read the sections touching your change before you edit. Every item here
 has already bitten this repo once.
 
-## The twins
+## The shared core
 
-- Every server change lands in BOTH `ui/server.py` and
-  `vercel-app/api/search.py`, then `vercel-app/build.sh`, then
-  `tests/test_twin_parity.py`. Change one twin and you ship a bug to
-  exactly one runtime. Historical drift: prod returned `source_image`
-  while the local twin lacked it.
+- Server logic is implemented once, in `src/dossier.py`. `ui/server.py`
+  and `vercel-app/api/search.py` are thin adapters that call
+  `dossier.dispatch()`; `tests/test_shared_core.py` fails if either
+  adapter grows a copied dossier function. Historical drift this rule
+  prevents: prod returned `source_image` while the local server lacked it.
 - `vercel-app/api/` layout trap: root-level globs like `vercel-app/*.py`
   miss `vercel-app/api/search.py`.
 - Vercel's filesystem is read-only. `build.sh` must copy EVERY ui/ asset
   the pages reference — the landing page's stats block once drifted
   because an asset didn't make the bundle.
 - Facet params arrive plus-encoded: decode with `unquote_plus`, not
-  `unquote` (the local twin once silently dropped plus-encoded facet
+  `unquote` (the local adapter once silently dropped plus-encoded facet
   params).
-- Allowed divergences between the twins are documented inside
-  tests/test_twin_parity.py. If you need a new one, add it there.
+- Adapters may diverge only in plumbing (routing, static serving,
+  environment). Anything else belongs in `src/dossier.py`.
 
 ## Elasticsearch
 
@@ -75,8 +75,8 @@ merged; collectives don't resolve.
   piped values (especially secrets) come out corrupted. Pipe via Python
   `subprocess.run(input=...)` instead.
 - Never print `.env` / `vercel-app/.env.local` contents.
-- The dirty working tree (~110 modified tracked files, ~370 untracked
-  ui/venue-images/*, modified data_venue_images.json) is deliberate.
+- The dirty working tree (untracked `ui/venue-images/*` photo cache,
+  possible uncommitted `crawl/venue_images.json` edits) is deliberate.
   Don't clean, revert, or "tidy" it.
 - `tests/test_timeline.py` needs bun (fallback deno -> node) or its
   behavioral tests SILENTLY SKIP while source-shape checks still pass —

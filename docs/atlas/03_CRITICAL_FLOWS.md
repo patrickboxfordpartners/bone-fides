@@ -48,7 +48,7 @@ the same facet gates (an earlier bug pulled ungated edges in).
 `POST /api/tip` (singular). Honeypot filled = accepted, never stored.
 `allow_request` bucket "tips", 5/hour/IP. Size caps on every field. Doc
 goes to ES index `bone-fides-tips` with status "open". Triage is manual:
-`src/review_tips.py` lists open tips and marks resolved/rejected/ingested.
+`scripts/review_tips.py` lists open tips and marks resolved/rejected/ingested.
 No auto-ingest ever — the inbox exists to protect the citation gate.
 
 ## 5. Venue photo discovery

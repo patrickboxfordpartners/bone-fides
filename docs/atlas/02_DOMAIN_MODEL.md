@@ -84,7 +84,7 @@ wrong detail / add a move / add a source. Source URL required for
 add-a-move and add-a-source; note <= 500 chars. Honeypot field: filled
 means silently accepted and dropped. Rate limit: `allow_request` bucket
 "tips", 5/hour/IP. Stored in ES index `bone-fides-tips`. Tips are NEVER
-auto-ingested; triage is manual via `src/review_tips.py` (list open,
+auto-ingested; triage is manual via `scripts/review_tips.py` (list open,
 mark resolved/rejected/ingested).
 
 ## Sources and pedigree
