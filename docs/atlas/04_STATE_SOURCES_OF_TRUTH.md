@@ -42,13 +42,14 @@ Edge mapping notes:
 
 ## Scrape-run state (NOT product state)
 
-- `data_chron_urls.json` (~3.5MB) — planned Chronicle URLs (from
+- `crawl/chron_urls.json` (~3.5MB) — planned Chronicle URLs (from
   plan_chron)
-- `data_seen_urls.json` (~760KB) — the processed-URLs ledger
-- `data_eater_urls.json` (~721KB) — planned Eater URLs
-- `data_venue_images.json` (~781KB) — photo backfill registry; currently
-  modified in the working tree — deliberate, leave it alone
-- `data_source_images.json` (~502KB) — source-article image registry
+- `crawl/seen_urls.json` (~760KB) — the processed-URLs ledger
+- `crawl/eater_urls.json` (~721KB) — planned Eater URLs
+- `crawl/venue_images.json` — the photo registry `src/venue_images.py`
+  resolves and `scripts/publish_venue_images.py` repoints at Blob URLs;
+  working-tree edits to it are deliberate, leave them alone
+- `crawl/source_images.json` (~502KB) — source-article image registry
 
 ## Photos
 

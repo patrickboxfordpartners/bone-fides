@@ -8,6 +8,7 @@
 ## Changes by Category
 
 ### Other
+- A changelog cannot contain the commit that carries it, so the drift gate checks the repo map only
 - Regenerate the atlas so the record matches the repo it describes
 - A malformed row drops out of the record instead of breaking the load
 - The gauges go on the record before anything else moves
@@ -27,4 +28,3 @@
 - Show verified Resy/OpenTable/Tock booking buttons on the map (onto main) (#20)
 - Clean up bone-fides: one shared API core, sorted repo, photos in Vercel Blob (#18)
 - A clause conjunction separates the verb from a later service line
-- A service line only closes one offering when it is the verb's object

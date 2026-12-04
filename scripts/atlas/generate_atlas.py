@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import posixpath
 import subprocess
 import sys
 from collections import Counter
@@ -24,7 +25,9 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 ATLAS_DIR = REPO_ROOT / "docs" / "atlas"
-REPO_NAME = REPO_ROOT.name
+# Fixed repository name, not the checkout folder: a clone under any other
+# directory must produce the identical map.
+REPO_NAME = "bone-fides"
 
 # ============================================================================
 # CONFIGURATION — Customize this section for your repository
@@ -142,6 +145,30 @@ def _is_ignored(path: Path) -> bool:
     return any(part in IGNORE_NAMES for part in path.relative_to(REPO_ROOT).parts)
 
 
+def tracked_files() -> list[str]:
+    """Tracked paths from the git index.
+
+    The map must be a function of committed state, so gitignored or
+    local-only files (data snapshots, crawl runs, the photo cache) can
+    never change it. Stage new files to include them; --write names any
+    it saw and left out.
+    """
+    result = subprocess.run(
+        ["git", "ls-files", "-z"],
+        capture_output=True, text=True, cwd=REPO_ROOT, check=True,
+    )
+    return [rel for rel in result.stdout.split("\0") if rel]
+
+
+def untracked_notables() -> list[str]:
+    """Local files the map intentionally omits: untracked and not ignored."""
+    result = subprocess.run(
+        ["git", "ls-files", "--others", "--exclude-standard", "-z"],
+        capture_output=True, text=True, cwd=REPO_ROOT, check=True,
+    )
+    return [rel for rel in result.stdout.split("\0") if rel and not _is_ignored(REPO_ROOT / rel)]
+
+
 # ---------------------------------------------------------------------------
 # Directory tree generation
 # ---------------------------------------------------------------------------
@@ -158,42 +185,49 @@ def _collect_root_files() -> list[str]:
         "Vagrantfile", "Jenkinsfile", "LICENSE", "LICENCE",
     }
     files = []
-    try:
-        for entry in sorted(REPO_ROOT.iterdir(), key=lambda p: p.name.lower()):
-            if not entry.is_file() or entry.name in IGNORE_NAMES:
-                continue
-            if entry.name.startswith("."):
-                continue
-            if entry.suffix in notable_extensions or entry.name in notable_names:
-                files.append(entry.name)
-    except PermissionError:
-        pass
-    return files
+    for rel in tracked_files():
+        path = Path(rel)
+        if len(path.parts) != 1:
+            continue  # root level only
+        if path.name in IGNORE_NAMES or path.name.startswith("."):
+            continue
+        if path.suffix in notable_extensions or path.name in notable_names:
+            files.append(path.name)
+    return sorted(files, key=str.lower)
 
 
-def generate_tree(root: Path, prefix: str = "", depth: int = 0) -> list[str]:
-    """Generate a directory tree up to MAX_TREE_DEPTH levels."""
-    if depth > MAX_TREE_DEPTH:
-        return []
+def generate_tree() -> list[str]:
+    """Generate a directory tree up to MAX_TREE_DEPTH levels, from the
+    tracked file set. Directories that hold no tracked files never
+    appear, so local-only data or cache directories cannot change the map.
+    """
+    dirs: set[str] = set()
+    for rel in tracked_files():
+        parent = posixpath.dirname(rel)
+        while parent:
+            dirs.add(parent)
+            parent = posixpath.dirname(parent)
 
-    lines = []
-    try:
-        entries = sorted(root.iterdir(), key=lambda p: (not p.is_dir(), p.name.lower()))
-    except PermissionError:
-        return []
+    def level(rel: str, line_prefix: str, depth: int) -> list[str]:
+        if depth > MAX_TREE_DEPTH:
+            return []
+        prefix = rel + "/" if rel else ""
+        children = sorted(
+            {d[len(prefix):].split("/")[0] for d in dirs if d.startswith(prefix)},
+            key=str.lower,
+        )
+        lines = []
+        for i, name in enumerate(children):
+            is_last = i == len(children) - 1
+            connector = "└── " if is_last else "├── "
+            annotation = TREE_ANNOTATIONS.get(name)
+            suffix = f"  # {annotation}" if annotation else ""
+            lines.append(f"{line_prefix}{connector}{name}/{suffix}")
+            extension = "    " if is_last else "│   "
+            lines.extend(level(prefix + name, line_prefix + extension, depth + 1))
+        return lines
 
-    dirs = [e for e in entries if e.is_dir() and e.name not in IGNORE_NAMES]
-
-    for i, entry in enumerate(dirs):
-        is_last = i == len(dirs) - 1
-        connector = "└── " if is_last else "├── "
-        annotation = TREE_ANNOTATIONS.get(entry.name)
-        suffix = f"  # {annotation}" if annotation else ""
-        lines.append(f"{prefix}{connector}{entry.name}/{suffix}")
-        extension = "    " if is_last else "│   "
-        lines.extend(generate_tree(entry, prefix + extension, depth + 1))
-
-    return lines
+    return level("", "", 0)
 
 
 # ---------------------------------------------------------------------------
@@ -307,15 +341,20 @@ def find_entrypoints() -> list[tuple[str, str]]:
 # ---------------------------------------------------------------------------
 
 def file_stats() -> dict[str, int]:
-    """Count files by extension (includes extensionless files like Dockerfile)."""
+    """Count tracked files by extension (includes extensionless files like
+    Dockerfile). Ties are broken alphabetically so the ranking is stable
+    across machines; filesystem traversal order must never leak into the map.
+    """
     counts: Counter = Counter()
-    for path in REPO_ROOT.rglob("*"):
-        if not path.is_file() or _is_ignored(path):
+    for rel in tracked_files():
+        path = Path(rel)
+        if _is_ignored(REPO_ROOT / path):
             continue
         ext = path.suffix if path.suffix else f"(no ext: {path.name})"
         counts[ext] += 1
+    ranked = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
     # Group extensionless files and keep top 15
-    return dict(counts.most_common(15))
+    return dict(ranked[:15])
 
 
 # ---------------------------------------------------------------------------
@@ -397,7 +436,7 @@ def generate_changelog() -> str:
 
 def generate_repo_map() -> str:
     """Generate the full repo-map.md content."""
-    tree_lines = generate_tree(REPO_ROOT)
+    tree_lines = generate_tree()
     tree = "\n".join(tree_lines)
 
     # Root-level files
@@ -440,25 +479,25 @@ def generate_repo_map() -> str:
 |------|-----------|
 | Hybrid search / ES query behavior | `src/es.py` (`find_edges`) — NOT `src/search.py`, which is the web-search provider chain |
 | Venue closure detection | `src/search.py` + `src/brightdata.py` (SERP parsing) + `ui/venue_sites.json`; workstream lives on branch `fix/closure-detection` |
-| Add or change a facet (role/era/hood) | `src/roles.py` / `src/eras.py` / `src/hoods.py`, then BOTH twins: `ui/server.py` + `vercel-app/api/search.py` |
+| Add or change a facet (role/era/hood) | `src/roles.py` / `src/eras.py` / `src/hoods.py`, then `src/dossier.py` exposes them — both servers dispatch through it |
 | Venue identity / aliasing | `src/venue_aliases.py` + `ui/venue_aliases.json` (human rulings override formatting folds) |
 | Ingest new sources | `READING-LIST.md` (3-column table) then `python -m src.cli ingest` (`src/cli.py`, `src/pipeline.py`) |
-| Tips triage (corrections inbox) | `src/review_tips.py`; tips live in ES index `bone-fides-tips`, never auto-ingested |
-| UI changes (explorer/landing/method) | `ui/*.html` per `DESIGN.md`; twin sync via `vercel-app/build.sh` + `tests/test_twin_parity.py` |
-| Venue photo discovery / attribution | `src/venue_images.py` + `src/backfill_images.py` (official sites only, license-clean) |
-| Corpus backfill / re-stamping | `src/stamp_role_buckets.py`, `src/stamp_era_hoods.py`, `src/stamp_score_sample.py` |
+| Tips triage (corrections inbox) | `scripts/review_tips.py`; tips live in ES index `bone-fides-tips`, never auto-ingested |
+| UI changes (explorer/landing/method) | `ui/*.html` per `DESIGN.md`; `vercel-app/build.sh` assembles the deploy dir from ui/ at build time |
+| Venue photo discovery / attribution | `src/venue_images.py` + `scripts/backfill_images.py` (official sites only, license-clean); publish via `scripts/publish_venue_images.py` |
+| Corpus backfill / re-stamping | `scripts/stamp_role_buckets.py`, `scripts/stamp_era_hoods.py`, `scripts/stamp_score_sample.py` |
 | Published-date extraction | `src/fetch.py` (`_PUB_PATTERNS`; `extract_published_at` returns the raw matched string, never a guess) |
 | Run the test suite | `.venv/bin/python -m pytest tests/` from repo root (or `make test`) — hermetic, no live network |
-| Deploy the Vercel twin | `vercel-app/build.sh`, then Vercel; handler is `vercel-app/api/search.py` (under `api/`) |
+| Deploy the Vercel twin | `vercel-app/build.sh`, then Vercel; handler is `vercel-app/api/search.py` (under `api/`, a thin adapter over `src/dossier.py`) |
 
 ## Danger Zones
 
 | File/Area | Why It's Fragile |
 |-----------|-----------------|
-| `ui/server.py` <-> `vercel-app/api/search.py` | Twin servers: a change that lands in only one ships a bug to exactly one runtime; `tests/test_twin_parity.py` AST-compares all shared functions |
+| `src/dossier.py` <-> the two adapters | One shared core: `ui/server.py` and `vercel-app/api/search.py` both dispatch to it; `tests/test_shared_core.py` fails if either adapter grows a copied dossier function |
 | `vercel-app/api/` layout | The production handler is `vercel-app/api/search.py`; root-level `vercel-app/*.py` globs miss it |
 | Facet `post_filter` over the RRF window | This ES version rejects `sparse_vector` inside bool; a `size=0` window collects nothing for `post_filter` to gate — probes need a real, deep window |
-| The dirty working tree | ~110 modified tracked files, ~370 untracked `ui/venue-images/*`, modified `data_venue_images.json` — deliberate, do not clean or revert |
+| The dirty working tree | Untracked `ui/venue-images/*` photo cache (gitignored) plus possible uncommitted `crawl/venue_images.json` edits — deliberate, do not clean or revert |
 | The citation gate | `citation_supported` + `evidence_in_article`; tips are NEVER auto-ingested — weakening the gate is the one product-integrity sin |
 | `published_at` ES mapping | keyword, not date (inconsistent publisher formats would silently drop under a date type); mapping repairs restricted to a 4-field allowlist in `ensure_index` |
 | `src/sources.py` | READING-LIST parser is coupled to the exact 3-column table shape |
@@ -515,6 +554,13 @@ def main():
         for path, content in files.items():
             path.write_text(content)
             print(f"  Wrote {path.relative_to(REPO_ROOT)}")
+        skipped = untracked_notables()
+        if skipped:
+            print(f"  Note: {len(skipped)} local file(s) are untracked and left out of the map (stage or commit to include):")
+            for rel in skipped[:10]:
+                print(f"    {rel}")
+            if len(skipped) > 10:
+                print(f"    ... and {len(skipped) - 10} more")
         print("Atlas generation complete.")
 
 

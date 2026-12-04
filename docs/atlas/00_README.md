@@ -13,7 +13,7 @@ test file, and the shipped ROADMAP.
 | File | Purpose | Auto-generated? |
 |------|---------|----------------|
 | `00_README.md` | This file — how to use the atlas | No |
-| `01_ARCHITECTURE.md` | Layers, the twins rule, entrypoints | No |
+| `01_ARCHITECTURE.md` | Layers, the shared core, entrypoints | No |
 | `02_DOMAIN_MODEL.md` | The edge, extraction schema, facet vocabularies | No |
 | `03_CRITICAL_FLOWS.md` | Ingest, search, facet-empty, tips, photo discovery | No |
 | `04_STATE_SOURCES_OF_TRUTH.md` | ES indexes, curated files, run-state files | No |

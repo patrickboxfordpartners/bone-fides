@@ -50,9 +50,9 @@ bone-fides/
 | `.html` | 25 |
 | `.json` | 21 |
 | `.md` | 19 |
-| `.txt` | 2 |
 | `(no ext: .gitignore)` | 2 |
 | `.js` | 2 |
+| `.txt` | 2 |
 | `(no ext: Makefile)` | 1 |
 | `.example` | 1 |
 | `.sh` | 1 |
@@ -65,25 +65,25 @@ bone-fides/
 |------|-----------|
 | Hybrid search / ES query behavior | `src/es.py` (`find_edges`) — NOT `src/search.py`, which is the web-search provider chain |
 | Venue closure detection | `src/search.py` + `src/brightdata.py` (SERP parsing) + `ui/venue_sites.json`; workstream lives on branch `fix/closure-detection` |
-| Add or change a facet (role/era/hood) | `src/roles.py` / `src/eras.py` / `src/hoods.py`, then BOTH twins: `ui/server.py` + `vercel-app/api/search.py` |
+| Add or change a facet (role/era/hood) | `src/roles.py` / `src/eras.py` / `src/hoods.py`, then `src/dossier.py` exposes them — both servers dispatch through it |
 | Venue identity / aliasing | `src/venue_aliases.py` + `ui/venue_aliases.json` (human rulings override formatting folds) |
 | Ingest new sources | `READING-LIST.md` (3-column table) then `python -m src.cli ingest` (`src/cli.py`, `src/pipeline.py`) |
-| Tips triage (corrections inbox) | `src/review_tips.py`; tips live in ES index `bone-fides-tips`, never auto-ingested |
-| UI changes (explorer/landing/method) | `ui/*.html` per `DESIGN.md`; twin sync via `vercel-app/build.sh` + `tests/test_twin_parity.py` |
-| Venue photo discovery / attribution | `src/venue_images.py` + `src/backfill_images.py` (official sites only, license-clean) |
-| Corpus backfill / re-stamping | `src/stamp_role_buckets.py`, `src/stamp_era_hoods.py`, `src/stamp_score_sample.py` |
+| Tips triage (corrections inbox) | `scripts/review_tips.py`; tips live in ES index `bone-fides-tips`, never auto-ingested |
+| UI changes (explorer/landing/method) | `ui/*.html` per `DESIGN.md`; `vercel-app/build.sh` assembles the deploy dir from ui/ at build time |
+| Venue photo discovery / attribution | `src/venue_images.py` + `scripts/backfill_images.py` (official sites only, license-clean); publish via `scripts/publish_venue_images.py` |
+| Corpus backfill / re-stamping | `scripts/stamp_role_buckets.py`, `scripts/stamp_era_hoods.py`, `scripts/stamp_score_sample.py` |
 | Published-date extraction | `src/fetch.py` (`_PUB_PATTERNS`; `extract_published_at` returns the raw matched string, never a guess) |
 | Run the test suite | `.venv/bin/python -m pytest tests/` from repo root (or `make test`) — hermetic, no live network |
-| Deploy the Vercel twin | `vercel-app/build.sh`, then Vercel; handler is `vercel-app/api/search.py` (under `api/`) |
+| Deploy the Vercel twin | `vercel-app/build.sh`, then Vercel; handler is `vercel-app/api/search.py` (under `api/`, a thin adapter over `src/dossier.py`) |
 
 ## Danger Zones
 
 | File/Area | Why It's Fragile |
 |-----------|-----------------|
-| `ui/server.py` <-> `vercel-app/api/search.py` | Twin servers: a change that lands in only one ships a bug to exactly one runtime; `tests/test_twin_parity.py` AST-compares all shared functions |
+| `src/dossier.py` <-> the two adapters | One shared core: `ui/server.py` and `vercel-app/api/search.py` both dispatch to it; `tests/test_shared_core.py` fails if either adapter grows a copied dossier function |
 | `vercel-app/api/` layout | The production handler is `vercel-app/api/search.py`; root-level `vercel-app/*.py` globs miss it |
 | Facet `post_filter` over the RRF window | This ES version rejects `sparse_vector` inside bool; a `size=0` window collects nothing for `post_filter` to gate — probes need a real, deep window |
-| The dirty working tree | ~110 modified tracked files, ~370 untracked `ui/venue-images/*`, modified `data_venue_images.json` — deliberate, do not clean or revert |
+| The dirty working tree | Untracked `ui/venue-images/*` photo cache (gitignored) plus possible uncommitted `crawl/venue_images.json` edits — deliberate, do not clean or revert |
 | The citation gate | `citation_supported` + `evidence_in_article`; tips are NEVER auto-ingested — weakening the gate is the one product-integrity sin |
 | `published_at` ES mapping | keyword, not date (inconsistent publisher formats would silently drop under a date type); mapping repairs restricted to a 4-field allowlist in `ensure_index` |
 | `src/sources.py` | READING-LIST parser is coupled to the exact 3-column table shape |

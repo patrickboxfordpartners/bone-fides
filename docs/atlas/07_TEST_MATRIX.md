@@ -24,7 +24,7 @@ credentials.
 | test_search_provider.py | 29 | SEARCH_PROVIDER override wins, firecrawl preferred, failover + balance accounting |
 | test_review_3330654.py | 20 | Every finding from the 2026-11-10 review pass (see 06_GOTCHAS) |
 | test_method_page.py | 17 | Transparency page content on both twins |
-| test_twin_parity.py | 13 | AST parity of shared functions, build.sh copies all assets, byte-identical committed copies, junk whole-token resolution, stats memoization via _STATS_CACHE / venue_key, coverage literals agree |
+| test_shared_core.py | 17 | The one shared core: adapters define no dossier logic, the Vercel adapter imports from a checkout, build.sh copies all assets, junk whole-token resolution, stats memoization via _STATS_CACHE / venue_key, coverage literals agree |
 | test_eras_hoods.py | 13 | Era and hood vocabulary rules |
 | test_serp_parsing.py | 12 | _unwrap / _real_url; HTML shells raise (and retry) |
 | test_image_attribution.py | 10 | figcaption attribution to cited articles |
@@ -53,10 +53,10 @@ credentials.
 
 | You changed | Expect to update |
 |-------------|------------------|
-| Either twin's request handling | test_twin_parity, test_dossier, test_method_page, test_review_ee1e |
+| Either server's request handling | test_shared_core, test_dossier, test_method_page, test_review_ee1e |
 | A facet vocabulary (roles/eras/hoods) | that vocabulary's tests, test_role_bucket, and the parametrized twin tests |
 | Venue identity / aliasing | test_identity_gate (collectives), norm-folding cases in test_venue_images, hood precedence in test_eras_hoods |
 | The citation or probe gates | test_review_3330654 FIRST — it locks current behavior |
 | Photo discovery | test_venue_images (105 tests — the largest file) |
 | Tips | test_tips |
-| build.sh / bundle contents | test_twin_parity's asset-copy checks |
+| build.sh / bundle contents | test_shared_core's asset-copy checks |
