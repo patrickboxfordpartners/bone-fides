@@ -345,10 +345,10 @@ def parse_commit(line: str) -> tuple[str, str, str]:
 def generate_changelog() -> str:
     """Generate changelog from the most recent non-merge commits.
 
-    Count-anchored and free of wall-clock data (no dates, no hashes)
-    so the file is a pure function of the git ref: a commit cannot
-    contain its own hash, and `--check` in CI compares a fresh
-    regeneration against the committed file.
+    Count-anchored and free of wall-clock data (no dates, no hashes).
+    Not part of the --check drift gate: the listing is anchored to the
+    ref's recent subjects, so the committed copy always trails the tip
+    by the one commit that carries it.
     """
     try:
         result = subprocess.run(
@@ -485,10 +485,16 @@ def main():
         ATLAS_DIR / "repo-map.md": generate_repo_map(),
         ATLAS_DIR / "08_CHANGELOG_RECENT.md": generate_changelog(),
     }
+    # The changelog lists the most recent commit subjects, so the committed
+    # copy is always one commit behind whatever ref --check runs against: a
+    # commit cannot contain its own subject. It is refreshed by --write but
+    # stays out of the drift gate; the repo map (a pure function of the tree)
+    # remains gated.
+    checked = {ATLAS_DIR / "repo-map.md": files[ATLAS_DIR / "repo-map.md"]}
 
     if args.check:
         stale = []
-        for path, content in files.items():
+        for path, content in checked.items():
             if not path.exists():
                 stale.append(f"MISSING: {path.relative_to(REPO_ROOT)}")
                 continue
