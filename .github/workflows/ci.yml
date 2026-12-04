@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      # The Makefile's test target hardcodes .venv/bin/python,
+      # so CI must create the venv at that exact path.
+      - name: Create venv
+        run: python -m venv .venv
+
+      - name: Install pinned deps
+        run: .venv/bin/python -m pip install -r requirements.txt
+
+      - name: Tests
+        run: make test
+
+      - name: Atlas drift check
+        run: make atlas-check
