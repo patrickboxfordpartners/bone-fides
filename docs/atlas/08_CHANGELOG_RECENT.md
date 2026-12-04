@@ -8,23 +8,23 @@
 ## Changes by Category
 
 ### Other
+- A malformed row drops out of the record instead of breaking the load
 - The gauges go on the record before anything else moves
+- Connect: keep the stored endpoints in sync with edited fields
+- Address the greptile and testdriver review findings on Connect
+- Connect: apply the review fixes
+- Connect, shared header and lineage.js
+- Tree view: graph file, /api/tree, and the rings page (#26)
+- Citation gate: widen the display gate with a labelled-sample proof (96.5%) (#25)
+- Bank the flagship plan and mockups (docs only) (#24)
+- Touch layout: clear the 'View as tree' rows and the Instagram badge (#23)
+- Explorer UX: lead with the dossier, book from it, keep to the palette (#22)
+- Booking cities: collapse whitespace before reading the city
+- Booking lookup: prefer SF URLs; save city checks per batch; fix docstring
+- Booking cities: check every city-less URL; South San Francisco is another city
+- Find more booking pages with Tavily; confirm city-less links by their page
+- Show verified Resy/OpenTable/Tock booking buttons on the map (onto main) (#20)
+- Clean up bone-fides: one shared API core, sorted repo, photos in Vercel Blob (#18)
 - A clause conjunction separates the verb from a later service line
 - A service line only closes one offering when it is the verb's object
 - Look on both sides of the verb, and let the nearest object decide
-- Which object the verb takes first, not where the sentence ends
-- A period inside a name is not the end of a sentence
-- Scope the service-line check to its own clause
-- Two regressions from the previous commit, and stop trusting the reviewer wholesale
-- Four regressions from the gate restructure, and two tests that needed a .env
-- Ask "is this temporary?" once, in a gate no path can skip
-- Check the temporary qualifier on every closure path, not just the quoted one
-- A qualifier has to modify the closure, not just sit nearby
-- A temporary closure is not a permanent one, and a stall is not a search
-- A dated permanent closure is still a permanent closure
-- A farewell phrase alone is not a closure — the bug underneath the bug
-- A farewell plus a schedule is not a closure
-- Make the budget tests independent of local credentials
-- Make the budget real: one provider list, a gate that runs, a balance that caches
-- Spend the allowance monthly instead of demanding the whole corpus up front
-- Search provider chain: Firecrawl primary, Tavily fallback, budgeted up front

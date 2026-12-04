@@ -7,12 +7,16 @@
 bone-fides/
 ├── .github/
 │   └── workflows/
+├── crawl/
 ├── docs/  # In-repo docs, including this atlas
-│   └── atlas/
+│   ├── atlas/
+│   └── flagship/
+│       └── mockups/
 ├── scripts/  # Dev tooling (atlas generator)
 │   └── atlas/
 ├── src/  # Shared library: ES client, Mistral extraction, venue identity, facets
 ├── tests/  # Hermetic tests: twin parity, review regressions, no live network
+│   └── fixtures/
 ├── ui/  # Local server twin (server.py) + explorer/landing/method pages + data snapshots
 └── vercel-app/  # Vercel serverless twin, synced from ui/ by build.sh; handler lives in api/
     └── api/
@@ -21,17 +25,10 @@ bone-fides/
 ## Root Files
 
 - `CLAUDE.md`
-- `data_chron_urls.json`
-- `data_eater_urls.json`
-- `data_seen_urls.json`
-- `data_source_images.json`
-- `data_venue_images.json`
-- `DESIGN.md`
 - `Makefile`
 - `READING-LIST.md`
 - `README.md`
 - `requirements.txt`
-- `ROADMAP.md`
 
 ## Entrypoints
 
@@ -41,7 +38,6 @@ bone-fides/
 | `Makefile` | Build commands |
 | `scripts/atlas/generate_atlas.py` | Entry point (@main) |
 | `src/cli.py` | Entry point (cli.py) |
-| `ui/geocode.py` | Offline geocoding utility script |
 | `ui/server.py` | Entry point (server.py) |
 | `vercel-app/api/search.py` | Vercel serverless handler (HTTP entry point) |
 
@@ -50,13 +46,13 @@ bone-fides/
 
 | Extension | Count |
 |-----------|-------|
-| `.py` | 57 |
-| `.json` | 17 |
-| `.md` | 17 |
-| `.html` | 6 |
-| `.js` | 3 |
+| `.py` | 74 |
+| `.html` | 25 |
+| `.json` | 21 |
+| `.md` | 19 |
 | `.txt` | 2 |
 | `(no ext: .gitignore)` | 2 |
+| `.js` | 2 |
 | `(no ext: Makefile)` | 1 |
 | `.example` | 1 |
 | `.sh` | 1 |
