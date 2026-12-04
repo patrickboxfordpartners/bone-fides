@@ -12,8 +12,13 @@
   "url": null
  },
  "10downing": {
-  "source": null,
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://www.10downingst.ca/wp-content/uploads/2024/01/cropped-New-Project-1.png",
+  "site": "https://www.10downingst.ca/locations-2/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/6bbd533fbde6af06d9d78333.png"
  },
  "1226washington": {
   "source": null,
@@ -27,8 +32,13 @@
   "url": "https://123bolinas.com/assets/gambar.jpg"
  },
  "1300": {
-  "source": null,
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "http://static1.squarespace.com/static/55824cb3e4b0344e147693b6/t/573a430727d4bd765271e7b6/1463436042950/1300_L_pt_rgb_1.png?format=1500w",
+  "site": "http://www.1300fillmore.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/94c94e6058a8e4535b4c86eb.webp"
  },
  "1300fillmore": {
   "confidence": "high",
@@ -38,8 +48,13 @@
   "url": "http://static1.squarespace.com/static/55824cb3e4b0344e147693b6/t/573a430727d4bd765271e7b6/1463436042950/1300_L_pt_rgb_1.png?format=1500w"
  },
  "1300onfillmore": {
-  "source": null,
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "http://static1.squarespace.com/static/55824cb3e4b0344e147693b6/t/573a430727d4bd765271e7b6/1463436042950/1300_L_pt_rgb_1.png?format=1500w",
+  "site": "http://www.1300fillmore.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/94c94e6058a8e4535b4c86eb.webp"
  },
  "1300onfillmoresfooutpost": {
   "site": "http://www.1300fillmore.com/",
@@ -103,10 +118,13 @@
   "url": null
  },
  "18reasons": {
-  "booking_checked": "2026-11-25",
-  "site": "https://18reasons.org/?srsltid=AYCX9vKyhFFGkNwkbOfcCmOnvFkXs1fIXj2teb8rOUsvlNrqK9T_gJHq",
-  "source": null,
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://18reasons.org/cdn/shop/files/000210720007.jpg?v=1754087845&width=3840",
+  "site": "https://18reasons.org/?srsltid=AYCX9vLoLkIH0lDOLi589uINm2FjJ7sZ-XZHBsQtsvpvGy0yfS_v1LLP",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/d4a37cd1aa5ee6ac7abd81f6.jpg"
  },
  "20spot": {
   "confidence": "high",
@@ -127,9 +145,13 @@
   "url": null
  },
  "21stamendment": {
-  "booking_checked": "2026-11-25",
-  "source": null,
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://21st-amendment.com/cdn/shop/files/BrewFreeorDie-IPA-Cooler.webp?v=1785177186&width=3840",
+  "site": "https://21st-amendment.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/2076a33c5bfd55d85012e69c.jpg"
  },
  "2223market": {
   "source": null,
@@ -174,12 +196,26 @@
   "url": null
  },
  "25lusk": {
-  "source": null,
-  "url": null
+  "booking": {
+   "opentable": "https://www.opentable.com/r/rooftop-at-25-lusk-san-francisco",
+   "tock": "https://www.exploretock.com/25lusk/"
+  },
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://25lusk.com/wp-content/uploads/2026/09/Cocktail-Reception.jpg",
+  "site": "https://25lusk.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/545d2d5802a8d1cf7c91eeda.jpg"
  },
  "2amclub": {
-  "source": null,
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://images.squarespace-cdn.com/content/v1/5f3c4d7724d924665c359668/1598887766261-BF8LT17MTCKW7UAJXB68/IMG_0600.jpg",
+  "site": "https://www.thedeuce.club/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/541af320fb15bdde36abac47.webp"
  },
  "2treadbrewingcompany": {
   "source": null,
@@ -518,13 +554,13 @@
   "url": null
  },
  "acaciahouse": {
-  "booking": {
-   "opentable": "https://www.opentable.com/r/acacia-house-by-chris-cosentino-napa"
-  },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://theacaciahousemedspa.com/wp-content/uploads/2025/05/og-image-acacia-house.jpg",
+  "site": "https://theacaciahousemedspa.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/ea4dd2b3f12bc5e86350a9f8.jpg"
  },
  "academia": {
   "source": null,
@@ -630,14 +666,13 @@
   "url": null
  },
  "adega": {
-  "booking": {
-   "opentable": "https://www.opentable.com/r/adega-san-jose",
-   "tock": "https://www.exploretock.com/adega"
-  },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://www.adegarest.com/wp-content/uploads/2019/07/adega.png",
+  "site": "https://www.adegarest.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/59c691c03b6e119f08b9ce19.png"
  },
  "adhoc": {
   "booking": {
@@ -860,10 +895,14 @@
   "booking": {
    "opentable": "https://www.opentable.com/r/the-alembic-san-francisco"
   },
+  "confidence": "low",
+  "evidence": "profile image from a handle linked by the venue's own site",
+  "handle": "alembicsf",
+  "remote": "https://scontent-den2-1.cdninstagram.com/v/t51.2885-19/275582646_355514936475384_2583647407001677418_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=GLYObRD4PoDFVkMBAGquMb_g9dojbkULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=nW__q6gyJVIQ7kNvwE6VdvF&_nc_oc=AdrrtMq1O6RcgMv5LxUSqvNlWmUlqMwp3yBOVkp3FzltinjQVW0z5dolAOWqAO4ufVw&_nc_zt=24&_nc_ht=scontent-den2-1.cdninstagram.com&_nc_ss=7b60f&_nc_ct=RQosPBUCFQIAAAA&oh=00_AQSU4pg9YQqgAM9LzfNXhDLo98O4MrZzvYsBK9-5jwYdqA&oe=6AFFFE82",
   "site": "https://alembicsf.com/",
-  "source": null,
+  "source": "venue-social",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/462f56c1a9f2b94002a1fdbb.jpg"
  },
  "alembicandrickhouse": {
   "source": null,
@@ -913,9 +952,13 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/alfy-s.png"
  },
  "aliciastamaleslosmayas": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://www.aliciatamaleslosmayas.com/wp-content/uploads/2019/10/slide1.jpg",
+  "site": "https://www.aliciatamaleslosmayas.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/b569868657f9a35154892ebc.jpg"
  },
  "alimentariaurora": {
   "confidence": "high",
@@ -1044,9 +1087,16 @@
   "url": null
  },
  "altaca": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "booking": {
+   "opentable": "https://www.opentable.com/r/alta-ca-san-francisco"
+  },
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://www.altaregional.org/sites/main/files/eye_-_transparent.png",
+  "site": "https://www.altaregional.org/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/69a6cd9fe4454cb0880c5218.png"
  },
  "altagroup": {
   "source": null,
@@ -1124,9 +1174,16 @@
   "url": null
  },
  "amberindia": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "booking": {
+   "opentable": "https://www.opentable.com/r/amber-india-san-francisco"
+  },
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://popmenucloud.com/cdn-cgi/image/width=300,height=300,format=auto,fit=pad,background=transparent/tghbascu/d3f5aa65-9bce-40f4-af55-9321c1f8c58d.png",
+  "site": "https://www.amber-india.com/menus/lunch-buffet",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/764b270f1f0029a2f43ea1dd.png"
  },
  "amberindiaandamberdhara": {
   "source": null,
@@ -1453,10 +1510,13 @@
   "booking": {
    "opentable": "https://www.opentable.com/r/aphotic-san-francisco"
   },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://aphoticrestaurant.com/cdn/shop/files/Michelin_Star.png?height=87&v=1689799065",
+  "site": "https://aphoticrestaurant.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/0e499858662f17d459bdfa4e.png"
  },
  "aplrestaurant": {
   "booking": {
@@ -1588,10 +1648,13 @@
   "url": null
  },
  "arguello": {
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "http://static1.squarespace.com/static/654aafc0013fd72e84c52afc/t/654d8e6152eb081fc8b30df0/1699581537208/header_arguellowebsite-20-20.png?format=1500w",
+  "site": "https://www.arguellomarket.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/d973adb907778af3980e9f88.webp"
  },
  "ariel": {
   "confidence": "high",
@@ -1637,10 +1700,13 @@
   "url": null
  },
  "aromi": {
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "http://static1.squarespace.com/static/65b05559e1f3ad4f0f603a01/t/65b0569fe83fd57ca380c854/1706055328060/aromi-color-mixed.png?format=1500w",
+  "site": "https://www.aromisd.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/9e7bdc3ec69b0e6e814f0b78.webp"
  },
  "arquet": {
   "booking": {
@@ -1895,10 +1961,13 @@
   "booking": {
    "opentable": "https://www.opentable.com/r/attic"
   },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://atticselfstorageca.com/wp-content/uploads/2019/12/slider1.jpg",
+  "site": "https://atticselfstorageca.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/b9b31cf647e535a1963ee001.jpg"
  },
  "attpark": {
   "source": null,
@@ -1927,15 +1996,22 @@
    "opentable": "https://www.opentable.com/r/the-restaurant-at-auberge-du-soleil-rutherford",
    "tock": "https://www.exploretock.com/auberge-du-soleil"
   },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://dreffui1gbt6t.cloudfront.net/images/aubergedusoleil/ads-social-hero.jpg",
+  "site": "https://auberge.com/auberge-du-soleil/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/0ebb35ee3a7b64e6bfd6a45c.jpg"
  },
  "aubergine": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://auberginefoods.ca/cdn/shop/files/Aubergine_Canada_42478888-451d-4157-8122-9b5d463405f8_1204x630.png?v=1731028302",
+  "site": "https://auberginefoods.ca/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/11f11c6f7c3850d9d32eaeb9.png"
  },
  "aubergineatlauberge": {
   "booking": {
@@ -2021,12 +2097,16 @@
  },
  "aurum": {
   "booking": {
-   "opentable": "https://www.opentable.com/r/aurum-los-altos"
+   "opentable": "https://www.opentable.com/r/aurum-los-altos",
+   "tock": "https://www.exploretock.com/aurum"
   },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://static.spotapps.co/website_images/ab_websites/127678_website/social_share.jpg",
+  "site": "https://aurumca.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/44b9f990f971629e6d881c4e.jpg"
  },
  "austins": {
   "confidence": "high",
@@ -2061,9 +2141,13 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/avedano-s-meats.jpg"
  },
  "aveline": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://aveline.us/upload/hinhanh/herosundesktop-2918.png",
+  "site": "https://aveline.us/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/49c74451e1d5c6c133deb872.png"
  },
  "avery": {
   "booking": {
@@ -2156,10 +2240,13 @@
   "booking": {
    "opentable": "https://www.opentable.com/r/babbo-italian-eatery-phoenix"
   },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://lasagneriababbo.com/wp-content/smush-avif/2023/11/IMG_6017-300x300.jpg.avif",
+  "site": "https://lasagneriababbo.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/38a5f7b81433801e4b5b2336.jpg"
  },
  "babboganzo": {
   "source": null,
@@ -2492,9 +2579,13 @@
   "url": null
  },
  "baragricole": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://baragricole.com/cdn/shop/files/biodynamic-california-brandy-line-drawing.png?v=1787026686&width=533",
+  "site": "https://baragricole.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/ffd10d7433b4f5f10c490163.png"
  },
  "baragricole1540missionst": {
   "source": null,
@@ -2512,9 +2603,13 @@
   "url": null
  },
  "baraka": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://static.wixstatic.com/media/2aa156_6e4181835cde452db7f1d672e7a62026~mv2.jpg/v1/fill/w_41,h_27,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/2aa156_6e4181835cde452db7f1d672e7a62026~mv2.jpg",
+  "site": "https://www.baraka.it/en/punti-vendita-gioielli-baraka/mondo/america/usa-united-states-america",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/133fdbd6e92db677ae74b4fd.jpg"
  },
  "barakaandeos": {
   "source": null,
@@ -3011,11 +3106,14 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/beijing-restaurant.png"
  },
  "beitrima": {
-  "booking_checked": "2026-11-25",
+  "confidence": "low",
+  "evidence": "profile image from a handle linked by the venue's own site",
+  "handle": "beitrima",
+  "remote": "https://scontent-den2-1.cdninstagram.com/v/t51.2885-19/208942649_331844548429832_485867363964740094_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=GDk2dAwICG6Uzy0BAP7hEhXLJb4GbkULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy40NDAuQzMifQ%3D%3D&_nc_ohc=6C7WTpQqMPoQ7kNvwFWdNzl&_nc_oc=Adrl2VaZ7h1Khi6Y92h28fEVpUujUDmipmWp_EDk_S8J1hgK8y_wUDYRRReXQ6i1Paw&_nc_zt=24&_nc_ht=scontent-den2-1.cdninstagram.com&_nc_ss=7b60f&_nc_ct=RQosPBUCFQIAAAA&oh=00_AQTB7yEdyxquVuFTLng3e4JkAipGDbijdWxGWsFf83N2Xw&oe=6B002185",
   "site": "https://beitrimasf.com/",
-  "source": null,
+  "source": "venue-social",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/024dc7c4cfba17c9b7d05091.jpg"
  },
  "beitrimachurchstreet": {
   "source": null,
@@ -3136,9 +3234,13 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/bentley-s.png"
  },
  "bento": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://static.wixstatic.com/media/b6b717_4337e4bd5ca84eedad4fd444f308d917~mv2.jpg/v1/fill/w_167,h_167,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/b6b717_4337e4bd5ca84eedad4fd444f308d917~mv2.jpg",
+  "site": "https://www.bentopeak.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/a21a2b4da40a057b33af8256.jpg"
  },
  "bentotaro": {
   "booking_checked": "2026-11-25",
@@ -3247,20 +3349,22 @@
   "url": null
  },
  "besharam": {
-  "booking": {
-   "opentable": "https://www.opentable.com/r/besharam-mission",
-   "resy": "https://resy.com/cities/san-francisco-ca/venues/besharam"
-  },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://static.wixstatic.com/media/4f6455_e67729bd83294f7a8b2edf5a25822d75~mv2.png/v1/crop/x_111,y_0,w_1279,h_999/fill/w_42,h_33,al_c,q_85,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/Interior_Besharam_Spring_Menu_2025_SarahFelkerPhotography-3.png",
+  "site": "https://www.besharamrestaurant.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/3bbef3118a87c8af47ff4711.png"
  },
  "bestia": {
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://bestiala.com/wp-content/uploads/2026/08/2026.07.22-Bestia_2026-Refresh_Joseph-Weaver_D071.jpg",
+  "site": "https://bestiala.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/8d9337ef3e09f73bf0c4a7cb.jpg"
  },
  "bestialosangeles": {
   "site": null,
@@ -3457,18 +3561,22 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/bird-dog.webp"
  },
  "birdiegs": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://www.birdiegsla.com/wp-content/uploads/2026/10/Birdie-Gs-Fairmont.jpg",
+  "site": "https://www.birdiegsla.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/4fa175d60da4e6962d46a4ce.jpg"
  },
  "birdsong": {
-  "booking": {
-   "opentable": "https://www.opentable.com/r/birdsong-san-francisco"
-  },
-  "site": "https://birdsong.ru/",
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://images.squarespace-cdn.com/content/v1/65c2ccd62a56cf0cd107eaf6/6dc7bce5-f0be-435e-9e9d-7da0253fa0da/Birdsong_CatherineDzilenski_%40cathdiz-0904.jpg",
+  "site": "https://www.birdsongsf.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/d86fb02028645049bcbaf814.webp"
  },
  "birite": {
   "confidence": "high",
@@ -3646,9 +3754,13 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/black-jet-baking-co.jpg"
  },
  "blackoakcoffeeroasters": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://blackoakcoffee.com/cdn/shop/files/260601-rwanda-tanzania-site-front-page.jpg?crop=center&height=3000&v=1780342469&width=3000",
+  "site": "https://blackoakcoffee.com/pages/locations",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/8e64b1e33e505a7fc7371d87.jpg"
  },
  "blacksands": {
   "source": null,
@@ -3693,9 +3805,13 @@
   "url": null
  },
  "blissbar": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://cdn.shopify.com/s/files/1/0928/8849/8457/files/IMG_0017.jpg?v=1785250152",
+  "site": "https://blissbarcompany.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/530bed5caa1e43131a436f03.jpg"
  },
  "blockheadia": {
   "source": null,
@@ -3717,9 +3833,13 @@
   "url": null
  },
  "bloomsend": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "http://static1.squarespace.com/static/5f17671660670f6ea063c90e/t/666f4e6700059b47fd55f92f/1718570605399/Blooms_End_Brand_Portfolio__0006_Background.jpeg?format=1500w",
+  "site": "https://www.blooms-end.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/a0389d726dd4dce4bba0e82e.webp"
  },
  "bloomstock": {
   "source": null,
@@ -3730,10 +3850,13 @@
   "booking": {
    "opentable": "https://www.opentable.com/r/blossom-and-root-kitchen-danville"
   },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://static.spotapps.co/website_images/ab_websites/172985_website_v1/shared_image.jpg",
+  "site": "https://blossomandrootkitchen.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/044d9f740b9d2efb3c407d69.jpg"
  },
  "blowfishsushi": {
   "booking": {
@@ -3763,10 +3886,13 @@
   "booking": {
    "tock": "https://www.exploretock.com/blue-bottle-coffee"
   },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://res.cloudinary.com/hbhhv9rz9/image/upload/f_auto,c_limit,w_3840,q_auto/2026/11%20November/Nov%20Wk%202/HP_NOV_WK2_M1A_Desktop2.jpg",
+  "site": "https://bluebottlecoffee.com/us/eng/cafes?srsltid=AYCX9vIk8rWKPpcp29ZkEZ6NRDwG8dS7UKLXzNMo3P_6vUf7Fole_VME",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/cbb0bbedf5e1964538abce39.jpg"
  },
  "bluebottlecoffee": {
   "booking": {
@@ -3794,10 +3920,13 @@
   "booking": {
    "resy": "https://resy.com/cities/west-palm-beach-fl/venues/the-blue-door"
   },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "http://thebluedoorbakery.com/cdn/shop/files/bluedoor_ba0a9d72-e281-4597-b498-ef79da51b28e.jpg?v=1644458900",
+  "site": "https://thebluedoorbakery.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/55b03355866e9289b6be684b.jpg"
  },
  "bluedoorrestaurant": {
   "source": null,
@@ -3923,9 +4052,13 @@
   "url": null
  },
  "bocadillos": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://www.bocadillosgranada.com/wp-content/uploads/2017/10/image2-1.jpg",
+  "site": "https://www.bocadillosgranada.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/06db00e53abeb0fadabdd90e.jpg"
  },
  "bocanova": {
   "booking": {
@@ -4026,10 +4159,13 @@
   "booking": {
    "resy": "https://resy.com/cities/oakland-ca/venues/bombera"
   },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "http://static1.squarespace.com/static/60413d57bfa30c002d12270e/t/60418931bf84771486226f9b/1614907699919/Bombera_fav.jpg?format=1500w",
+  "site": "https://www.bomberaoakland.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/c1a533637af0f2065abb35cb.webp"
  },
  "bondlire": {
   "confidence": "high",
@@ -4161,12 +4297,15 @@
  "bouche": {
   "booking": {
    "opentable": "https://www.opentable.com/r/bouche-san-francisco",
-   "tock": "https://www.exploretock.com/bouche"
+   "tock": "https://www.exploretock.com/bouche/event/135935/bouche-to-go"
   },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://images.squarespace-cdn.com/content/v1/5b6a54629772ae3555c2a984/391a9a9d-fe3e-45de-b94d-0be483a324fe/2022-03-25+Bouche-52.jpg",
+  "site": "https://www.bouchesf.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/884f9c5de4e01ac87adad0f7.webp"
  },
  "bouchee": {
   "source": null,
@@ -4248,13 +4387,13 @@
   "url": null
  },
  "bourbonbranch": {
-  "booking": {
-   "opentable": "https://www.opentable.com/r/bourbon-and-branch-sf-san-francisco"
-  },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://images.squarespace-cdn.com/content/v1/61e5dd03a4faad5a0f339d9f/bd5cf331-d05f-4a6c-bda9-21d479d78a83/180626-WJA-BBElements-005+copy.jpg",
+  "site": "https://www.bourbonandbranch.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/f949622ffc58b85cf88b8eb0.webp"
  },
  "bourbonbranchandthealembic": {
   "source": null,
@@ -4497,13 +4636,13 @@
   "url": null
  },
  "brewsters": {
-  "booking": {
-   "opentable": "https://www.opentable.com/r/brewsters-beer-garden-petaluma"
-  },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "http://static1.squarespace.com/static/57fd49e6d1758ebf902df81c/t/580ea70d440243d87315492d/1477355286643/Brewsters_Tree.png?format=1500w",
+  "site": "https://brewstersbeergarden.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/ae7e087cd9d2392ce52a5b69.webp"
  },
  "brick": {
   "booking": {
@@ -4660,12 +4799,17 @@
  },
  "buckeyeroadhouse": {
   "booking": {
-   "resy": "https://resy.com/cities/mill-valley-ca/venues/buckeye-roadhouse"
+   "resy": "https://resy.com/cities/mill-valley-ca/venues/buckeye-roadhouse",
+   "tock": "https://www.exploretock.com/buckeyeroadhouse"
   },
-  "site": null,
-  "source": null,
+  "confidence": "low",
+  "evidence": "profile image from a handle linked by the venue's own site",
+  "handle": "thebuckeyeroadhouse",
+  "remote": "https://scontent-den2-1.cdninstagram.com/v/t51.82787-19/608003338_18558307729021060_152348101285150343_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=GAplPSSEGNK7ru5BAId_TnvKPx0CbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=hWaB_Iniwr4Q7kNvwGlelTv&_nc_oc=AdqTmgbDDOL1XjcSrV9RVl5zrSbZvhjxLBlTqLxMmkji0mJ9LhXHUTC48rmdcU1Ij8Q&_nc_zt=24&_nc_ht=scontent-den2-1.cdninstagram.com&_nc_gid=Onh8r6eh7aCJEqu2K04gTQ&_nc_ss=7b60f&_nc_ct=RQosPBUCFQIAAAA&oh=00_AQR7--fmAos5slNIRgwjnRXkGI-FDrmiG95buWd0dXSbhQ&oe=6B0010EB",
+  "site": "https://buckeyeroadhouse.com/menu",
+  "source": "venue-social",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/f4b088cbd74341200ea4a9fe.jpg"
  },
  "buckeyeroadhouseinmillvalley": {
   "source": null,
@@ -4741,13 +4885,15 @@
  },
  "bungalow44": {
   "booking": {
-   "opentable": "https://www.opentable.com/r/bungalow-44-mill-valley",
-   "resy": "https://resy.com/cities/mill-valley-ca/venues/bungalow-44"
+   "opentable": "https://www.opentable.com/r/bungalow-44-mill-valley"
   },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://static.spotapps.co/website_images/ab_websites/680132_website_v1/social_share_new.jpg",
+  "site": "https://bungalow44.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/a9e3fdccce3f7f9220dba450.jpg"
  },
  "burdell": {
   "booking": {
@@ -4938,9 +5084,13 @@
   "url": null
  },
  "cafe333": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://cafe333kc.com/images/actual/f5ae5376-d12f-4265-aebb-5ec159798b37.jpeg",
+  "site": "https://cafe333kc.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/e3237023a477bb75bf36194d.jpg"
  },
  "cafeandrehotelrex": {
   "source": null,
@@ -5001,10 +5151,13 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/cafe-de-la-presse.webp"
  },
  "cafedeparis": {
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://img1.wsimg.com/isteam/ip/624f7f02-61b9-471d-b3ea-0048f3a062a5/de872b85-17a6-4a26-a0d4-2b7e050c111d.JPG",
+  "site": "https://cafedeparisbakery.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/b2887dfd543bc8609bcec365.jpg"
  },
  "cafedeparislentrecote": {
   "source": null,
@@ -5156,10 +5309,13 @@
   "booking": {
    "opentable": "https://www.opentable.com/r/cafe-vivant-menlo-park"
   },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "http://static1.squarespace.com/static/67f86349349c1666d7974c8b/t/691f1a6d3862087420bdfc74/1763646061561/Mask+group+%282%29.png?format=1500w",
+  "site": "https://www.cafevivantca.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/e4473b84dcf662ba4c620845.webp"
  },
  "caffemacaroni": {
   "booking": {
@@ -5200,9 +5356,13 @@
   "url": null
  },
  "calavera": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://www.calaverasgov.us/Portals/0/EasyGalleryImages/8065/ImageSlider/Thumbs/EH6A1297.jpg",
+  "site": "https://www.calaverasgov.us/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/de7ed1e021fe7766fc4bcfdc.jpg"
  },
  "calderopopup": {
   "source": null,
@@ -5234,9 +5394,13 @@
   "url": null
  },
  "californiarosecatering": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "http://californiarose.com/wp-content/uploads/2024/09/CaliforniaRose_RoosterText.png",
+  "site": "http://californiarose.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/9a9abf016d375f4ff82f056c.png"
  },
  "californios": {
   "booking": {
@@ -5325,10 +5489,13 @@
   "url": null
  },
  "campbell": {
-  "site": "https://www.campbellfoundation.org/organizations/66497/",
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://www.downtowncampbell.com/sites/default/files/styles/thumbnail_large/public/2026-11/2026-shophop-downtowncampbell.jpg.webp?h=6fd5eb24&itok=whLE9R22",
+  "site": "https://www.downtowncampbell.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/475af1ebdf348802ccca6eb3.webp"
  },
  "campopizzeria": {
   "source": null,
@@ -5856,10 +6023,13 @@
   "booking": {
    "opentable": "https://www.opentable.com/cetrella-los-altos"
   },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "http://www.cetrella.com/content/slides/cetrella-fb-share.jpg?v=2",
+  "site": "https://www.cetrella.com/cetrella-los-altos/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/f3539088c0921b960943b75c.jpg"
  },
  "chaam": {
   "booking": {
@@ -5927,10 +6097,13 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/charles-krug.webp"
  },
  "charleskrugwinery": {
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://charleskrug.com/wp-content/uploads/2020/03/redwood_cellar_v2_tiny.png",
+  "site": "https://charleskrug.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/c0bf03f9788c59d00d030718.webp"
  },
  "charliehallowellempire": {
   "source": null,
@@ -6099,10 +6272,13 @@
   "booking": {
    "opentable": "https://www.opentable.com/r/chef-chus-los-altos"
   },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://www.chefchu.com/wp-content/uploads/2014/05/red_menu.jpg",
+  "site": "https://www.chefchu.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/3d7592e7ceb7801a68d2aa8e.jpg"
  },
  "chefdinginsanbruno": {
   "source": null,
@@ -6581,10 +6757,13 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/cinch.jpg"
  },
  "cincin": {
-  "site": "https://www.cincin.nyc/",
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "http://www.cincin.com/cdn/shop/files/251107_Cincin_Resort261603.jpg?v=1779606567",
+  "site": "https://www.cincin.com/en-us?srsltid=AYCX9vIfFhSGIZkOVGq9_4dlEHZTXZWVSMpuZGX7b_2r1he8kMWxRCNY",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/c11522a24ef9f5f6fbb5662c.jpg"
  },
  "cincinwinebar": {
   "source": null,
@@ -6634,9 +6813,13 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/circa.png"
  },
  "citarellatherestaurant": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://www.citarella.com/media/logo/stores/1/The_Seafood_Authority.png",
+  "site": "https://www.citarella.com/history?srsltid=AYCX9vI1MxHLVJzVaMhX1wcznQ16gnO-N_EjvGi1eBn2xswOEe_LcHNq",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/acf1a1cae9dafa819a1bf62a.png"
  },
  "citizencake": {
   "source": null,
@@ -6665,9 +6848,13 @@
   "url": null
  },
  "citron": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://citronclothing.com/cdn/shop/files/CITRON-BLK_0f9973bb-ee73-456f-a3e8-36d8a5dac7cf.png?v=1726710634&width=660",
+  "site": "https://citronclothing.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/81cb58731dcbc67c0eb344db.png"
  },
  "citronelle": {
   "source": null,
@@ -6685,13 +6872,14 @@
   "url": null
  },
  "citrus": {
-  "booking": {
-   "opentable": "https://www.opentable.com/r/the-citrus-club-san-francisco"
-  },
-  "site": null,
-  "source": null,
+  "confidence": "low",
+  "evidence": "profile image from a handle linked by the venue's own site",
+  "handle": "cityofcitrusheights",
+  "remote": "https://scontent-den2-1.cdninstagram.com/v/t51.2885-19/135673375_2888972048093263_6106501482371183493_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=GB82FghPULE4gUMKAIVzIZ2_pr5UbkULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4zMjAuQzMifQ%3D%3D&_nc_ohc=C2nluQivw5MQ7kNvwFcQ_YA&_nc_oc=AdqrjlXblDMcoVISQkjZQ0fjSekKO6gj_TJ2vO_6qBRvBuN_9kXiYx68kOKXhhbIKdo&_nc_zt=24&_nc_ht=scontent-den2-1.cdninstagram.com&_nc_ss=7b60f&_nc_ct=RQosPBUCFQIAAAA&oh=00_AQQK2VHWiaC6s8Yk7gpKtxIGDZj8tpYHr-RNUehQRwiNTw&oe=6B000B3B",
+  "site": "https://www.citrusheights.net/",
+  "source": "venue-social",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/4a5f7d7fe6605b23aefef18b.jpg"
  },
  "citybistrofeaturingbougcaliatchasecenter": {
   "source": null,
@@ -6789,13 +6977,13 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/clos-du-val.png"
  },
  "coachhouse": {
-  "booking": {
-   "opentable": "https://www.opentable.com/r/coach-house-hamilton"
-  },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://i.ticketweb.com/i/00/13/03/22/54_Edp.jpg?v=7",
+  "site": "https://thecoachhouse.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/9bce543b433379bf3f9ce866.jpg"
  },
  "coachman": {
   "source": null,
@@ -7267,14 +7455,23 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/cork.jpg"
  },
  "cornerstore": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://popmenucloud.com/cdn-cgi/image/width=1200,height=630,format=auto,fit=pad,background=transparent/nuzxolsv/f877355c-1cc2-4af9-8599-4520ddb0bdb1.png",
+  "site": "https://www.thecornerstoresp.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/9b7e003a6c314ffcb03766d5.png"
  },
  "coronabargrill": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "low",
+  "evidence": "profile image from a handle linked by the venue's own site",
+  "handle": "lacorona_grill",
+  "remote": "https://scontent-den2-1.cdninstagram.com/v/t51.2885-19/92774866_2662076313891412_4755944946173739008_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=GNKhhwVU8g3xJHUJAAAAAAC7ggBCbkULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4yMjEuQzMifQ%3D%3D&_nc_ohc=D4pEF7ClX5IQ7kNvwFHVy-r&_nc_oc=Adp0NXeCB-IhJUVSjj5VSTgTIB6wmY6NmeSf8Ixl4y-JwSZXVYdkcb1eNhDPN9xFTeI&_nc_zt=24&_nc_ht=scontent-den2-1.cdninstagram.com&_nc_ss=7b60f&_nc_ct=RQosPBUCFQIAAAA&oh=00_AQTCtzLVtdNITTIRvQJXONoqTF3BCBY1y4MF-chtxIV_IQ&oe=6B001689",
+  "site": "https://lacoronabarandgrill.com/",
+  "source": "venue-social",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/615980ec9c1ab8f29f49645b.jpg"
  },
  "corridor": {
   "confidence": "high",
@@ -7503,10 +7700,13 @@
   "url": null
  },
  "credo": {
-  "booking_checked": "2026-11-25",
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://credosemi.com/wp-content/uploads/Credo-Site-Image.jpg",
+  "site": "https://credosemi.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/fda7e6446deeb8755e0d134e.jpg"
  },
  "creekwood": {
   "booking": {
@@ -7593,9 +7793,13 @@
   "url": null
  },
  "crumblewhiskpatisserie": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://secure.gravatar.com/avatar/62b6298579582fcfdb159e429803058dbf895dc6c987377f450d14ab4cb30d19?s=96&d=mm&r=g",
+  "site": "https://www.crumbleandwhisk.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/7eebb88caab2d1528e0af6d8.jpg"
  },
  "csar": {
   "source": null,
@@ -7642,9 +7846,13 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/cuisine-of-nepal.png"
  },
  "culinariane": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://static1.squarespace.com/static/53f601dae4b0123ef5670cc5/t/61f1d8a74e31c4556783c512/1789782250562/",
+  "site": "https://culinarianecaterers.com/private-events-menus",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/ab370c3f2309041d9346b302.webp"
  },
  "culinaryinstituteofamericaatgreystone": {
   "source": null,
@@ -7908,9 +8116,13 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/darla-cafe.jpg"
  },
  "darlas": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://static.spotapps.co/website_images/ab_websites/127641_website/about_us_left.jpg",
+  "site": "https://darlacafe.com/saratoga-darla-cafe-food-menu",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/cb5a020069345af126751106.jpg"
  },
  "darwincafe": {
   "source": null,
@@ -8187,9 +8399,13 @@
   "url": null
  },
  "devi": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://deviforlife.com/cdn/shop/files/indigo-coast_5c2c6413-e360-41df-af1b-98dcf7df0020.png?v=1770385090&width=700",
+  "site": "https://deviforlife.com/?srsltid=AYCX9vLg8AwM8BSJEXNhFmvT1RzYfJIXyfGfxJIp8hV5ma-ZmIPW_bbs",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/c35415cc9eea9f72a1d82d47.png"
  },
  "devilmountainbreweryrestaurant": {
   "source": null,
@@ -8403,9 +8619,13 @@
   "url": null
  },
  "doctorslounge": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://www.insidethedoctorsloungepodcast.com/wp-content/uploads/2025/06/cropped-TOS-Linkedin-Header-1.png",
+  "site": "https://www.insidethedoctorsloungepodcast.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/e7313bc8186a2f584950afbc.png"
  },
  "doggiedinercarousel": {
   "source": null,
@@ -8435,10 +8655,13 @@
   "url": null
  },
  "dolorespark": {
-  "site": "https://sfrecpark.org/facilities/facility/details/Mission-Dolores-Park-188",
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://sfrecpark.org/ImageRepository/Document?documentID=15521",
+  "site": "https://sfrecpark.org/Calendar.aspx?EID=1362",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/a2636f297d8370c4610d2c9f.jpg"
  },
  "doloresparkcafe": {
   "booking_checked": "2026-11-25",
@@ -8591,9 +8814,13 @@
   "url": null
  },
  "doshi": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://images.squarespace-cdn.com/content/v1/5d8ecb9a3786cf5a74803afd/53ed6d9a-01c9-47a0-aaf8-ae1f395a80ae/HEADERWEB.png",
+  "site": "https://www.doshihouse.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/d918b059df99750a073cc447.webp"
  },
  "doshipopup": {
   "source": null,
@@ -8890,9 +9117,16 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/edge.png"
  },
  "edosushi": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "booking": {
+   "resy": "https://resy.com/cities/malaga-spain/venues/restaurante-edo-sushi"
+  },
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://img1.wsimg.com/isteam/ip/7a1ea227-71a6-4282-adaf-f78b699bfc08/blob-19289a4.png",
+  "site": "https://edosushibc.com/gallery",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/1610c63d0c7f63db0bf09372.jpg"
  },
  "eggslut": {
   "confidence": "high",
@@ -8932,10 +9166,13 @@
   "url": null
  },
  "ejgallo": {
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://www.gallo.com/img/home/marquee.jpg",
+  "site": "https://www.gallo.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/2a3f7e241da8a4d29a07115d.jpg"
  },
  "elaguila": {
   "confidence": "high",
@@ -8988,9 +9225,16 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/elda.png"
  },
  "eldoradokitchen": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "booking": {
+   "opentable": "https://www.opentable.com/r/el-dorado-kitchen-sonoma"
+  },
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://eldoradosonoma.com/wp-content/uploads/2024/04/Group-64-1024x609.png",
+  "site": "https://eldoradosonoma.com/el-dorado-kitchen/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/ab57b0c464075fa53242c63e.png"
  },
  "elements": {
   "booking": {
@@ -9124,9 +9368,13 @@
   "url": null
  },
  "elka": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://static1.squarespace.com/static/51cbe05be4b0898df4c1fad2/t/5ec4ce9485641b15edd6b0e7/1792043759963/",
+  "site": "https://www.elkaherbals.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/a0ab10d97cc7410550990e57.webp"
  },
  "ellas": {
   "source": null,
@@ -9150,10 +9398,14 @@
   "booking": {
    "resy": "https://resy.com/cities/goleta-ca/venues/the-ellwood"
   },
-  "site": null,
-  "source": null,
+  "confidence": "low",
+  "evidence": "profile image from a handle linked by the venue's own site",
+  "handle": "ellwoodgroup",
+  "remote": "https://scontent-den2-1.xx.fbcdn.net/v/t39.30808-1/720751469_1514451530467259_2668002868763515794_n.jpg?stp=dst-jpg_tt6&cstp=mx960x960&ctp=s720x720&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=3ab345&_nc_ohc=qrs0taDVjgoQ7kNvwGgTvRE&_nc_oc=AdrG2vw78_AH568Q71Yg5NO0NKg8T797C-gHJxdMPEO7XWUmweBdUCDKNI4SeFxlJJA&_nc_zt=24&_nc_ht=scontent-den2-1.xx&_nc_gid=1itiI45D3Vm5Nv3qejlHKw&_nc_ss=7b20f&oh=00_AQRrq_s6obpK6o8atrZl_L4ZLVRVQ_1by16JmtYaGd5QDA&oe=6B001773",
+  "site": "https://www.ellwoodgroup.com/",
+  "source": "venue-social",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/d18433e8ead416f7904f75cc.jpg"
  },
  "elmolinocentral": {
   "confidence": "high",
@@ -9303,10 +9555,13 @@
   "url": null
  },
  "eos": {
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://symphony.cdn.tambourine.com/eos-hospitality/media/eoshospitality-portfolio-ourproperties-28-bethanybeach-62d81eb1d7aa4.jpg",
+  "site": "https://www.eoshospitality.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/8d5ac439ee48ab248dd4ca8c.jpg"
  },
  "eosincolevalley": {
   "source": null,
@@ -9397,9 +9652,16 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/ernest.webp"
  },
  "ernies": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "booking": {
+   "opentable": "https://www.opentable.com/r/ernies-bar-and-grill-pga-west-la-quinta"
+  },
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://erniesfs.com/wp-content/uploads/2025/10/home-text.png",
+  "site": "https://erniesfs.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/6c12084dc3ee7d17e323a962.png"
  },
  "erniesrestaurant": {
   "source": null,
@@ -9428,10 +9690,13 @@
   "booking": {
    "resy": "https://resy.com/cities/san-francisco-ca/venues/esme-ca"
   },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://images.squarespace-cdn.com/content/v1/69b98ba1a5541a6d34f05c03/7e918e7d-689f-4c27-b6a5-1872680ecbe3/Esme_Food_18.png",
+  "site": "https://www.esmerestaurantsf.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/ce9f70748751b1ff2b84d435.webp"
  },
  "essencia": {
   "source": null,
@@ -9745,9 +10010,13 @@
   "url": null
  },
  "farminghope": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://farminghope.org/wp-content/uploads/2026/07/230823-FarmingHope-JM2_2633-1024x683.jpg",
+  "site": "https://farminghope.org/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/abcecb2352ea684d3c1a4753.jpg"
  },
  "farmrestaurantatthecarnerosinn": {
   "source": null,
@@ -9793,10 +10062,13 @@
   "booking": {
    "opentable": "https://www.opentable.com/r/fat-duck-fka-duckfat-tavern-and-grill-forest-park"
   },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://www.fatduckgrill.com/assets/img/fd-bottleCap.png",
+  "site": "https://www.fatduckgrill.com/menus/specials",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/f22f3149aabfac1e3bf4cd35.png"
  },
  "fatnoodle": {
   "source": null,
@@ -9915,10 +10187,13 @@
   "booking": {
    "opentable": "https://www.opentable.com/r/fern-bar-sebastopol"
   },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://static1.squarespace.com/static/5c01f2ce96d4559d237e1004/t/5c096f4a4ae2378206035528/1794699003764/",
+  "site": "https://www.fernbar.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/07a67b2842115f8d62aaba2d.webp"
  },
  "ferrybuildingfarmersmarketstand": {
   "source": null,
@@ -10057,13 +10332,13 @@
   "url": null
  },
  "fiorella": {
-  "booking": {
-   "opentable": "https://www.opentable.com/r/fiorella-san-francisco"
-  },
-  "booking_checked": "2026-11-25",
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://images.squarespace-cdn.com/content/v1/56085374e4b09e2b033ecc38/1627694693908-W5TBZLJCUUD1Y929A6LL/Fiorella%2BPolk_communal%2Btable%2B02_Grace%2BSager%2BPhotography.jpeg",
+  "site": "http://www.fiorella-sf.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/2f96d9b1acdffc78f038f54a.webp"
  },
  "fiorellaclementandpolkstreetslocations": {
   "source": null,
@@ -10104,9 +10379,13 @@
   "url": null
  },
  "firehousecrawfish": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://irp.cdn-website.com/03e0c54e/dms3rep/multi/opt/FIREHOUSE-CRAWFISH-SOCIAL-1920w.png",
+  "site": "https://www.firehousecrawfish.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/97bfaa4ba9b2076bbb29e1d0.png"
  },
  "firstcrush": {
   "source": null,
@@ -10332,9 +10611,13 @@
   "url": null
  },
  "flyingsaucer": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://images.squarespace-cdn.com/content/v1/5e056ec56d7ba64e2ed5ce2a/1577439906782-QC9PCPF1VSQCKJ1FQ1T3/flying-saucer-mountain.png",
+  "site": "https://www.flyingsaucerchicago.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/5670afdc56fae9aaceb4b347.webp"
  },
  "flytrap": {
   "booking": {
@@ -10421,9 +10704,13 @@
   "url": null
  },
  "foliofinewinepartners": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://www.foliowine.com/wp-content/themes/folio-theme-20171229-2120/dist/images/arrows-left.png",
+  "site": "https://www.foliowine.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/3139d9736c215b4e387ebc66.png"
  },
  "fonda": {
   "confidence": "high",
@@ -10472,9 +10759,13 @@
   "url": null
  },
  "foragekitchen": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "http://static1.squarespace.com/static/57310968859fd044a66425dc/t/5732182ee32140d252fe7433/1462900797195/fk-08.png?format=1500w",
+  "site": "https://www.foragekitchen.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/3ccc875c622391c1d328b1cb.webp"
  },
  "foreigncinema": {
   "booking": {
@@ -10857,10 +11148,13 @@
   "booking": {
    "opentable": "https://www.opentable.com/r/garibaldis-on-presidio-san-francisco-2"
   },
-  "booking_checked": "2026-11-25",
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://images.squarespace-cdn.com/content/v1/53ac71dbe4b0236127579231/1403835219173-309XOKYZXRS3OUX57I1G/GOP2.jpg",
+  "site": "http://www.garibaldisrestaurant.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/2789765c515ef3841a2d60fa.webp"
  },
  "garydanko": {
   "booking": {
@@ -10934,9 +11228,13 @@
   "url": null
  },
  "genovadelicatessen": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://popmenucloud.com/cdn-cgi/image/width=1200,height=630,format=auto,fit=cover/eylcqobi/c2c8c433-dd22-40a4-9b5c-a5c830b896d4.jpg",
+  "site": "https://www.genovadelinapa.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/f200534c1ec912b0e872c208.jpg"
  },
  "geordys": {
   "source": null,
@@ -11144,9 +11442,13 @@
   "url": null
  },
  "gofish": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://images.squarespace-cdn.com/content/v1/5a95f0ebb27e393dc409c961/1580927198793-NXASM45WYFMK09UZPERJ/GoFishblack.png",
+  "site": "https://gofishsushi.com/limited-specials",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/7f10039471e9376497e863d9.webp"
  },
  "goldencrabhouse": {
   "booking_checked": "2026-11-25",
@@ -11183,13 +11485,13 @@
   "url": null
  },
  "goldenwest": {
-  "booking": {
-   "resy": "https://resy.com/cities/baltimore-md/venues/golden-west-cafe"
-  },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://www.goldenwestcasino.com/wp-content/uploads/2026/05/Hero-Section-home-2.jpg",
+  "site": "https://www.goldenwestcasino.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/755ea1f2c3f220d074925feb.jpg"
  },
  "goldpalm": {
   "confidence": "high",
@@ -11237,9 +11539,13 @@
   "url": null
  },
  "goopkitchen": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://storyblok.pleinaircdn.com/f/285962278327959/4911x2396/3c3d315237/goopkitchen_phonecomp.jpg/m/1600x0",
+  "site": "https://www.goopkitchen.com/locations/ca/san-francisco/60-morris-st/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/b8c65b6698bc8215587591b9.jpg"
  },
  "gooseandgander": {
   "source": null,
@@ -11349,13 +11655,13 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/grange-restaurant-bar.webp"
  },
  "grasings": {
-  "booking": {
-   "opentable": "https://www.opentable.com/grasings"
-  },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "http://static1.squarespace.com/static/65c128656a09f90085a84970/t/662da75c13fb2762d58bdc8e/1714267996747/Grasings+105.jpg?format=1500w",
+  "site": "https://www.grasings.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/2977453f95e15b4fb70b8505.webp"
  },
  "gratefulbread": {
   "confidence": "high",
@@ -11553,13 +11859,13 @@
   "url": null
  },
  "hachijuhachi": {
-  "booking": {
-   "opentable": "https://www.opentable.com/r/hachi-ju-hachi-saratoga"
-  },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://www.juhachisacramento.com/files/banner/ju-hachi-banner.jpg",
+  "site": "https://www.juhachisacramento.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/f3dabde14c2c8935965fed69.jpg"
  },
  "hadeem": {
   "booking": {
@@ -11736,10 +12042,13 @@
   "booking": {
    "opentable": "https://www.opentable.com/r/the-harbor-house-inn-elk"
   },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://static.wixstatic.com/media/72db9d_23813373b2a248f28607e95bd50dd6e2%7Emv2.jpg/v1/fit/w_2500,h_1330,al_c/72db9d_23813373b2a248f28607e95bd50dd6e2%7Emv2.jpg",
+  "site": "https://www.theharborhouseinn.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/95f647f54ff18abb8f68fb21.jpg"
  },
  "harborviewrestaurantandbar": {
   "booking": {
@@ -11778,10 +12087,13 @@
   "booking": {
    "opentable": "https://www.opentable.com/r/hard-water-san-francisco"
   },
-  "site": "https://hardwaterhq.com/",
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://www.softprowatersystems.com/cdn/shop/files/SoftPro_Water_Softeners_Iron_Filters_and_Reverse_Osmosis_Systems_be9bcaa6-db08-4689-a40e-dceb876faed2.png?v=1783546223",
+  "site": "https://www.softprowatersystems.com/pages/signal-hill-ca-water-quality-report-hard-water-contaminants?srsltid=AYCX9vKmPMJng1tJCAzfGsScsPrt0K9JEltYIcu-7HryxLOFQJdFwja4",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/27e81e477c15448a293088a4.png"
  },
  "harmonic": {
   "confidence": "high",
@@ -12232,14 +12544,13 @@
   "url": null
  },
  "hitops": {
-  "booking_checked": "2026-11-25",
   "confidence": "high",
-  "evidence": null,
-  "remote": null,
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://hitopsbar.com/wp-content/uploads/2023/09/basketball-collage.png",
   "site": "https://hitopsbar.com/",
-  "source": null,
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/41a053325fa386bd7a7afb20.png"
  },
  "hmartmarketeateryfoodcourt": {
   "source": null,
@@ -12393,12 +12704,15 @@
  },
  "homestead": {
   "booking": {
-   "opentable": "https://www.opentable.com/r/homestead-restaurant-at-big-sur-lodge-big-sur"
+   "resy": "https://resy.com/cities/northampton-ma/venues/homestead"
   },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://cdn.prod.website-files.com/62991039b7e9b6adc5d4bf89/62b0e80f669950b4493224b5_hero-min.png",
+  "site": "https://www.myhomestead.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/08081f3a439090eb0984a987.png"
  },
  "homesteadoakland": {
   "source": null,
@@ -12426,18 +12740,24 @@
  },
  "hookladder": {
   "booking": {
-   "opentable": "https://www.opentable.com/r/hook-and-ladder-sky-bar-and-kitchen-conshohocken",
    "resy": "https://resy.com/cities/sacramento-ca/venues/hook-and-ladder"
   },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://hookandladder916.com/app/uploads/2017/06/HL_100.jpg",
+  "site": "https://hookandladder916.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/455de3baa4446307fee386ce.jpg"
  },
  "hopmonktavern": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "http://static1.squarespace.com/static/5d7185558ad44900015ba3b2/t/6195628aacc7ff29ca0edc0d/1637180042530/HM_Tavern_Camel.png?format=1500w",
+  "site": "https://www.hopmonk.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/3ad50909db4701fbe07b5334.webp"
  },
  "hopscotch": {
   "booking": {
@@ -12563,13 +12883,13 @@
   "url": null
  },
  "hotelpalomar": {
-  "booking": {
-   "opentable": "https://www.opentable.com/blvd-16-hotel-palomar-beverly-hills"
-  },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://www.hotelpalomar-beverlyhills.com/images/1700-960/lapalg-48-03fac843.jpg",
+  "site": "https://www.hotelpalomar-beverlyhills.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/f65a5c5089451c55c5c2bc20.jpg"
  },
  "hotelvellagio": {
   "source": null,
@@ -12941,9 +13261,13 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/insalata-s.webp"
  },
  "insieme": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://static1.squarespace.com/static/6580a3bc3bfd8e70d2600b93/t/67895032e5ecbd68fd6115a5/1739471257105/",
+  "site": "https://www.insiemeco.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/8c73f382ff43bb9a928041d1.webp"
  },
  "insiemenewyork": {
   "source": null,
@@ -13003,13 +13327,13 @@
   "url": null
  },
  "ironside": {
-  "booking": {
-   "opentable": "https://www.opentable.com/ironside-fish-and-oyster"
-  },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://ironsidesf.com/wp-content/uploads/design/4a4c215838c6.png",
+  "site": "https://ironsidesf.com/go/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/9a9590d25b5ece16c8cd266b.png"
  },
  "ironwoodcafe": {
   "source": null,
@@ -13036,9 +13360,13 @@
   "url": null
  },
  "islavida": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://static.wixstatic.com/media/ea599e_923de72406524dcc9b4121e05087c07d%7Emv2.jpg/v1/fit/w_2500,h_1330,al_c/ea599e_923de72406524dcc9b4121e05087c07d%7Emv2.jpg",
+  "site": "https://www.villaislavida.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/40e2270abaac271b865a697c.jpg"
  },
  "istanbulmodern": {
   "confidence": "high",
@@ -13359,13 +13687,13 @@
   "url": null
  },
  "jeangeorges": {
-  "booking": {
-   "tock": "https://www.exploretock.com/group/jean-georgesrestaurants"
-  },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://www.jean-georgesrestaurant.com/content/slides/JGR.jpg",
+  "site": "https://www.jean-georgesrestaurant.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/498418eb3de96151c8b0ed13.jpg"
  },
  "jeangeorgesandpublicinnewyorkandaquaandwayfaretaverninsanfrancisco": {
   "source": null,
@@ -13398,10 +13726,13 @@
   "booking": {
    "tock": "https://www.exploretock.com/jeju-kitchen-carmel-by-the-sea/"
   },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "http://static1.squarespace.com/static/6662801fb42f632a74876c16/t/678356e09c2de4556d2ba5ec/1736660705007/jeju_secondary_black.png?format=1500w",
+  "site": "https://www.jejukitchencarmel.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/ce47f408d1e447e5256fa304.webp"
  },
  "jeninnikitchenwinebar": {
   "source": null,
@@ -13524,10 +13855,13 @@
   "url": null
  },
  "jojo": {
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://jojo-news.com/wp-content/uploads/2026/03/LithographVenice.png",
+  "site": "https://jojo-news.com/2026/03/09/hirohiko-arakis-jojos-bizarre-adventure-lithograph-art-to-be-exhibited-in-venice/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/5913847524428220d95369d6.png"
  },
  "jole": {
   "confidence": "high",
@@ -13703,12 +14037,17 @@
  },
  "julia": {
   "booking": {
+   "opentable": "https://www.opentable.com/julia-a-spirited-restaurant-and-bar",
    "resy": "https://resy.com/cities/rincon-puerto-rico-puerto-rico/venues/julia-restaurant-rincon"
   },
-  "site": null,
-  "source": null,
+  "confidence": "low",
+  "evidence": "profile image from a handle linked by the venue's own site",
+  "handle": "juliamorganballroom",
+  "remote": "https://scontent-den2-1.cdninstagram.com/v/t51.2885-19/267296814_1966556286882969_5160918281815369689_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=GC6g7g_ZFOmQkvwGANmnbGbVQ59HbkULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDM4LkMzIn0%3D&_nc_ohc=LuF7kaGZwJcQ7kNvwEft64w&_nc_oc=Adrc4An-64nx2WrZrxLQwj-_4hGbdetUAjzxzsnJ7KDSYi8cG8ztkDrLSqj-vQCvLec&_nc_zt=24&_nc_ht=scontent-den2-1.cdninstagram.com&_nc_ss=7b60f&_nc_ct=RQosPBUCFQIAAAA&oh=00_AQRdYxlXCb48wWCk2NVq3pTvou8ylQko006ekt4OaUcGYw&oe=6B002507",
+  "site": "https://juliamorganballroom.com/",
+  "source": "venue-social",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/b19afd4533d4766cbd93dd87.jpg"
  },
  "juliaskitchen": {
   "source": null,
@@ -13932,13 +14271,13 @@
   "url": null
  },
  "kendalljackson": {
-  "booking": {
-   "opentable": "https://www.opentable.com/r/kendall-jackson-wine-estate-and-gardens-fulton"
-  },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://www.jacksonfamilywines.com/sites/default/files/styles/winery_banner_lg/public/images/Kendall%20Jackson%20-%20Horizontal.jpg?h=fbf0c3d1&itok=ossnlxq4",
+  "site": "https://www.jacksonfamilywines.com/wineries/kendall-jackson",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/1f4941838619186b84c31ac1.jpg"
  },
  "kendalljacksonwineestateandgardens": {
   "booking": {
@@ -13977,10 +14316,13 @@
   "booking": {
    "opentable": "https://www.opentable.com/r/kenzo-napa-2"
   },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://static-assets.artlogic.net//exhibit-e/5c6f0bc2a5aa2c87368b4567/c7d0d3b4fa0caa1235745c66f7097ddf.jpeg",
+  "site": "https://www.kenzonapa.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/bde682c06aca6f47a0c15cad.jpg"
  },
  "khakisanramon": {
   "booking": {
@@ -14136,10 +14478,13 @@
   "booking": {
    "opentable": "https://www.opentable.com/r/kitchen-door-napa"
   },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://www.thekitchendoor.com/assets/social-thumbnail-2e3b3bd23eeef4df70fca2b25878df2d17c3bc44a4b0bc784ae43527f89e9f2e.jpg",
+  "site": "https://www.thekitchendoor.com/kitchen-rental/california/san-francisco",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/68cfa619c5d29f0d0cafacbd.jpg"
  },
  "kitchenette": {
   "source": null,
@@ -14508,13 +14853,13 @@
   "url": null
  },
  "lacasita": {
-  "booking": {
-   "resy": "https://resy.com/cities/baldwin-ny-ny/venues/casita-rd"
-  },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQdBJre9XXbo7zaBn864kXylMTV1M3xFPxOFCTFKRwKg59wcVqo0HnNMJ77CLdc2MXDN3GyG9WAghZhfcGZLFzCeH4g0682DK-3A8WqUrMQyqj3FUismjWoq-iMGwQ_DA4naDBK6FnyAWYodPSUiKK7aXWWWPN0e7IM_YyBJoO2ctQFnHahxWIi6eBa3WdLDkth2zXu5oZdewXJCeY5Ey9sr0WDxUO-Hv-BGVcVv=w1280",
+  "site": "https://www.lacasitadeanaya.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/e0866ad781f56302a27e3974.png"
  },
  "lacheminee": {
   "source": null,
@@ -14643,9 +14988,13 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/lafayette-park-hotel.webp"
  },
  "laferme": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://laferme-sf.ch/img/og-rue.jpg",
+  "site": "https://laferme-sf.ch/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/3d12958060e9f1e569a5c9a8.jpg"
  },
  "lafolielounge": {
   "source": null,
@@ -14888,13 +15237,13 @@
   "url": null
  },
  "lareserve": {
-  "booking": {
-   "opentable": "https://www.opentable.com/sapphire-reserve/san-francisco"
-  },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://venueeventartist.com/imateq/event/451/20564/40934911438/600BK315white/40934911442.png",
+  "site": "https://thelareserve.com/event/dt260711ev40934911438/status-saturday/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/b3dd017a7b6bd5d3913d66c4.png"
  },
  "lark": {
   "booking": {
@@ -15016,13 +15365,13 @@
   "url": null
  },
  "lastrada": {
-  "booking": {
-   "opentable": "https://www.opentable.com/r/la-strada-san-pablo"
-  },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://lastradasanpablo.com/wp-content/uploads/2020/07/la-strada-outdoor-dining.jpg",
+  "site": "https://lastradasanpablo.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/bd2b738d5a22240bc9bd344e.jpg"
  },
  "lastsupperclub": {
   "source": null,
@@ -15345,9 +15694,14 @@
   "url": null
  },
  "ledixseptpatisserie": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "closed": true,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://ledixsept.com/cdn/shop/files/Carolina_Hours_Site_Banner_e503b961-0fe0-4952-8d42-2a056b56e52f.png?v=1776547635&width=1280",
+  "site": "https://ledixsept.com/?srsltid=AYCX9vJMzIaxZHP3_wrKiV68GnVMS7BeNC6aZkukW0-DLH_dIdEPJ-Y4",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/072b792188ff7831aed91c73.png"
  },
  "ledixseptpatisserie337618thstreetmissiondistrict": {
   "source": null,
@@ -15453,9 +15807,13 @@
   "url": null
  },
  "legionnairesaloon": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://images.zoogletools.com/s:bzglfiles/u/70279/3d57e5afefd4323197f86c78d23b22b5e1a0c5c6/original/screen-shot-2018-05-03-at-7-23-19-pm.png/!!/meta%3AeyJzcmNCdWNrZXQiOiJiemdsZmlsZXMifQ%3D%3D.png",
+  "site": "https://legionnairesaloon.com/karaoke",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/9859d44289c26f2876bcf1bd.png"
  },
  "legionnairesaloonpopup": {
   "source": null,
@@ -15731,9 +16089,13 @@
   "url": null
  },
  "limewood": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://thelimewoodhotel.com/images/slider-slide-1.jpg",
+  "site": "https://thelimewoodhotel.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/7137ab0d475a2a4a80ac8435.jpg"
  },
  "limon": {
   "booking": {
@@ -15913,12 +16275,15 @@
  },
  "localis": {
   "booking": {
-   "tock": "https://www.exploretock.com/localis/"
+   "opentable": "https://www.opentable.com/r/localis"
   },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "http://static1.squarespace.com/static/5b9a9e03da02bc70d12ec677/t/60f97449cd7bdb29e6cac8df/1626960969304/Localis_Social_YouTube_Cover+Summer.png?format=1500w",
+  "site": "https://localissacramento.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/0ec158c1e21bf854993c7310.webp"
  },
  "localkitchen": {
   "booking": {
@@ -15958,9 +16323,13 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/local-mission-market.png"
  },
  "localscorner": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://missionloca.s3.amazonaws.com/mission/wp-content/uploads/2014/01/IMG_5403.jpg",
+  "site": "https://missionlocal.org/2014/11/locals-corner-to-close/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/4880323511ad5b913a0ac622.jpg"
  },
  "locanda": {
   "booking": {
@@ -15988,10 +16357,13 @@
   "booking": {
    "opentable": "https://www.opentable.com/r/locanda-positano-lafayette"
   },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://images.getbento.com/accounts/055d6eebea115a523f238b054d739f82/media/images/40862IMG_4354.jpeg?w=1200&fit=crop&auto=compress,format&cs=origin&crop=focalpoint&fp-x=0.5&fp-y=0.5",
+  "site": "https://www.locandarestaurants.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/fe0fca835aeef1d1819d63ce.jpg"
  },
  "locol": {
   "confidence": "high",
@@ -16189,9 +16561,13 @@
   "url": null
  },
  "lucques": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://images.squarespace-cdn.com/content/v1/62262cee65a554091e68c061/1647368976647-0JKB9B5MZ9YQ6JQWJ0L0/IMG_4890.JPG",
+  "site": "https://www.thelucquesgroup.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/46d91b1c9779d1235f23fbf7.webp"
  },
  "luella": {
   "site": null,
@@ -16209,10 +16585,13 @@
   "url": null
  },
  "lulu": {
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "http://www.lulufresh.co/cdn/shop/files/LuluFresh-SocialSharing.png?v=1756163396",
+  "site": "https://www.lulufresh.co/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/e88550c5846579d5ef36a6d6.png"
  },
  "lulufresh": {
   "booking_checked": "2026-11-25",
@@ -16338,11 +16717,13 @@
   "booking": {
    "opentable": "https://www.opentable.com/r/madcap-san-anselmo"
   },
-  "booking_checked": "2026-11-25",
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "http://static1.squarespace.com/static/5b441f0096e76f9e5d3a98c2/t/5b8ff3258a922d86f162e788/1536160551916/new_web_right+side.png?format=1500w",
+  "site": "https://www.madcapmarin.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/d8448a1b8fb381be73d37151.webp"
  },
  "madera": {
   "booking": {
@@ -16639,13 +17020,13 @@
   "url": null
  },
  "mantra": {
-  "booking": {
-   "opentable": "https://www.opentable.com/r/mantra-india-mountain-view"
-  },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "http://static1.squarespace.com/static/6855d6ed073ca46242a835ad/t/689fa835ccc441281d756d0a/1755293749759/mantra.png?format=1500w",
+  "site": "https://www.mantrakitchen.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/e50c2df8f77aaae6b34eb12b.webp"
  },
  "manu": {
   "source": null,
@@ -17090,9 +17471,13 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/maybeck-s.webp"
  },
  "maysville": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://www.visitmaysvilleky.com/_assets_/images/translate-arrow.png",
+  "site": "https://www.visitmaysvilleky.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/967c2d8cf4a5d9a8e5b9c6ad.png"
  },
  "mazzini": {
   "source": null,
@@ -17207,14 +17592,22 @@
   "url": null
  },
  "melodywinebar": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://melodyla.com/system/photos/images/000/000/005/large/IMGL7983_Rev_1513641406.jpg",
+  "site": "https://melodyla.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/e07c56a55007f1db17f3aeb2.jpg"
  },
  "melvillevineyards": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://melvillewinery.com/wp-content/uploads/2023/12/2.jpg",
+  "site": "https://melvillewinery.com/?srsltid=AYCX9vJ4UHQbYuUqpBqTwZB0XyqjB9RN4uWmXhnmPnGw8ctDlLiKtn5n",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/e2097a94e52c09808d449e20.jpg"
  },
  "memphisminnies": {
   "confidence": "high",
@@ -17336,13 +17729,13 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/mersea.webp"
  },
  "mesagrill": {
-  "booking": {
-   "opentable": "https://www.opentable.com/r/mesa-grill-sedona"
-  },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://mesagrillsedona.com/wp-content/uploads/2023/05/Southwest-Chicken-Pasta.webp",
+  "site": "https://mesagrillsedona.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/7c11acd474bd27abe8d59502.webp"
  },
  "mescolanza": {
   "booking": {
@@ -17417,9 +17810,13 @@
   "url": null
  },
  "michaelmina": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://theminagroup.com/wp-content/uploads/2025/01/mina-og-homepage.jpg",
+  "site": "https://theminagroup.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/557bbc361bdb93d1cc700975.jpg"
  },
  "michaelminacaliforniastreet": {
   "source": null,
@@ -17452,9 +17849,13 @@
   "url": null
  },
  "michaelminas": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://theminagroup.com/wp-content/uploads/2025/01/mina-og-homepage.jpg",
+  "site": "https://theminagroup.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/557bbc361bdb93d1cc700975.jpg"
  },
  "michaelminasanfrancisco": {
   "source": null,
@@ -17582,9 +17983,13 @@
   "url": null
  },
  "milkcardamom": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://secure.gravatar.com/avatar/dc732e77aa529aee59afc708dc14fcec259a6ef6c92a5cb8f09454d5c59e31d0?s=300&d=mm&r=g",
+  "site": "https://milkandcardamom.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/fad7164226387bc32581e15d.jpg"
  },
  "millenium": {
   "source": null,
@@ -17653,9 +18058,13 @@
   "url": null
  },
  "mina": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://theminagroup.com/wp-content/uploads/2025/01/mina-og-homepage.jpg",
+  "site": "https://theminagroup.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/557bbc361bdb93d1cc700975.jpg"
  },
  "minagroup": {
   "confidence": "high",
@@ -17849,10 +18258,13 @@
   "url": null
  },
  "mixiote": {
-  "booking_checked": "2026-11-25",
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://static1.squarespace.com/static/5daaaec49a9f9f7b4aa7781d/t/644197f2ae33c1060f765df6/1707340148208/",
+  "site": "https://www.mixiotesf.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/ab93ff1231750a0a581b3360.webp"
  },
  "mixmandalaybayresortcasino": {
   "source": null,
@@ -18122,9 +18534,13 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/moomba.jpg"
  },
  "moonlightbrewingco": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "http://moonlightbrewing.com/cdn/shop/articles/craft-brewpubs-after-fires-by-Alvin-Jornada_1080px.png?v=1594852431",
+  "site": "https://moonlightbrewing.com/blogs/news/welcome-home-coffee-park?srsltid=AYCX9vI2lqvX7hh7jUGWlByI4ZgGjikTAq8fv5ju_n2W1aZ5fu3yZruc",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/f8c515b8adad360d99c62206.png"
  },
  "moonlightbrewingcounderlagunitasownership": {
   "source": null,
@@ -18215,13 +18631,13 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/morning-wood.jpg"
  },
  "moro": {
-  "booking": {
-   "resy": "https://resy.com/cities/wilmington-delaware-de/venues/moro"
-  },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "http://static1.squarespace.com/static/6369585a099aca37a3cade80/t/67fa138b0c327713e99a344d/1744442251837/moro-street-food-title-card.jpg?format=1500w",
+  "site": "https://www.moronapa.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/ed7f5ad39c571e8b3ba6746a.webp"
  },
  "mosslandinginn": {
   "source": null,
@@ -19335,15 +19751,22 @@
   "booking": {
    "resy": "https://resy.com/cities/florence-al/venues/odette"
   },
-  "site": "https://www.odette.org/",
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://d4nxuvifyiosw.cloudfront.net/Odette-Meta-Image.png",
+  "site": "https://www.odetteestate.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/7ba8f2e5af073886fb82fd42.png"
  },
  "odyssey": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://curiodyssey.org/wp-content/uploads/2025/06/3.png",
+  "site": "https://curiodyssey.org/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/ea1dbfd2d400d6b02a68751b.png"
  },
  "oenotri": {
   "booking": {
@@ -19475,13 +19898,13 @@
   "url": null
  },
  "oldpostoffice": {
-  "booking": {
-   "opentable": "https://www.opentable.com/r/the-old-post-office-burlingame"
-  },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://images.squarespace-cdn.com/content/v1/6a7e31dcf1544a3f1906437d/9be0c1ca-cca2-4087-9ed4-a8a12827ee53/OPO_Interior_06.jpg",
+  "site": "https://www.oldpostofficeburlingame.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/a1bc4c35c0f1961c722267bc.webp"
  },
  "olemainn": {
   "source": null,
@@ -19638,9 +20061,13 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/onsen.webp"
  },
  "oola": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://static.wixstatic.com/media/89833a_a3e57b733ef346b8a17ad017de71df20~mv2.jpeg/v1/fill/w_115,h_86,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/IMG_3010.jpeg",
+  "site": "https://www.oolasja.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/5553da6d0032579ae3309c5d.jpg"
  },
  "oprahwinfreyshousehold": {
   "source": null,
@@ -19737,9 +20164,13 @@
   "url": null
  },
  "osake": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://osake-sushi.com/wp-content/uploads/2022/02/7e5faa_3b18e6b40cb044c18fa0be53ae28c816_mv2.webp",
+  "site": "https://osake-sushi.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/67180a8e727c803a370e7783.webp"
  },
  "oshathai": {
   "confidence": "high",
@@ -19837,12 +20268,15 @@
  },
  "otto": {
   "booking": {
-   "opentable": "https://www.opentable.com/r/ottos-uptown-kitchen-kissel-uptown-oakland"
+   "resy": "https://resy.com/cities/montreal-qc/venues/bar-otto"
   },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://www.ottoconstruction.com/wp-content/uploads/2024/09/Homepage-Hero_v04-1024x731.webp",
+  "site": "https://www.ottoconstruction.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/1a72a58a05ab4dd35b007824.webp"
  },
  "outerlands": {
   "booking": {
@@ -20321,11 +20755,13 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/parada.webp"
  },
  "parada22": {
-  "booking_checked": "2026-11-25",
-  "site": "https://www.parada22.com/privacy-policy",
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://www.parada22.com/background.webp",
+  "site": "https://www.parada22.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/92e7af1c5930081a3119ca25.webp"
  },
  "paradita": {
   "source": null,
@@ -20342,9 +20778,13 @@
   "url": null
  },
  "paragon": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://stayparagon.com/wp-content/uploads/2023/05/paragon-corporate-housing-17.jpg",
+  "site": "https://stayparagon.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/702851272f3aa0e7fb61c44d.jpg"
  },
  "paragonattheclaremonthotel": {
   "source": null,
@@ -20509,10 +20949,13 @@
   "url": null
  },
  "pastis": {
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "http://pastispaloalto.com/imgs/hr.png",
+  "site": "http://pastispaloalto.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/a7970378dd493216b19784c4.png"
  },
  "patina": {
   "confidence": "high",
@@ -20553,9 +20996,13 @@
   "url": null
  },
  "paulinespizza": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://www.paulinespizza.com/images/BabyPie.jpg",
+  "site": "https://www.paulinespizza.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/24f89d7e6ef0b21d33de8f0b.jpg"
  },
  "paulinespizzawinebar": {
   "source": null,
@@ -20648,9 +21095,13 @@
   "url": null
  },
  "pejuwinery": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://www.peju.com/wp-content/uploads/2024/06/high_value.png",
+  "site": "https://www.peju.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/106d5b27aa7a564ffe300c76.png"
  },
  "pekopeko": {
   "confidence": "high",
@@ -20815,14 +21266,17 @@
  },
  "perse": {
   "booking": {
-   "opentable": "https://www.opentable.com/r/per-se",
    "tock": "https://www.exploretock.com/perse"
   },
+  "confidence": "low",
+  "evidence": "profile image from a handle linked by the venue's own site",
+  "handle": "perse",
+  "remote": "https://scontent-den2-1.xx.fbcdn.net/v/t39.30808-1/899640301_1443050048043984_4608356218699931034_n.avif?stp=dst-jpg_tt6&cstp=mx375x375&ctp=s375x375&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=3ab345&_nc_ohc=lc-c5R1f6R0Q7kNvwHPpLvQ&_nc_oc=Adq2HJdgseppvnUDfk56BN2sX90wIbxesEoOJaJgRCuEWwo5nOZ5d5SHMvpfGgUAr28&_nc_zt=24&_nc_ht=scontent-den2-1.xx&_nc_gid=cXRI0uKd2QN6k9WEneyrSg&_nc_ss=7b20f&oh=00_AQSInkyCceMDzTWmt2KlfoY_A-DSJiU16Xyw-6vlvHrM-A&oe=6B0031E5",
   "site": "https://thomaskeller.com/perseny/",
   "site_source": "verdict",
-  "source": null,
+  "source": "venue-social",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/f17aa904573b269b8ef679c8.jpg"
  },
  "personalchefroleforcanadianprimeministerjustintrudeau": {
   "source": null,
@@ -20976,9 +21430,14 @@
   "url": null
  },
  "picante": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "low",
+  "evidence": "profile image from a handle linked by the venue's own site",
+  "handle": "picanteberkeley",
+  "remote": "https://scontent-den2-1.cdninstagram.com/v/t51.2885-19/473679719_1115964293059685_1868276693781132702_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=GGfHOxxlFEWv9vYDAJ419yLBc_0ZbkULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=_3sL85c_iNMQ7kNvwFie13y&_nc_oc=AdoGcCHVg5-k1V0jFlDNdldJiizsXKnwJzTpaRR0zl3QlVTOTmRN73o26BiRJQNrFv0&_nc_zt=24&_nc_ht=scontent-den2-1.cdninstagram.com&_nc_ss=7b60f&_nc_ct=RQosPBUCFQIAAAA&oh=00_AQQ_0-du11jFYwvVfFXo9ou3brp8-tzcwd5tFAXdcJ-7Tg&oe=6B003AF5",
+  "site": "https://picanteberkeley.com/",
+  "source": "venue-social",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/42da5e4eed9fa15a3cce5aca.jpg"
  },
  "picassoatbellagioresortcasino": {
   "source": null,
@@ -21022,10 +21481,13 @@
    "opentable": "https://www.opentable.com/r/picco-restaurant-larkspur",
    "resy": "https://resy.com/cities/san-francisco-ca/venues/picco-restaurant"
   },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://restaurantpicco.com/wp-content/uploads/2022/08/pizzeriapiccorec.png",
+  "site": "https://restaurantpicco.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/389cc64385b2edc8f2dd9259.png"
  },
  "picn": {
   "source": null,
@@ -21051,10 +21513,13 @@
   "booking": {
    "opentable": "https://www.opentable.com/pier-23-cafe"
   },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://static1.squarespace.com/static/5c16d2c68f51301f59fa8ed6/t/5d72ed0961770c1847cb205f/1794466753210/",
+  "site": "https://www.pier23cafe.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/3e1c5ebe9af33ae8ec09f90d.webp"
  },
  "pier23cafe": {
   "booking": {
@@ -21247,10 +21712,13 @@
   "booking": {
    "opentable": "https://www.opentable.com/r/pippal-emeryville"
   },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://popmenucloud.com/cdn-cgi/image/width=1200,height=630,format=auto,fit=cover/yonkwsrd/fce6c5b2-4a82-4b5e-af41-8f683f326233.jpg",
+  "site": "https://www.pippaldublin.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/a946a3757667291e5ac711e0.jpg"
  },
  "piqueos": {
   "source": null,
@@ -21348,10 +21816,13 @@
   "url": null
  },
  "pizzahacker": {
-  "booking_checked": "2026-11-25",
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://d1w7312wesee68.cloudfront.net/LnsuSztbgo0wR1gLFe2iNDWiKKRufU_6q4q2twv8HN8/ext:webp/quality:85/plain/s3://toast-sites-resources-prod/restaurantImages/c16af49f-704e-4c0d-b092-7b516163aa90/IMG_7848.JPG",
+  "site": "https://hackersf.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/c8b3c8397b3d055b10fa6ac7.webp"
  },
  "pizzahackerbrickandmortar": {
   "source": null,
@@ -21391,9 +21862,13 @@
   "url": null
  },
  "pizzando": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://pizzandohealdsburg.com/images/gallery/diners.jpg",
+  "site": "https://pizzandohealdsburg.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/fc35c24ea521d7418c4a6ffa.jpg"
  },
  "pizzanostra": {
   "source": null,
@@ -21465,9 +21940,13 @@
   "url": null
  },
  "pizzeriapicco": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://restaurantpicco.com/wp-content/uploads/2022/08/pizzariapiccomain.jpg",
+  "site": "https://restaurantpicco.com/pizzeria-picco/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/8f973f5e9063bcadd5ff67eb.jpg"
  },
  "pizzeriazannabianco": {
   "source": null,
@@ -21599,10 +22078,13 @@
   "booking": {
    "opentable": "https://www.opentable.com/r/plumpjack-cafe-olympic-valley"
   },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "http://static1.squarespace.com/static/60f7312ba0055043aec1f9f1/t/6866ce50e87b6676dac5efea/1751567952998/PJ_CAFE-black-web.png?format=1500w",
+  "site": "https://www.plumpjackcafe.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/45db4142596c5c894792d96e.webp"
  },
  "plumpjackcafesanfrancisco": {
   "source": null,
@@ -21639,10 +22121,14 @@
   "booking": {
    "opentable": "https://www.opentable.com/poggio"
   },
+  "confidence": "low",
+  "evidence": "profile image from a handle linked by the venue's own site",
+  "handle": "PoggioTrattoria",
+  "remote": "https://scontent-den2-1.xx.fbcdn.net/v/t39.30808-1/396398930_818598950277449_780686571742068560_n.jpg?stp=dst-jpg_tt6&cstp=mx1528x1586&ctp=s720x720&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=3ab345&_nc_ohc=wOvqNI35JdEQ7kNvwH6urSj&_nc_oc=AdpY_w1BrQ2GX0pGizrtcG0b090Lmkv4t78RYzSS9awvAd18MC9_vfI-fXDeEwn93-Y&_nc_zt=24&_nc_ht=scontent-den2-1.xx&_nc_gid=d4Syb9hFWlFy12rNict9MA&_nc_ss=7b20f&oh=00_AQQ48_Eifi8803O2BLULXFE7M2bBU6us46gB39xMcEDRzQ&oe=6B001F44",
   "site": "https://www.poggiotrattoria.com/",
-  "source": null,
+  "source": "venue-social",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/553e00d4d9fa438bfbd1896e.jpg"
  },
  "pokeorigin": {
   "booking_checked": "2026-11-25",
@@ -21697,13 +22183,13 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/pomella.jpg"
  },
  "ponzu": {
-  "booking": {
-   "opentable": "https://www.opentable.com/r/ponzu-sushi-palm-springs"
-  },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://ponzusushibarsantaana.com/wp-content/uploads/2020/11/Untitled-1.jpg",
+  "site": "https://ponzusushibarsantaana.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/76a3c8090cf4e4446885c3d7.jpg"
  },
  "pop": {
   "source": null,
@@ -21779,9 +22265,13 @@
   "url": null
  },
  "porcellino": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://static1.squarespace.com/static/6966d09f9682ec3fc72b1486/t/6966d0a49682ec3fc72b1512/1794181293026/",
+  "site": "https://www.porcellinos.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/9ecb0302db47301e43ac472a.webp"
  },
  "porchparty": {
   "source": null,
@@ -21804,13 +22294,13 @@
   "url": null
  },
  "postino": {
-  "booking": {
-   "opentable": "https://www.opentable.com/r/postino"
-  },
-  "site": "https://www.postino.com/",
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://images.ctfassets.net/wguhd2dxl74h/LZ1LIzsimOeGiBo1Cicq0/9fc83af95c3778c2496be3e616bdd880/Upwardsholiday2620368-Indie2.jpg",
+  "site": "https://www.postino.com/locations/postino-park-place",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/b4a96ea41bf2a7c0d1b0c81c.jpg"
  },
  "postmeridianatnakedkitchen": {
   "source": null,
@@ -21840,13 +22330,13 @@
   "url": null
  },
  "prairie": {
-  "booking": {
-   "opentable": "https://www.opentable.com/r/prairie-san-francisco"
-  },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://prairieceramics.com/wpress/here/wp-content/uploads/2020/10/bw_tubes_lg-1024x750.jpg",
+  "site": "https://prairieceramics.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/82fbb33a448d98e8c2e8ee19.jpg"
  },
  "pratherranch": {
   "confidence": "high",
@@ -21935,10 +22425,13 @@
   "booking": {
    "opentable": "https://www.opentable.com/r/press-club"
   },
-  "site": "https://prepress.com/about/location/",
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://i0.wp.com/www.sfpublicpress.org/wp-content/uploads/2026/11/NW_EvergoodSmoke_04-scaled.jpg?resize=1200%2C900&ssl=1",
+  "site": "https://www.sfpublicpress.org/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/f1ba142d9ec9f417903e51c7.jpg"
  },
  "pressrestaurant": {
   "booking": {
@@ -22324,9 +22817,16 @@
   "url": null
  },
  "rakel": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "booking": {
+   "resy": "https://resy.com/cities/valencia-spain/venues/ca-rakel"
+  },
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://rakelesthetics.com/cdn/shop/files/contact_us__1.jpg?v=1774007256&width=10",
+  "site": "https://rakelesthetics.com/pages/contact",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/35d858a79ce132799e741e79.jpg"
  },
  "rakiraki": {
   "confidence": "high",
@@ -22343,9 +22843,13 @@
   "url": null
  },
  "rakirakiramentsukemen": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://rakirakiramen.com/wp-content/uploads/2024/05/opengraph.jpg",
+  "site": "https://rakirakiramen.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/a55e98cd269775dfe1e2f38d.jpg"
  },
  "rakirakisandiegobasedchain": {
   "source": null,
@@ -22436,9 +22940,13 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/range.jpg"
  },
  "rangelife": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "http://static1.squarespace.com/static/6451594ba6217b43a7dacbf8/t/64bb86d7236fe57b724286fe/1690011354992/RANGELIFE-239-final-web.jpg?format=1500w",
+  "site": "https://www.rangelifelivermore.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/47b1a070a6773a28d5eb00bd.webp"
  },
  "rangoonsuperstars": {
   "source": null,
@@ -22467,10 +22975,13 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/rasa.jpg"
  },
  "rasika": {
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://images.squarespace-cdn.com/content/v1/5f84ab2c9b71545e0f36a79a/1603312529828-LKVD5MC7K9SF7J4DFV2S/Cauliflower+Bezule.jpg",
+  "site": "https://www.rasikarestaurant.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/ff707a09bac1dfc852d4f71d.webp"
  },
  "rasikawestend": {
   "booking": {
@@ -22710,9 +23221,13 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/renaissance.png"
  },
  "renoir": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://www.renoirstaffing.com/wp-content/uploads/2024/09/AdobeStock_198986630.webp",
+  "site": "https://www.renoirstaffing.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/4e7a34eb1865a25928b7356e.webp"
  },
  "renwood": {
   "source": null,
@@ -22977,9 +23492,13 @@
   "url": null
  },
  "rickeys": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://static.spotapps.co/website_images/ab_websites/351047_website_v1/shared_image.jpg",
+  "site": "https://rickeysca.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/401c3b81d662369c0ffd8314.jpg"
  },
  "rickeysatinnmarin": {
   "source": null,
@@ -23038,10 +23557,13 @@
   "booking": {
    "opentable": "https://www.opentable.com/r/risibisi-petaluma"
   },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "http://static1.squarespace.com/static/5e7f952313d5e96dcd13d1f6/t/5fed1ced634c4829a83a73a1/1609374959833/risibisi_white.png?format=1500w",
+  "site": "https://risibisirestaurant.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/d9f75167f60347d8d24e7628.webp"
  },
  "rissa": {
   "site": "https://rissas.com/contact",
@@ -23311,10 +23833,13 @@
   "url": null
  },
  "rockenwagner": {
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://rockenwagner.com/wp-content/uploads/2023/09/pt2img-2.png",
   "site": "https://rockenwagner.com/",
-  "source": null,
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/a62907994ef248162c9571d5.png"
  },
  "rocketfish": {
   "source": null,
@@ -23340,10 +23865,14 @@
    "opentable": "https://www.opentable.com/r/roka-akor-san-francisco",
    "tock": "https://www.exploretock.com/rokaakorsanfrancisco"
   },
+  "confidence": "low",
+  "evidence": "profile image from a handle linked by the venue's own site",
+  "handle": "RokaAkor",
+  "remote": "https://scontent-den2-1.xx.fbcdn.net/v/t1.6435-1/59909145_2304516876271211_507258091746623488_n.jpg?stp=dst-jpg_tt6&cstp=mx780x782&ctp=s720x720&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=3ab345&_nc_ohc=0CUmBZsWv_UQ7kNvwE0B1Mo&_nc_oc=AdqpEE7z_pTtvlTXRaUmd21lqbqGjrTPLf6hjBDlXlpeQHz1P6XuhsFTh5PpPv1fxRg&_nc_zt=24&_nc_ht=scontent-den2-1.xx&_nc_gid=anHfMESe0MjCs8cmV5NOHQ&_nc_ss=7b20f&oh=00_AQS4xMHspUYk1rWQj6xelFJwhfQawrsqyezm0GrxV8GHpw&oe=6B21BDBD",
   "site": "https://rokaakor.com/san-francisco/",
-  "source": null,
+  "source": "venue-social",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/47a4c9f11b16406e77f9e380.jpg"
  },
  "rokaakorsanfrancisco": {
   "booking": {
@@ -23376,10 +23905,13 @@
   "booking": {
    "opentable": "https://www.opentable.com/r/rooh-palo-alto"
   },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://popmenucloud.com/cdn-cgi/image/width=1200,height=630,format=auto,fit=pad,background=transparent/fojgikpc/c1a7451b-4214-4b78-82ef-6ad9c0a0eb89.png",
+  "site": "https://www.roohrestaurants.com/palo-alto",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/536b77a7d1741d1b76f14aab.png"
  },
  "roohsanfrancisco": {
   "booking": {
@@ -23718,18 +24250,25 @@
   "url": null
  },
  "russianhouse1": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://www.russian-house1.com/wp-content/uploads/2016/02/1g-1.jpg",
+  "site": "https://www.russian-house1.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/7f8f26a1ecfb926ceb5e9670.jpg"
  },
  "russianriverbrewingcompany": {
   "booking": {
    "opentable": "https://www.opentable.com/r/russian-river-brewing-company-santa-rosa"
   },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://www.russianriverbrewing.com/wp-content/uploads/2024/07/RRBC-OG-Thumbnail.jpg",
+  "site": "https://www.russianriverbrewing.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/bfa200606e7595b3009c11a3.jpg"
  },
  "russiantearoom": {
   "site": null,
@@ -24007,9 +24546,16 @@
   "url": null
  },
  "samovartea": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "booking": {
+   "opentable": "https://www.opentable.com/r/samovar-tea-lounge-yerba-buena-gardens"
+  },
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "http://www.samovartea.com/cdn/shop/files/samovar_tea.webp?v=1773706114",
+  "site": "https://www.samovartea.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/b3e0123843e3f4f19ad97d23.png"
  },
  "samovarzenvalley": {
   "source": null,
@@ -24026,9 +24572,16 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/samsara.png"
  },
  "samschowderhouse": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "booking": {
+   "opentable": "https://www.opentable.com/r/sams-chowder-house-half-moon-bay"
+  },
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://samschowderhouse.com/wp-content/uploads/yootheme/cache/20/fresh-sustainable-seafood-clambake-for-two-20b314c5.jpg",
+  "site": "https://samschowderhouse.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/3136e7271e2262ffd464481b.jpg"
  },
  "samslogcabin": {
   "confidence": "high",
@@ -24057,9 +24610,13 @@
   "url": null
  },
  "sanaacafe": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://thesanaacafe.com/assets/my-hero.png",
+  "site": "https://www.thesanaacafe.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/1382ed41b117c33b10970244.png"
  },
  "sanaacafesanrafaellocation": {
   "source": null,
@@ -24230,13 +24787,13 @@
   "url": null
  },
  "santino": {
-  "booking": {
-   "resy": "https://resy.com/cities/mexico-city-mexico/venues/santino"
-  },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://irp.cdn-website.com/216c5c0a/dms3rep/multi/opt/rs-h-650-cg-true-f7f71b24-1920w.jpeg",
+  "site": "https://www.santinoseats.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/f3d1ba3b08d3131dc8f547de.jpg"
  },
  "sapporoyaramen": {
   "source": null,
@@ -24343,9 +24900,13 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/sawyer-cellars.jpg"
  },
  "sazerac": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://www.sazerachouse.com/wp-content/uploads/2021/10/sazerachouse-3512-scaled.jpg",
+  "site": "https://www.sazerachouse.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/10eda36336cbae05c03e5d86.jpg"
  },
  "scalas": {
   "booking": {
@@ -24431,13 +24992,14 @@
   "url": null
  },
  "scomas": {
-  "booking": {
-   "opentable": "https://www.opentable.com/r/scomas-fishermans-wharf"
-  },
+  "closed": true,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://scomas.com/wp-content/uploads/2026/06/Scomas_August2023_CarlyHackbarthc.jpg-6-scaled-e1781582776325.jpg",
   "site": "https://scomas.com/",
-  "source": null,
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/12ea3b435d6d3dffae101695.jpg"
  },
  "scomasrestaurant": {
   "confidence": "high",
@@ -25053,9 +25615,13 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/skool.png"
  },
  "skywalkerranch": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://static.wixstatic.com/media/4e2d4a_dcf5e4d5ee82431dbd5f7094f884415e%7Emv2_d_1500_1500_s_2.png/v1/fit/w_2500,h_1330,al_c/4e2d4a_dcf5e4d5ee82431dbd5f7094f884415e%7Emv2_d_1500_1500_s_2.png",
+  "site": "https://www.skywalkerretreats.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/7db8a0e23ff0e58717ddf05d.png"
  },
  "slanteddoor": {
   "site": "https://slanteddoor.com/sanfrancisco",
@@ -25481,9 +26047,14 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/soon-and-soon-souvenir-shop.jpg"
  },
  "sophies": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "low",
+  "evidence": "profile image from a handle linked by the venue's own site",
+  "handle": "sophiescrepessfca",
+  "remote": "https://scontent-den2-1.cdninstagram.com/v/t51.2885-19/104156503_694235847807878_5985231065222582089_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=GFdNNQaGUxlhZ3cCAEmPOVXxzw9TbkULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=Ubalu2Gf32MQ7kNvwFTQEHb&_nc_oc=AdryP33XYtag5lrpqP07IAE8PWmx9VogMn3L3_JFvjFx5LfvRd6KivuoJEIW8RLhOfU&_nc_zt=24&_nc_ht=scontent-den2-1.cdninstagram.com&_nc_ss=7b60f&_nc_ct=RQosPBUCFQIAAAA&oh=00_AQS_RstSeQzHyPeOtr4YPGCSsS-YRhXisvUjoHG2xYQHug&oe=6B002822",
+  "site": "https://sophiescrepessf.com/order",
+  "source": "venue-social",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/f470028e4611d7bd071cd302.jpg"
  },
  "sophieskitchen": {
   "source": null,
@@ -25531,10 +26102,14 @@
   "booking": {
    "opentable": "https://www.opentable.com/r/souley-vegan-oakland"
   },
-  "site": null,
-  "source": null,
+  "confidence": "low",
+  "evidence": "profile image from a handle linked by the venue's own site",
+  "handle": "souleyvegan",
+  "remote": "https://scontent-den2-1.cdninstagram.com/v/t51.82787-19/629539516_18559406305043446_5166922362900433998_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=GLwChiX24w2Eru9BAE7Ms3aDmLRHbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=Tdoa605jFmsQ7kNvwFqMNPT&_nc_oc=AdqKVgM0sOUDKeJVxPrET6mR7mPxfCxgvlsDGocFKksWUgUMnT-MKMbQ4LZ_Hm21kp0&_nc_zt=24&_nc_ht=scontent-den2-1.cdninstagram.com&_nc_gid=_H5zJbmx4wjBcX3XCMANag&_nc_ss=7b60f&_nc_ct=RQosPBUCFQIAAAA&oh=00_AQRYfpwjluKNc6DB5DW9n4LzM2DwFJzUxIKTFKo1OnMLuw&oe=6B002BA9",
+  "site": "https://souleyvegan.com/order",
+  "source": "venue-social",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/fafb01c9d0f31afb062e2b17.jpg"
  },
  "sousbeurrekitchen": {
   "booking": {
@@ -25792,10 +26367,13 @@
   "booking": {
    "opentable": "https://www.opentable.com/r/spruce-san-francisco"
   },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://images.squarespace-cdn.com/content/v1/5ef4415eaf1461266c00a316/1597779245368-S23M1M9E77EP3I9SFEN4/Spruce_Duck.jpg",
+  "site": "https://www.sprucesf.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/c4b0f39ea575146f0de03069.jpg"
  },
  "spruceandsonsdaughters": {
   "source": null,
@@ -26026,9 +26604,13 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/state-flour-pizza.jpg"
  },
  "stateflourpizzacompany": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://img1.wsimg.com/isteam/ip/3d76e938-9681-4de7-b14b-e21afb677c53/State%20Flour%20Pizza%20Cover%20Image.png",
+  "site": "https://stateflourpizza.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/ec97385c9165f513e8a4f79b.jpg"
  },
  "statelineroadsmokehouse": {
   "confidence": "medium",
@@ -26193,9 +26775,13 @@
   "url": null
  },
  "stookeysclubmoderne": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://static.wixstatic.com/media/b197fd_df6be280d6c14b509f2d5ac13921a0c6%7Emv2.jpg/v1/fit/w_2500,h_1330,al_c/b197fd_df6be280d6c14b509f2d5ac13921a0c6%7Emv2.jpg",
+  "site": "https://www.stookeysclubmoderne.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/a23b11956465d05678a3589b.jpg"
  },
  "stowlakeboathouseandcaf": {
   "source": null,
@@ -26348,9 +26934,13 @@
   "url": null
  },
  "sunmoonstudio": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://images.squarespace-cdn.com/content/v1/666a3a003813a964e7711011/9f2fc2ba-44b7-4233-af61-5606c1ed94e2/sun+moon+-+Off+black.png",
+  "site": "https://www.sunmoonstudio.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/562b30da36ba9adc79cf86f8.png"
  },
  "sunnyside": {
   "confidence": "high",
@@ -26410,10 +27000,13 @@
   "url": null
  },
  "surfspot": {
-  "site": "https://thesurfatlas.com/surfing-in-the-usa/surfing-in-san-francisco/",
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://www.surfertoday.com/images/stories/fort-point-san-fran.jpg",
+  "site": "https://www.surfertoday.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/89f67e097532e6439e1e1d7e.jpg"
  },
  "sushibyscratchhealdsburg": {
   "source": null,
@@ -26526,10 +27119,13 @@
   "booking": {
    "opentable": "https://www.opentable.com/r/sweet-maple-sf-san-francisco"
   },
-  "site": "https://www.sweetmaplesf.com/",
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://popmenucloud.com/cdn-cgi/image/width=1200,height=630,format=auto,fit=cover/vibodwzr/708925b2-f575-4428-a4d4-3f26529c859b.jpg",
+  "site": "https://www.sweetmaplesf.com/items/blackstone",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/213c0c3e9a3510f1e498a520.jpg"
  },
  "sweetmaplecoffeeshop": {
   "booking_checked": "2026-11-25",
@@ -26974,10 +27570,13 @@
   "booking": {
    "opentable": "https://www.opentable.com/wayfare-tavern"
   },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "http://static1.squarespace.com/static/69e672b8ac986f5825fb2ab5/t/69e85d20fa548a09b36a49f3/1776835872575/Wayfare+Tavern.png?format=1500w",
+  "site": "https://www.wayfaretavern.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/e2ac6010913608852a6e3424.webp"
  },
  "taverna": {
   "confidence": "high",
@@ -27093,13 +27692,13 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/temescal-brewing.webp"
  },
  "tempest": {
-  "booking": {
-   "tock": "https://www.exploretock.com/tempestbar"
-  },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://www.tempestmusic.com/images/BP624543-X3.jpg",
+  "site": "https://www.tempestmusic.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/57bc5235ef6d897acb4d5b4d.jpg"
  },
  "tempestandbox": {
   "source": null,
@@ -27159,13 +27758,13 @@
   "url": null
  },
  "terrapincreek": {
-  "booking": {
-   "opentable": "https://www.opentable.com/terrapin-creek-cafe-and-restaurant"
-  },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://www.terrapincreekcafe.com/img/terrapin_creek_cafe.jpg",
+  "site": "https://www.terrapincreekcafe.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/46a24add772979b76c782106.jpg"
  },
  "terrapincrossroads": {
   "confidence": "high",
@@ -27232,13 +27831,13 @@
   "url": null
  },
  "theahwahnee": {
-  "booking": {
-   "opentable": "https://www.opentable.com/r/the-ahwahnee-hotel-yosemite"
-  },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://secure.gravatar.com/avatar/ce02bae9cfa9028053633c1493c13ed94e1eeb616dd6cbf4ed8ac35962276220?s=96&d=mm&r=g",
+  "site": "https://ahwahnee-yosemite.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/3edb7c5f0d076aa4286b898c.png"
  },
  "thealembic": {
   "booking": {
@@ -27336,9 +27935,13 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/the-beehive.webp"
  },
  "thebird": {
-  "booking_checked": "2026-11-25",
-  "source": null,
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://images.getbento.com/accounts/35ef20bf607c83753d46887f03046d3b/media/images/78187the-bird-text.png?w=1200&fit=fill&auto=compress,format&cs=origin&h=600&bg=EDEDF1&pad=100",
+  "site": "https://www.thebirdsf.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/003a8b7fd24f877a80cb4180.jpg"
  },
  "theblackcat": {
   "booking": {
@@ -27724,13 +28327,13 @@
   "url": null
  },
  "thekeystone": {
-  "booking": {
-   "opentable": "https://www.opentable.com/the-keystone"
-  },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://cdn.prod.website-files.com/66cc68fc984f55062a489fe2/6705c53a10868238cc658932_openGraph.png",
+  "site": "https://www.keystone.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/ff74640e00accf0cbc024730.png"
  },
  "thekitchentable": {
   "booking": {
@@ -27848,13 +28451,13 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/the-mill.webp"
  },
  "themonkskettle": {
-  "booking": {
-   "opentable": "https://www.opentable.com/r/monks-kettle-oakland"
-  },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://static.spotapps.co/website_images/shared_image/326405_landing_share_image.jpg",
+  "site": "https://monkskettle.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/f88d8e17f23170c7895acc9e.jpg"
  },
  "themorris": {
   "booking": {
@@ -28150,12 +28753,12 @@
  },
  "thesouledomain": {
   "confidence": "high",
-  "evidence": null,
-  "remote": null,
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://souledomain.com/wp-content/uploads/2018/06/scallops.png",
   "site": "https://souledomain.com/",
-  "source": null,
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/bcbf81a21d41f00d7f45cb43.png"
  },
  "thespinstersisters": {
   "booking": {
@@ -28870,9 +29473,13 @@
   "url": null
  },
  "travigne": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://www.travignepizzeria.com/wp-content/uploads/2021/07/ptv-splash-pizza-scaled.jpg",
+  "site": "https://www.travignepizzeria.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/6c3f2d5eaadfc47717fd4733.jpg"
  },
  "tresagaves": {
   "source": null,
@@ -28966,14 +29573,13 @@
   "url": null
  },
  "tropisueno": {
-  "booking": {
-   "opentable": "https://www.opentable.com/r/tropisueno"
-  },
-  "booking_checked": "2026-11-25",
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://popmenucloud.com/cdn-cgi/image/width=1200,height=630,format=auto,fit=cover/hcxwfpla/c5357daf-ab8b-4735-afa5-8feafde64846.jpg",
+  "site": "https://www.tropisueno.com/?srsltid=AYCX9vIJAllygD1BZ6zR9vJbdFw3sOM-fv4jGmbdI6n5XoAOmPcdtOJ-",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/d2193b91cf4b85c5946c2268.jpg"
  },
  "tropisueo": {
   "confidence": "high",
@@ -29800,9 +30406,13 @@
   "url": null
  },
  "vinga": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/lovp_0n5gcan6tv8srrmym36dp3wnsx/832f3edfb777d5597b9c05a3e643ac9b_1792007157289.png",
+  "site": "https://vingatherapy.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/511a8dd48d301bf1a9b57514.png"
  },
  "vinyl": {
   "confidence": "high",
@@ -29811,7 +30421,7 @@
   "site": "https://originalsvinyl.com/",
   "source": "venue-website",
   "status": "found",
-  "url": "venue-images/vinyl.jpg"
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/ad544b03ca8d773dd36efcf5.jpg"
  },
  "vinylcoffeewinebar": {
   "source": null,
@@ -29930,10 +30540,13 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/wahpepah-s-kitchen.webp"
  },
  "waldorfastoria": {
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://waldorfastoriabeverlyhills.com/wp-content/themes/wa-beverly-hills-full/img/WABH-lobby-image-1200x630.jpg",
+  "site": "https://waldorfastoriabeverlyhills.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/c8f9d359906eb3df19b3be39.jpg"
  },
  "waldorfastoriaspeacockalley": {
   "source": null,
@@ -30023,7 +30636,7 @@
   "site": "https://www.waterbarsf.com/",
   "source": "venue-website",
   "status": "found",
-  "url": "venue-images/waterbar.jpg"
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/e3417282585730601207395a.jpg"
  },
  "waterbargerestauranttavern": {
   "source": null,
@@ -30077,10 +30690,13 @@
   "booking": {
    "opentable": "https://www.opentable.com/wayfare-tavern"
   },
-  "booking_checked": "2026-11-25",
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "http://static1.squarespace.com/static/69e672b8ac986f5825fb2ab5/t/69e85d20fa548a09b36a49f3/1776835872575/Wayfare+Tavern.png?format=1500w",
+  "site": "https://www.wayfaretavern.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/e2ac6010913608852a6e3424.webp"
  },
  "wayfaretavernandmourad": {
   "source": null,
@@ -30099,7 +30715,7 @@
   "site": "https://weaverscoffee.com/?srsltid=AYCX9vKZ8UJfEWRUKaTzMj8rLv9xSq0ZO4JZRFBy5KqRc9d_XMaYX5bx",
   "source": "venue-website",
   "status": "found",
-  "url": "venue-images/weaver-s-coffee-tea.jpg"
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/cdbe27925c1a39b39810b394.jpg"
  },
  "wefeastsfatchasecenter": {
   "source": null,
@@ -30492,10 +31108,16 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/wolfsbane.jpg"
  },
  "woodbridge": {
-  "site": null,
-  "source": null,
+  "booking": {
+   "resy": "https://resy.com/cities/woodbridge-va/venues/dok-khao-woodbridge"
+  },
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://www.woodbridgegroup.com/Areas/CMS/Assets/img/fb_share.jpg",
+  "site": "https://www.woodbridgegroup.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/f68224cb4a1fee17a0de1baf.jpg"
  },
  "woodhousefishco": {
   "booking": {
@@ -30580,9 +31202,13 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/xolo.png"
  },
  "xolotaqueria": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://framerusercontent.com/assets/ZpiidPcx9S7JrH6q3c8ZIwXOe6U.png",
+  "site": "https://xolotaqueria.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/1251cf8804bc9c822a0af2bc.png"
  },
  "xyz": {
   "source": null,
@@ -30677,10 +31303,13 @@
   "booking": {
    "resy": "https://resy.com/cities/oakland-ca/venues/yonsei-handrolls"
   },
-  "site": null,
-  "source": null,
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "http://static1.squarespace.com/static/62c78794eee4de359edd8fd5/t/67f9e73266c94d72bf343e28/1663854218722/Yonsei-Handrolls-Oakland-Sushi-Sake-Cocktails-2.jpg?format=1500w",
+  "site": "https://www.yonseihandrolls.com/",
+  "source": "venue-website",
   "status": "found",
-  "url": null
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/5b7d73f87d29e6ece84a514c.webp"
  },
  "yorkstreetcollective": {
   "confidence": "high",
@@ -30843,9 +31472,13 @@
   "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/zero-zero.jpg"
  },
  "zibibbo": {
-  "source": null,
-  "status": "absent",
-  "url": null
+  "confidence": "high",
+  "evidence": "declared image on the venue's own site",
+  "remote": "https://zibibbo73.com/img/IMG_6430.JPG",
+  "site": "https://zibibbo73.com/",
+  "source": "venue-website",
+  "status": "found",
+  "url": "https://nc6n4or2lzodx2uo.public.blob.vercel-storage.com/venue-images/f4c3bd80a7b0e62686eec30e.jpg"
  },
  "zingari": {
   "booking": {
