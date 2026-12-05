@@ -8,23 +8,23 @@
 ## Changes by Category
 
 ### Other
+- The latest click owns the rail; an article is not a branch
+- The card never borrows another room; a pin click always reaches the rail
+- A restaurant click never leaves the rail empty; the search survives its index
+- 10 (fix): the facet-empty branch referenced the retired coverage constants
+- 10 (tests): the attribution locks follow the scheme-gated image render
+- 10: the facet coverage notes are measured, not remembered
+- 8: a server-active role chip now tells assistive tech it is pressed
+- 7, 9: the explorer renders links through the one shared gate
+- 6: a mentor named null leaves the timeline, and the pipeline stops writing it
+- 5: publication dates are captured in principle and empty in fact
+- 4: the sources story matches the measured mix, and the score's divisor is named
+- 2: the precision disclosure states all three figures
+- 1: the funnel says what the graph actually draws
+- The card says whose tree it is; the map cannot lie about what it drew
 - The crawler rewrite anchors its match to the whole user agent
 - A card for every kitchen in the ledger, and a share that opens the dossier
 - The ledger named a mentor "null"; the guard cleared the count, not the field
 - The share card pointed at a dead host: og:image follows production
 - Five findings from the review of #37, fixed
 - The constellation becomes the record: a fraction of the tree, named
-- The front door answers with the live graph, and the brand gets its card
-- One stray brace silenced the whole report
-- A kitchen answers with its profile, and the reservations follow
-- The rail says it once, with air between the sections
-- A wide family is a long outline, not a chart
-- A record of rankings, and a report of the record, join the site
-- A dry run counts photos without asking anyone for a passport
-- The publisher's own lockstep test moves with its new signature
-- The publisher earns its own credentials instead of borrowing a dead token
-- A photograph rejoins the record only when the site is the venue it names
-- Two hundred and two recovered venue photographs rejoin the record
-- The map is a function of the commit, not of the machine that drew it
-- A changelog cannot contain the commit that carries it, so the drift gate checks the repo map only
-- Regenerate the atlas so the record matches the repo it describes

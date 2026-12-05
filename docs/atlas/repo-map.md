@@ -46,7 +46,7 @@ bone-fides/
 
 | Extension | Count |
 |-----------|-------|
-| `.py` | 79 |
+| `.py` | 80 |
 | `.html` | 27 |
 | `.json` | 22 |
 | `.md` | 19 |
