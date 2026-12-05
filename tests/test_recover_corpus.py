@@ -6,8 +6,20 @@ lock the pricing math and the stop condition; no network, no API calls.
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from scripts.recover_corpus import cost_usd, family
+from scripts.recover_corpus import cost_usd, family, partition
 from src.extract import _content_text
+
+
+def test_partition_covers_every_url_exactly_once():
+    urls = [f"https://example.com/{i}" for i in range(11)]
+    parts = partition(urls, 4)
+    assert sorted(u for p in parts for u in p) == sorted(urls)
+    assert all(len(p) in (2, 3) for p in parts)  # 11 / 4
+
+
+def test_partition_of_one_keeps_order():
+    urls = ["a", "b", "c"]
+    assert partition(urls, 1) == [["a", "b", "c"]]
 
 
 def test_content_text_accepts_sdk_part_lists():
