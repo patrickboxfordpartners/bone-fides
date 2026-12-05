@@ -445,8 +445,8 @@
         <p class="kicker">The kitchen lineage of San Francisco</p>
         <h1 id="hero-h">Every kitchen in this city <em>came from somewhere.</em></h1>
         <p class="lede">Bone Fides follows the cooks: <b><span data-fig="lede-moves">—</span></b> chef
-           moves on display, each with the sentence that states it and a link to the article that
-           printed it. Open a family tree, then book the table.</p>
+           moves pass the citation gate, each with the sentence that states it and a link to the
+           article that printed it. Open a family tree, then book the table.</p>
         <div class="herocta">
           <a class="cta" id="cta-tree" href="/tree">Open the tree
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8 3.5 12.5 8 8 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -551,12 +551,17 @@
     <p class="slabel">Proof</p>
     <h2 class="shead">Nothing here is asserted. <em>It is cited.</em></h2>
     <p class="sbody"><b><span data-fig="p-edges">—</span></b> moves are on record, each with a quote found
-       word for word in its article. The site displays <b><span data-fig="p-gate">—</span></b> of them: only
-       those whose quote itself states a career move. A guest shift, a pop-up or a supplier credit stays
-       off the page.</p>
+       word for word in its article. Of those, <b><span data-fig="p-gate">—</span></b> pass the citation
+       gate — only those whose quote itself states a career move — and <b><span data-fig="p-kept">—</span></b>
+       join the graph with a named person and a real kitchen. A guest shift, a pop-up or a supplier credit
+       stays off the page.</p>
+    <p class="sbody">The record is reported almost entirely by Eater SF (<span data-fig="src-eater">—</span>
+       moves) and SFGATE (<span data-fig="src-sfgate">—</span>); the Chronicle supplies
+       <span data-fig="src-chron">—</span>, and independent writers <span data-fig="src-other">—</span>.</p>
     <div class="stats" aria-label="The record in figures, live">
       <div class="stat"><b id="n-edges">—</b><span>Moves on record</span>
-        <small><span data-fig="p-gate-2">—</span> displayed after the citation gate ·
+        <small><span data-fig="p-gate-2">—</span> pass the citation gate;
+          <span data-fig="p-kept">—</span> join the graph ·
           <span data-fig="p-precision">—</span> true in a labelled sample</small></div>
       <div class="stat"><b id="n-people">—</b><span>Chefs named</span></div>
       <div class="stat"><b id="n-venues">—</b><span>Kitchens</span></div>
@@ -704,16 +709,22 @@ window.addEventListener('DOMContentLoaded', function () {
     var g = d.graph || {}, gate = d.gate || {};
     var st = g.starred || {}, bk = d.booking || {};
     var cov = (d.live && d.live.coverage) || {};
+    var tiers = (d.live && d.live.tiers) || {};
     setFig('dl-gate', fmt(g.gate_passed));
     setFig('dl-linked', fmt(g.kitchens_linked));
     setFig('lede-moves', fmt(g.gate_passed));
     setFig('p-gate', fmt(g.gate_passed));
     setFig('p-gate-2', fmt(g.gate_passed));
+    setFig('p-kept', fmt(g.moves_kept));
     if (gate.precision) setFig('p-precision', (gate.precision * 100).toFixed(1) + '%');
     setFig('st-linked', fmt(st.linked));
     setFig('st-total', fmt(st.total));
     setFig('bk-kitchens', fmt(bk.graph_kitchens));
     setFig('cv-date', fmt(cov.date));
+    setFig('src-eater', fmt(tiers.eater));
+    setFig('src-sfgate', fmt(tiers.sfgate));
+    setFig('src-chron', fmt(tiers.sfchronicle));
+    setFig('src-other', fmt(tiers.other));
   }).catch(function () {});
 
   /* ── /api/ledger: the featured names, the plate tables ── */

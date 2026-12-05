@@ -78,4 +78,19 @@ def find_edges(es, query, index=INDEX, size=20, role=None, era=None, hood=None):
         body["post_filter"] = gates[0]
     elif gates:
         body["post_filter"] = {"bool": {"filter": gates}}
-    return es.search(index=index, body=body)["hits"]["hits"]
+    try:
+        return es.search(index=index, body=body)["hits"]["hits"]
+    except Exception:
+        # The hybrid request needs the index to embed the query text for
+        # the sparse_vector leg; when that inference endpoint is down
+        # (observed: ES Cloud returns 403 for the whole request) every
+        # search 500s. Retry the keyword leg alone — the same BM25 match
+        # on names and evidence, the same facet gates, and every row
+        # still carries its citation. Only the ranking signal drops. If
+        # the index itself is down, this raises too and the caller's
+        # index_unreachable path takes over.
+        retry = {"size": size,
+                 "retriever": body["retriever"]["rrf"]["retrievers"][0]}
+        if "post_filter" in body:
+            retry["post_filter"] = body["post_filter"]
+        return es.search(index=index, body=retry)["hits"]["hits"]

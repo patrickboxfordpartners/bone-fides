@@ -387,6 +387,14 @@
   /* the same booking pills, in the dossier header */
   .bookrow { display: flex; flex-wrap: wrap; margin-top: 12px; }
 
+  /* ── a venue with no cited lineage still gets its card ── */
+  .vprofile { border: 1px solid var(--faint); background: var(--bg2);
+              border-radius: 6px; padding: 20px 22px 16px; margin-bottom: 18px; }
+  .vprofile .vname { font-size: clamp(22px, 2.4vw, 28px); font-weight: 420; line-height: 1.2; }
+  .vprofile .vstar { color: var(--gold); }
+  .vprofile .vstarline { font-size: 12.5px; color: var(--gold); letter-spacing: .04em; margin-top: 6px; }
+  .vprofile .src { margin-top: 12px; }
+
   /* ── a11y ─────────────────────────────────── */
   .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
   :focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
@@ -586,6 +594,7 @@
   </form>
 </dialog>
 
+<script src="/lineage.js" defer></script>
 <script>
 const Q = document.getElementById('q'), SUGG = document.getElementById('sugg'), CARD = document.getElementById('card');
 /* The rail head folds away while a dossier is on screen (body.has-dossier)
@@ -598,6 +607,13 @@ new MutationObserver(() => {
 const SEEDS = ['Betelnut', 'Gitane', 'Cotogna', 'Outerlands', 'Finn Town', 'China Live', 'Maria Isabel'];
 
 function esc(s){ return (s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+/* Lineage is the one shared renderer (ui/lineage.js, loaded with defer):
+   its esc also escapes apostrophes and its safeUrl gates a link to
+   http(s). Render paths run after fetches resolve, well after deferred
+   scripts execute, so Lineage is present; the fallbacks keep the exact
+   same properties if it ever failed to load. */
+function Lesc(s){ return window.Lineage ? Lineage.esc(s) : esc(String(s == null ? '' : s).replace(/'/g, '&#39;')); }
+function LsafeUrl(u){ return window.Lineage ? Lineage.safeUrl(u) : ((u && /^https?:\/\//.test(u)) ? u : null); }
 /* Punctuation-loose comparison keys — mirrors the server's _loose() rule:
    a reader who drops the apostrophe ("Mister Jius") or the plus
    ("flour water") still names the same kitchen. */
@@ -736,7 +752,9 @@ const IG_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 function igBadge(name, aliases){
   const h = IG[name] || (aliases || []).find(a => IG[a]);
   if(!h) return '';
-  return ' <a class="igbadge" href="https://www.instagram.com/' + h + '/" target="_blank" rel="noopener" title="' + esc(name) + ' on Instagram ( @' + h + ')" aria-label="' + esc(name) + ' on Instagram ( @' + h + ')">' + IG_SVG + 'ig</a>';
+  const url = LsafeUrl('https://www.instagram.com/' + h + '/');
+  if(!url) return '';
+  return ' <a class="igbadge" href="' + Lesc(url) + '" target="_blank" rel="noopener" title="' + Lesc(name) + ' on Instagram ( @' + Lesc(h) + ')" aria-label="' + Lesc(name) + ' on Instagram ( @' + Lesc(h) + ')">' + IG_SVG + 'ig</a>';
 }
 
 // ── rail head ──
@@ -807,8 +825,6 @@ let serverRole = null;
 // facet coverage notes (roadmap 4.4) — travel from the server too, but these
 // constants keep the chips self-explanatory even when render() is called
 // with kept data
-const ERA_COVERAGE = 'dates on 15% of cited moves';
-const HOOD_COVERAGE = 'neighborhoods on 43% of cited moves';
 let serverEra = null;
 let serverHood = null;
 let lastRunQ = null;
@@ -869,6 +885,18 @@ async function run(opts){
   }
   if(mine !== lastFetch) return;
   CARD.setAttribute('aria-busy','false');
+  /* the index was unreachable but the venue itself is knowable from the
+     bundled city files: its card renders (name, star, verified booking)
+     with the outage said plainly, and the retry still offered */
+  if(d.index_unreachable){
+    const vp = d.venue ? venueCard(d.venue) : '';
+    CARD.innerHTML = vp
+      + `<div class="err" role="alert">The lineage index can’t be reached right now, so no cited moves can be shown. <button class="chip" type="button" data-action="retry">Try again</button></div>`;
+    if(window.__bfHighlight) window.__bfHighlight(q);
+    else window.__bfPendingHighlight = q;
+    scrollResultIntoView();
+    return;
+  }
   /* resolved=false means nothing in the record actually IS the query.
      The API returns an empty dossier in that case. */
   if(d.resolved === false){
@@ -894,17 +922,20 @@ async function run(opts){
       const bits = [];
       const cov = [];
       if(namedRole) bits.push('role ' + esc(namedRole)); // role is stamped on every row — no coverage caveat
-      if(namedEra){ bits.push('era ' + esc(namedEra)); cov.push(d.era_coverage || ERA_COVERAGE); }
-      if(namedHood){ bits.push('neighborhood ' + esc(namedHood)); cov.push(d.hood_coverage || HOOD_COVERAGE); }
+      if(namedEra){ bits.push('era ' + esc(namedEra)); cov.push(d.era_coverage || ''); }
+      if(namedHood){ bits.push('neighborhood ' + esc(namedHood)); cov.push(d.hood_coverage || ''); }
       const which = bits.join(' + ');
       const covNote = cov.length ? ' — ' + cov.join(', ') + '.' : '';
+      const filterCard = d.venue ? venueCard(d.venue) : '';
       if(!which){
         // filter state exists client-side but the server dropped/never
         // validated it — the plain empty state is the honest one
-        CARD.innerHTML = '<div class="empty">“' + esc(q) + '” has no cited moves in the record under the active filters.'
+        CARD.innerHTML = filterCard
+          + '<div class="empty">“' + esc(q) + '” has no cited moves in the record under the active filters.'
           + ' <button type="button" class="chip" data-facetclear="all">clear the filter</button></div>';
       } else {
-      CARD.innerHTML = '<div class="empty">“' + esc(q) + '”' + (d.facet_empty ? ' is in the record, but none of its cited moves carry ' + which : ' has no cited moves under ' + which)
+      CARD.innerHTML = filterCard
+        + '<div class="empty">“' + esc(q) + '”' + (d.facet_empty ? ' is in the record, but none of its cited moves carry ' + which : ' has no cited moves under ' + which)
         + covNote
         + ' <button type="button" class="chip" data-facetclear="all">clear the filter</button></div>';
       }
@@ -915,6 +946,16 @@ async function run(opts){
     }
     const close = (d.identity || []).slice(0, 6).map(c =>
       `<button type="button" class="chip" data-pick="${esc(c.name)}">${esc(c.name)}</button>`).join('');
+    if(d.venue){
+      // a known venue with no cited lineage: its card, then the honest
+      // line — no cited moves yet, not "not in the record"
+      CARD.innerHTML = venueCard(d.venue)
+        + '<div class="empty">No cited moves name “' + esc(d.venue.name) + '” yet, so there is no lineage to show — only what the city files verify.</div>';
+      if(window.__bfHighlight) window.__bfHighlight(q);
+      else window.__bfPendingHighlight = q;
+      scrollResultIntoView();
+      return;
+    }
     CARD.innerHTML = '<div class="empty">No kitchen or chef named “' + esc(q) + '” in the record yet.'
       + (close ? ' Closest cited names:' + close : ' Check the spelling, or start with one of the kitchens above.')
       + '</div>';
@@ -925,7 +966,8 @@ async function run(opts){
     scrollResultIntoView();
     return;
   }
-  lastDossier = { q, lineage: d.lineage, ms: performance.now() - t0, ped: d.pedigree, identity: d.identity, graph: d.graph || null };
+  lastDossier = { q, lineage: d.lineage, ms: performance.now() - t0, ped: d.pedigree, identity: d.identity, graph: d.graph || null,
+                  eraCov: d.era_coverage || null, hoodCov: d.hood_coverage || null };
   dossierBooking = d.booking || null;
   render(q, d.lineage, performance.now() - t0, d.pedigree, d.identity, null,
          { role: d.role_filter || null, era: d.era_filter || null, hood: d.hood_filter || null,
@@ -976,7 +1018,7 @@ document.addEventListener('click', e => {
     const d = lastDossier;
     render(d.q, d.lineage, d.ms, d.ped, d.identity, b,
            { role: null, era: serverEra, hood: serverHood,
-             eraCoverage: ERA_COVERAGE, hoodCoverage: HOOD_COVERAGE },
+             eraCoverage: d.eraCov, hoodCoverage: d.hoodCov },
            d.graph || null);
     return;
   }
@@ -1306,7 +1348,11 @@ function timelineHTML(tl, ql, chipFor, uid){
   const undId = 'tl-und-' + (uid || '0');
   const rows = tl.dated.map(r => {
     const e = r.e;
-    const mentor = e.mentor ? `<div class="tlmentor">under ${esc(e.mentor)}</div>` : '';
+    // "null"/"none" is an extraction artefact, not a mentor (the ledger
+    // filters the same strings in graph_build); never print it
+    const mentor = e.mentor && String(e.mentor).toLowerCase() !== 'null' &&
+                   String(e.mentor).toLowerCase() !== 'none'
+      ? `<div class="tlmentor">under ${esc(e.mentor)}</div>` : '';
     const meta = [e.role, e.date].filter(Boolean).join(' · ');
     return `<div class="tlrow" role="listitem">
       <div class="tlyr">${esc(r.year != null ? String(r.year) : r.era)}</div>
@@ -1417,11 +1463,13 @@ function render(q, edges, ms, ped, identity, roleFilter, serverFilter, graph){
     // fallback. It is ALWAYS captioned: the photo is the publisher's, and the
     // card is a claim about what that publisher reported, so the picture has
     // to be visibly tied to the article rather than floating free beside it.
-    const imgCredit = pivot.source_url
-      ? `<figcaption class="imgcredit">photo: <a href="${esc(pivot.source_url)}" target="_blank" rel="noopener">${esc(outletName(pivot.source_url, pivot.source))}</a></figcaption>`
+    const imgSrc = LsafeUrl(pivot.source_url);
+    const imgCredit = imgSrc
+      ? `<figcaption class="imgcredit">photo: <a href="${Lesc(imgSrc)}" target="_blank" rel="noopener">${Lesc(outletName(pivot.source_url, pivot.source))}</a></figcaption>`
       : '';
-    const img = pivot.source_image
-      ? `<figure class="evfig"><img class="evimg" src="${esc(pivot.source_image)}" alt="" loading="lazy" referrerpolicy="no-referrer">${imgCredit}</figure>`
+    const evImg = LsafeUrl(pivot.source_image);
+    const img = evImg
+      ? `<figure class="evfig"><img class="evimg" src="${Lesc(evImg)}" alt="" loading="lazy" referrerpolicy="no-referrer">${imgCredit}</figure>`
       : '';
     // per-edge flag affordance: the flag knows which chef and edge it sits on
     const flagEdge = `<button type="button" class="flaglink" data-flag="edge" data-person="${esc(cl.name)}" data-source="${esc(pivot.source_url||'')}" title="Something wrong with this cited move? Flag it">flag or add</button>`;
@@ -1434,7 +1482,7 @@ function render(q, edges, ms, ped, identity, roleFilter, serverFilter, graph){
       <div class="evrow">${img}
       <div class="evtext">
       ${pivot.evidence ? '<div class="ev">' + esc(trunc(pivot.evidence, 190)) + '</div>' : ''}
-      ${pivot.source_url ? '<div class="src">§ <a href="'+esc(pivot.source_url)+'" target="_blank" rel="noopener">'+esc(hostOf(pivot.source_url))+'</a>' + srcBadge(pivot.source_url, pivot.source, pivot.outlet) + '</div>' : ''}
+      ${LsafeUrl(pivot.source_url) ? '<div class="src">§ <a href="'+Lesc(LsafeUrl(pivot.source_url))+'" target="_blank" rel="noopener">'+Lesc(hostOf(pivot.source_url))+'</a>' + srcBadge(pivot.source_url, pivot.source, pivot.outlet) + '</div>' : ''}
       <div>${flagEdge}</div>
       </div></div>
     </div>` });
@@ -1457,19 +1505,20 @@ function render(q, edges, ms, ped, identity, roleFilter, serverFilter, graph){
   // chip re-runs the query without the role param (a refetch — the server
   // filtered the ES query itself, so the unfiltered rows aren't in hand)
   const rolebar = buckets.length > (anySv ? 0 : 1) || anySv || roleFilter ? `<div class="rolebar" role="group" aria-label="Filter chefs by role">` +
-    buckets.map(b => `<button type="button" class="rchip${roleFilter === b || (!roleFilter && svRole && b === svRole) ? ' on' : ''}" data-rolefilter="${esc(b)}" aria-pressed="${roleFilter === b}">${esc(BUCKET_LABEL[b] || b)}<b>${counts[b]}</b></button>`).join('') +
+    buckets.map(b => `<button type="button" class="rchip${roleFilter === b || (!roleFilter && svRole && b === svRole) ? ' on' : ''}" data-rolefilter="${esc(b)}" aria-pressed="${roleFilter === b || (!roleFilter && svRole === b)}">${esc(BUCKET_LABEL[b] || b)}<b>${counts[b]}</b></button>`).join('') +
     (roleFilter || anySv ? `<button type="button" class="rchip" data-rolefilter="" aria-pressed="false">all</button>` : '') +
     `</div>` : '';
 
   // era/hood facet disclosure (roadmap 4.4): active server filters render as
   // removable chips with their honest coverage note — the corpus's dates and
   // SF-placeable venues are partial, and the dossier must say so or it lies
-  // by omission. Coverage percentages come from the server payload (they
-  // drift as the corpus grows); the constants are only a fallback.
+  // by omission. The coverage note travels with each payload (the server
+  // derives it from the measured coverage, so it drifts with the corpus
+  // instead of going stale); a payload without a note shows none.
   const facetBits = [];
   if(svRole) facetBits.push({ k: 'role', label: 'role: ' + (BUCKET_LABEL[svRole] || svRole), note: '' });
-  if(svEra) facetBits.push({ k: 'era', label: 'era: ' + svEra, note: (serverFilter && serverFilter.eraCoverage) || ERA_COVERAGE });
-  if(svHood) facetBits.push({ k: 'hood', label: 'hood: ' + svHood, note: (serverFilter && serverFilter.hoodCoverage) || HOOD_COVERAGE });
+  if(svEra) facetBits.push({ k: 'era', label: 'era: ' + svEra, note: (serverFilter && serverFilter.eraCoverage) || '' });
+  if(svHood) facetBits.push({ k: 'hood', label: 'hood: ' + svHood, note: (serverFilter && serverFilter.hoodCoverage) || '' });
   // coverage notes render as a visible hint line beside the chips, not just
   // chip title text — touch users have no hover, and an era-filtered dossier
   // must disclose "dates on 15% of cited moves" without a pointer.
@@ -1508,6 +1557,21 @@ function bookingRow(links){
     .map(([key, label]) => `<a class="res" href="${esc(links[key])}" target="_blank" rel="noopener">Book on ${label}</a>`)
     .join('');
   return html ? `<div class="bookrow">${html}</div>` : '';
+}
+
+/* A venue with no cited lineage still gets its card: the name, the
+   Michelin star, the website and the same verified booking pills the
+   map pin shows — served from the bundled city files, so it renders
+   even when the index can't be reached. */
+function venueCard(v){
+  const site = (v.website && /^https?:\/\//.test(v.website))
+    ? `<a href="${Lesc(v.website)}" target="_blank" rel="noopener">${Lesc(hostOf(v.website))} ↗</a>` : '';
+  return `<div class="vprofile">`
+    + `<h3 class="vname">${v.michelin ? '<span class="vstar" title="Michelin-starred kitchen">★</span> ' : ''}${Lesc(v.name)}</h3>`
+    + (v.michelin ? `<p class="vstarline">Michelin-starred kitchen</p>` : '')
+    + bookingRow(v.booking || null)
+    + (site ? `<p class="src">${site}</p>` : '')
+    + `</div>`;
 }
 
 /* Person-query chain: no venue pivot exists, so lay the chef's cited moves
