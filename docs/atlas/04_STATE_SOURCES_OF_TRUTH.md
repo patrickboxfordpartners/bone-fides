@@ -6,17 +6,21 @@ The hosted Elasticsearch trial cluster that held `bone-fides-edges` expired
 in December 2026 (its hostname is NXDOMAIN). The corpus was accumulated
 once and is read-only at request time, so it now ships as a committed file:
 
-- `ui/edges.json` (~3.8MB) — 4,838 cited moves, ES-doc-shaped (same fields
+- `ui/edges.json` (~3.6MB) — 4,436 cited moves, ES-doc-shaped (same fields
   as `src/es.py:build_edge_doc`). Rebuilt from `ui/graph.json` by
   `scripts/export_edges.py`; every row passes `citation_reason`
   (locked by `tests/test_local_index.py`).
 - `src/local_index.py` serves it through the same `search()` / `count()`
   interface `src/dossier.py` already called; `dossier.make_client` is that
   local index. build.sh ships both into the Vercel bundle.
-- What the rebuild could not recover: the 4,474 moves that never passed the
-  display gate (never shown), the raw `date` text (`date` now carries the
-  surviving `year`; prose-only dates are gone, not guessed), and semantic
-  search (no embedding model locally; ranking is BM25 + fuzzy keyword).
+- What the rebuild could not recover: the gate-failing moves (never shown;
+  the recovery run is re-extracting them into the store), the raw `date`
+  text (`date` now carries the surviving `year`; prose-only dates are gone,
+  not guessed), and semantic search (no embedding model locally; ranking is
+  BM25 + fuzzy keyword).
+- The export deduplicates: 402 rows of the ES era were the same move
+  extracted twice (no unique key then). The store blocks new duplicates;
+  `export_edges.py --force` is required for any intentional shrink.
 - `ui/graph.json` was built from ES; with ES gone, a future corpus update
   needs a new ingest target before graph.json can be rebuilt.
 
