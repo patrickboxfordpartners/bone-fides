@@ -212,6 +212,61 @@ def gate_stamp(_data_path=None):
 MAX_QUERY_LEN = 120  # abuse cap: queries are names, not free-text essays
 MAX_RESULT_SIZE = 40  # a dossier, not a corpus dump
 
+
+def _numbers(client):
+    """The /api/numbers payload: every figure the Numbers page shows.
+
+    Plan section 11. Three sources, each with its own date discipline:
+    `live` is a measurement from Elasticsearch (method(), which itself
+    calls stats(); both carry the 300 s cache); `graph` is the committed
+    graph file's own summary with its build date; `gate` is the committed
+    measurement stamp. Booking and map figures are counted from the
+    bundled files at request time. `fresh` is true when the live move
+    count equals the count the graph was built from — the page says the
+    two plainly when they differ, rather than hiding the staleness.
+
+    When Elasticsearch is unreachable the response is still 200: `live`
+    and `fresh` are null and the caller must not cache it.
+    """
+    numbers = {"graph": None, "gate": None, "booking": None, "map": None,
+               "live": None, "fresh": None}
+    try:
+        m = method(client())
+        numbers["live"] = {k: m["coverage"][k] for k in
+                           ("edges", "people", "venues", "sources")}
+        numbers["live"]["coverage"] = {
+            f: m["coverage"][f] for f in _COVERAGE_FIELDS}
+        numbers["live"]["tiers"] = m["tiers"]
+    except Exception:
+        # the outage is stated in the payload, not a 500; the graph, gate,
+        # booking and map figures below are local and still served
+        traceback.print_exc()
+
+    g = _graph()
+    if g is not None:
+        numbers["graph"] = _graph_mod.summary(g)
+        if numbers["live"] is not None:
+            src = numbers["graph"].get("source_moves")
+            numbers["fresh"] = src == numbers["live"]["edges"]
+    numbers["gate"] = gate_stamp()
+    booking = {"map_pins": 0, "dossier_names": 0, "graph_kitchens": 0}
+    for key, name in (("map_pins", "venue_booking.json"),
+                      ("dossier_names", "dossier_booking.json")):
+        try:
+            with open(data_path(name)) as f:
+                booking[key] = len(json.load(f))
+        except (OSError, ValueError):
+            pass
+    if g is not None:
+        booking["graph_kitchens"] = sum(
+            1 for k in g["kitchens"] if dossier_booking(k[1]))
+    numbers["booking"] = booking
+    numbers["map"] = {"pins": len(venues_geo())}
+    return (numbers["live"] is not None), numbers
+
+_NUMBERS_CACHE_CONTROL = ("public, max-age=60, s-maxage=300, "
+                          "stale-while-revalidate=3600")
+
 TIP_TYPES = ("wrong person", "wrong venue", "wrong detail",
              "add a move", "add a source")
 MAX_TIP_NOTE = 500
@@ -1753,7 +1808,7 @@ def _tip(es, ip, body_bytes):
 _LIMITS = {"search": ("search", 30, 60), "suggest": ("suggest", 90, 60),
            "tip": ("tips", 5, 3600), "tree": ("graph", 60, 60),
            "connect": ("graph", 60, 60), "ledger": ("ledger", 12, 60),
-           "nodes": ("nodes", 120, 60)}
+           "nodes": ("nodes", 120, 60), "numbers": ("numbers", 30, 60)}
 
 
 def dispatch(path, query_string="", ip="", body_bytes=None, client=make_client):
@@ -1838,6 +1893,13 @@ def dispatch(path, query_string="", ip="", body_bytes=None, client=make_client):
             body = stats(es)
         elif endpoint == "method":
             body = method(es)
+        elif endpoint == "numbers":
+            # the one endpoint with a bespoke cache rule: the live part is
+            # cacheable for a minute, an outage must never be cached at all
+            fresh, body = _numbers(lambda: es)
+            cache = (_NUMBERS_CACHE_CONTROL if fresh
+                     else "no-store")
+            return _json_response(200, body, {"Cache-Control": cache})
         elif endpoint == "tip":
             return _tip(es, ip, body_bytes)
         else:

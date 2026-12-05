@@ -54,7 +54,7 @@
 .bf-foot .footnote{font-size:12.5px;color:var(--dim);line-height:1.6;margin-top:14px;max-width:72ch}
 /* /bf:chrome */
 :root{--bg:#171310;--bg2:#1f1a15;--ink:#efe6d3;--dim:#9b8f7c;--faint:rgba(239,230,211,.14);
-  --accent:#d08152;--gold:#c2a05a;--stargold:#efd9a0;--ok:#8fb996;--bad:#d9776b;}
+  --accent:#d08152;--gold:#c2a05a;--stargold:#efd9a0;--ok:#8fb996;--bad:#d9776b;--src-sfgate:#7dcec8;--src-chron:#e7b0a4;--ph:#7d7361;}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-font-smoothing:antialiased}
 body{background:var(--bg);color:var(--ink);font-family:'Fraunces',Georgia,serif;font-size:17px;line-height:1.6;font-weight:350}
@@ -70,7 +70,7 @@ button{font-family:inherit}
 .st{color:var(--stargold);letter-spacing:.1em;font-style:normal}
 .srcbadge{display:inline-block;font-size:10.5px;font-weight:560;letter-spacing:.08em;text-transform:uppercase;padding:1px 7px 2px;
   border:1px solid currentColor;border-radius:99px;margin-left:8px;vertical-align:1px;line-height:1.4}
-.srcbadge.sfgate{color:#7dcec8}.srcbadge.eater{color:var(--gold)}.srcbadge.sfchronicle{color:#e7b0a4}.srcbadge.other{color:var(--dim)}
+.srcbadge.sfgate{color:var(--src-sfgate)}.srcbadge.eater{color:var(--gold)}.srcbadge.sfchronicle{color:var(--src-chron)}.srcbadge.other{color:var(--dim)}
 .src{font-size:12.5px;color:var(--dim);letter-spacing:.04em;line-height:1.5}
 .src a{color:var(--gold);border-bottom:1px solid rgba(194,160,90,.35)}
 blockquote.ev{font-size:14.5px;line-height:1.5;color:var(--dim);font-weight:350;font-style:italic}
@@ -95,7 +95,7 @@ blockquote.ev{font-size:14.5px;line-height:1.5;color:var(--dim);font-weight:350;
 .cfield label{display:block;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
 .cfield input{width:100%;font:350 17px/1 'Fraunces',Georgia,serif;padding:9px 2px;border:0;
   border-bottom:1px solid var(--faint);background:transparent;color:var(--ink)}
-.cfield input::placeholder{color:#7d7361;font-style:italic}
+.cfield input::placeholder{color:var(--ph);font-style:italic}
 .cfield input:focus{outline:none;border-bottom-color:var(--accent)}
 .swap{font:400 18px/1 'Fraunces',Georgia,serif;color:var(--dim);background:none;border:1px solid var(--faint);
   border-radius:999px;min-width:44px;min-height:44px;cursor:pointer}
@@ -177,7 +177,9 @@ details.morecite summary::after{content:'\25be';color:var(--dim);font-size:11px;
     <a href="/explorer">Explore</a>
     <a href="/tree">Trees</a>
     <a href="/connect" aria-current="page">Connect</a>
+    <a href="/ledger">Ledger</a>
     <a href="/method">Method</a>
+    <a href="/numbers">Numbers</a>
   </nav>
 </header>
 <!-- /bf:header -->
@@ -217,7 +219,7 @@ details.morecite summary::after{content:'\25be';color:var(--dim);font-size:11px;
 <footer class="bf-foot">
   <div class="footrow">
     <span><b>Bone Fides</b> · the kitchen lineage of San Francisco</span>
-    <span><a href="/explorer">Explore</a> · <a href="/tree">Trees</a> · <a href="/connect">Connect</a> · <a href="/method">Method</a></span>
+    <span><a href="/explorer">Explore</a> · <a href="/tree">Trees</a> · <a href="/connect">Connect</a> · <a href="/ledger">Ledger</a> · <a href="/method">Method</a> · <a href="/numbers">Numbers</a></span>
   </div>
   <p class="footnote">Lineage is reconstructed from public reporting and can be incomplete or
     contested. Every claim on this page links to the article behind it, so you can read the same

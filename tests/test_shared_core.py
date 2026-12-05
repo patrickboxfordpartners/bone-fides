@@ -338,3 +338,28 @@ def test_publisher_names_blobs_by_content_and_saves_atomically(monkeypatch, tmp_
     out = json.loads(cache.read_text())
     assert out["a"]["url"] == out["b"]["url"] == "https://blob.example/" + same
     assert not os.path.exists(str(cache) + ".tmp")
+
+
+def test_every_dispatch_endpoint_has_a_vercel_rewrite():
+    """The Vercel adapter passes one function every /api/* path, so a missing
+    rewrite is the only way an endpoint can work locally and 404 in prod.
+    The rule is one rewrite per endpoint dispatch() recognizes (plan
+    section 5)."""
+    import json
+    import re
+    text = open(os.path.join(_ROOT, "src", "dossier.py")).read()
+    handled = set(re.findall(r'endpoint == "([a-z.]+)"', text))
+    rewrites = json.load(open(os.path.join(_ROOT, "vercel-app", "vercel.json")))["rewrites"]
+    routed = {r["source"][len("/api/"):] for r in rewrites
+              if r["source"].startswith("/api/")}
+    assert handled, "failed to read dispatch endpoints"
+    assert handled == routed, "dispatch() and vercel.json disagree: %s" % (
+        handled ^ routed)
+
+
+def test_numbers_ships_its_data_files():
+    """/api/numbers reads gate_stamp.json from the bundle (graph.json is
+    already covered by the graph tests); build.sh must ship it (plan
+    section 1.9)."""
+    build = open(_BUILD).read()
+    assert "gate_stamp.json" in build

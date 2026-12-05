@@ -29,6 +29,8 @@ PAGES = {
     "explorer.html": ("/explorer", ["chrome", "header", "footer", "chrome-js"]),
     "tree.html": ("/tree", ["chrome", "header", "footer", "chrome-js"]),
     "connect.html": ("/connect", ["chrome", "header", "footer", "chrome-js"]),
+    "ledger.html": ("/ledger", ["chrome", "header", "footer", "chrome-js"]),
+    "numbers.html": ("/numbers", ["chrome", "header", "footer", "chrome-js"]),
     "method.html": ("/method", ["chrome", "header", "footer", "chrome-js"]),
 }
 
@@ -76,9 +78,17 @@ def sync_page(path, route, blocks, canon):
 
 def main():
     canon = _canonical_blocks()
+    n = 0
     for page, (route, blocks) in PAGES.items():
-        sync_page(os.path.join(BASE, "ui", page), route, blocks, canon)
-    print("chrome synced into %d pages" % len(PAGES))
+        path = os.path.join(BASE, "ui", page)
+        if not os.path.exists(path):
+            # a page not yet built syncs when it lands; a missing file must
+            # not stop the pages that exist from getting the chrome
+            print("skipped", page, "(not built yet)")
+            continue
+        sync_page(path, route, blocks, canon)
+        n += 1
+    print("chrome synced into %d pages" % n)
 
 
 if __name__ == "__main__":

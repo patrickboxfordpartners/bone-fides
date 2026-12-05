@@ -1,0 +1,135 @@
+"""Text rules for the flagship pages (plan section 16, test_flagship_pages).
+
+Honesty is the brand: no typed figures, no stale claims, no investor-speak.
+The rules run on the committed HTML: the visible text of a page may hold no
+multi-digit number except a four-digit year, because every figure is a
+data-fig slot that shows an em dash until its API payload arrives. The
+chrome and design tokens are checked so the pages stay one theme.
+"""
+import os
+import re
+import sys
+
+import pytest
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+UI = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "ui")
+# The seven pages the flagship work creates, rebuilds or touches
+# (plan section 6). The landing is rebuilt in release step 5; until then its
+# stored figures are known debt and the typed-figure rule skips it. The
+# method page states the score FORMULA (55/25/20, weights 12/8/6/3) — those
+# are the definition of the score, not corpus claims, so the figure rule
+# never applied to it. The explorer keeps its own identity (plan section
+# 15, "Not changed") and is outside these style rules.
+PAGES = ["ledger.html", "numbers.html", "tree.html", "connect.html",
+         "landing.html", "explorer.html", "method.html"]
+FIGURE_RULE_PAGES = ["ledger.html", "numbers.html"]  # landing joins at step 5
+HEX_RULE_PAGES = ["ledger.html", "numbers.html", "tree.html", "connect.html",
+                  "method.html"]
+
+
+def _page(name):
+    path = os.path.join(UI, name)
+    if not os.path.exists(path):
+        pytest.skip("%s not built yet" % name)
+    return open(path, encoding="utf-8").read()
+
+
+def _visible_text(html):
+    """The text a reader sees: style and script bodies removed, tags
+    stripped. Attributes (aria-label, href, data-fig) are not text. HTML
+    entities decode to their characters, so they are resolved first —
+    `&#8646;` is an arrow, not a figure."""
+    html = re.sub(r"&#[0-9a-fA-F]+;", " ", html)
+    html = re.sub(r"&[a-z]+;", " ", html)
+    html = re.sub(r"<style.*?</style>", " ", html, flags=re.S | re.I)
+    html = re.sub(r"<script.*?</script>", " ", html, flags=re.S | re.I)
+    return re.sub(r"<[^>]+>", " ", html)
+
+
+@pytest.mark.parametrize("page", FIGURE_RULE_PAGES)
+def test_no_typed_figures_in_visible_text(page):
+    """A multi-digit number in the shipped text is a typed figure; only a
+    four-digit year may appear (plan section 16: "no number of two or more
+    digits except a four-digit year"). Single-digit section ordinals and
+    figure numbers are layout, not claims."""
+    text = _visible_text(_page(page))
+    for m in re.finditer(r"\d[\d,]*\d|\d\d", text):
+        token = m.group(0)
+        # a four-digit year standing alone is permitted
+        if re.fullmatch(r"(19|20)\d{2}", token):
+            continue
+        ctx = text[max(0, m.start() - 6):m.end() + 6]
+        if re.search(r"\b(19|20)\d{2}\b", ctx):
+            continue
+        pytest.fail("typed figure %r in %s — figures are data-fig slots" % (token, page))
+
+
+@pytest.mark.parametrize("page", PAGES)
+def test_stale_claims_are_absent(page):
+    text = _visible_text(_page(page))
+    for stale in ("262", "37 documented", "21 chefs", "All 26"):
+        assert stale not in text, (stale, page)
+
+
+def test_numbers_page_forbids_investor_speak():
+    text = _visible_text(_page("numbers.html")).lower()
+    for word in ("customers", "revenue", "users", "traction",
+                 "trusted by", "clients"):
+        # whole words only: "traction" must not fire on "extraction"
+        assert not re.search(r"\b%s\b" % word, text), word
+
+
+@pytest.mark.parametrize("page", ["tree.html", "connect.html", "ledger.html"])
+def test_graph_pages_never_claim_influence(page):
+    text = _visible_text(_page(page)).lower()
+    for word in ("influence", "descendants", "trained by", "protege", "protégé"):
+        assert word not in text, (word, page)
+
+
+def test_numbers_contact_link():
+    html = _page("numbers.html")
+    assert "mailto:patrick@boxfordpartners.com" in html
+    # the mockup's sample-export offer does not exist; do not offer it
+    assert "sample export" not in _visible_text(html).lower()
+
+
+def test_landing_edges_label():
+    html = _page("landing.html")
+    assert re.search(r'id="n-edges"', html)
+    assert re.search(r"Moves on record", html)
+
+
+@pytest.mark.parametrize("page", PAGES)
+def test_reduced_motion_rule_exists(page):
+    html = _page(page)
+    assert "prefers-reduced-motion" in html, page
+
+
+@pytest.mark.parametrize("page", HEX_RULE_PAGES)
+def test_no_font_size_under_10_5_px(page):
+    html = _page(page)
+    for m in re.finditer(r"font-size\s*:\s*([\d.]+)px", html):
+        assert float(m.group(1)) >= 10.5, (page, m.group(0))
+
+
+@pytest.mark.parametrize("page", HEX_RULE_PAGES)
+def test_no_hex_colour_outside_root(page):
+    """The theme lives in :root; every colour elsewhere is a token use, so
+    a stray hex is a new visual identity (owner decision: no new identity).
+    HTML entities (`&#8646;` is an arrow) are not colours."""
+    html = _page(page)
+    html = re.sub(r"&#[0-9a-fA-F]+;", " ", html)
+    root = re.search(r":root\s*\{(.*?)\}", html, re.S)
+    outside = html
+    if root:
+        outside = html.replace(root.group(0), "")
+    assert not re.search(r"#[0-9a-fA-F]{3,8}\b", outside), page
+
+
+@pytest.mark.parametrize("page", ["ledger.html", "numbers.html"])
+def test_pages_use_data_fig_slots(page):
+    html = _page(page)
+    assert "data-fig" in html, page
+    assert "—" in html  # the em-dash placeholder until the payload lands

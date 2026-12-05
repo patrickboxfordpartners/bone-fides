@@ -179,3 +179,57 @@ def test_ledger_mentor_samples_are_each_mentors_own():
     people = [tuple(sorted(s["person"] for s in m["sample"]))
               for m in d["mentors"]]
     assert len(set(people)) == len(people), "mentor samples are all the same"
+
+
+def _cold_caches(monkeypatch):
+    """The suite shares module-level caches; the numbers tests must see a
+    cold method() so the dead-client case is honest (plan section 11)."""
+    monkeypatch.setattr(dossier, "_METHOD_CACHE", {"value": None, "at": 0.0})
+    monkeypatch.setattr(dossier, "_STATS_CACHE", {"value": None, "at": 0.0})
+
+
+def test_numbers_serves_local_figures_with_a_dead_client(monkeypatch):
+    """ES down: 200, live and fresh null, no-store — but the graph, gate,
+    booking and map figures (all local files) still serve (plan section 11)."""
+    _cold_caches(monkeypatch)
+    status, headers, body = dossier.dispatch("/api/numbers", "", "num-1",
+                                             client=lambda: Down())
+    assert status == 200
+    assert headers.get("Cache-Control") == "no-store"
+    d = json.loads(body)
+    assert d["live"] is None and d["fresh"] is None
+    assert d["graph"]["gate_passed"] > 0
+    assert d["gate"]["precision"] > 0
+    assert d["booking"]["dossier_names"] > 0
+    assert d["map"]["pins"] > 0
+
+
+def test_numbers_reports_live_and_fresh_with_a_working_client(monkeypatch):
+    """The happy path: method() is stubbed so no Elasticsearch is needed,
+    but the live/fresh wiring is real."""
+    _cold_caches(monkeypatch)
+    # stub method() itself — _numbers must use it, not re-query ES
+    monkeypatch.setattr(dossier, "method", lambda es: {
+        "coverage": {"edges": 9312, "people": 3119, "venues": 4412, "sources": 2221,
+                     "date": 1454, "era_bucket": 1165, "venue_hoods": 3786,
+                     "action": 4360, "mentor": 332},
+        "tiers": {"eater": 4849, "sfgate": 4425, "sfchronicle": 16, "other": 22},
+    })
+    status, headers, body = dossier.dispatch("/api/numbers", "", "num-2",
+                                             client=lambda: Down())
+    assert status == 200
+    assert "s-maxage=300" in headers.get("Cache-Control", "")
+    d = json.loads(body)
+    assert d["live"]["edges"] == 9312
+    assert d["live"]["coverage"]["mentor"] == 332
+    assert d["fresh"] is (d["graph"]["source_moves"] == d["live"]["edges"])
+    # gate comes without the internal cue_hash
+    assert "cue_hash" not in d["gate"]
+
+
+def test_numbers_rate_limit_bucket():
+    for i in range(30):
+        status, _, _ = dossier.dispatch("/api/numbers", "", "num-lim", client=lambda: Down())
+        assert status == 200, i
+    status, _, _ = dossier.dispatch("/api/numbers", "", "num-lim", client=lambda: Down())
+    assert status == 429
