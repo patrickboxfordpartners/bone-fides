@@ -7,6 +7,16 @@ import sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from scripts.recover_corpus import cost_usd, family
+from src.extract import _content_text
+
+
+def test_content_text_accepts_sdk_part_lists():
+    # mistralai >= 3.x returns message.content as parts; older as a string
+    assert _content_text("plain") == "plain"
+    assert _content_text([{"type": "text", "text": '{"edges": '}, {"text": "[]}"}]) == '{"edges": []}'
+    class Chunk:
+        text = '{"a": 1}'
+    assert _content_text([Chunk()]) == '{"a": 1}'
 
 
 def test_large_family_prices_conservatively():

@@ -106,11 +106,30 @@ def parse_extraction(raw, article_text=None):
         out.append(row)
     return out
 
-def extract_edges(client, article_text, model="mistral-large-latest", with_usage=False):
-    """Call Mistral chat with structured output; returns validated edge list.
+def _content_text(content):
+    """Message content as plain text.
 
-    with_usage=True also returns the API's usage counts (prompt/completion
-    tokens) so a paid run can enforce a spend cap from actuals."""
+    Newer mistralai SDKs return `content` as a list of content parts even
+    for JSON response_format; older ones return a str. Accept both."""
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        parts = []
+        for p in content:
+            if isinstance(p, str):
+                parts.append(p)
+            elif isinstance(p, dict):
+                parts.append(p.get("text") or "")
+            else:
+                parts.append(getattr(p, "text", "") or "")
+        return "".join(parts)
+    return str(content or "")
+
+
+def call_mistral(client, article_text, model="mistral-large-latest"):
+    """One extraction call; returns (content_text, usage). Kept separate
+    from parsing so a paid call is always accounted for, even when its
+    reply turns out unparseable."""
     resp = client.chat.complete(
         model=model,
         messages=[
@@ -119,9 +138,20 @@ def extract_edges(client, article_text, model="mistral-large-latest", with_usage
         ],
         response_format={"type": "json_schema", "json_schema": {"name": "edges", "schema": SCHEMA, "strict": True}},
     )
-    edges = parse_extraction(json.loads(resp.choices[0].message.content), article_text=article_text)
+    usage = getattr(resp, "usage", None)
+    return _content_text(resp.choices[0].message.content), {
+        "prompt_tokens": getattr(usage, "prompt_tokens", 0) or 0,
+        "completion_tokens": getattr(usage, "completion_tokens", 0) or 0,
+    }
+
+
+def extract_edges(client, article_text, model="mistral-large-latest", with_usage=False):
+    """Call Mistral chat with structured output; returns validated edge list.
+
+    with_usage=True also returns the API's usage counts (prompt/completion
+    tokens) so a paid run can enforce a spend cap from actuals."""
+    content, usage = call_mistral(client, article_text, model=model)
+    edges = parse_extraction(json.loads(content), article_text=article_text)
     if not with_usage:
         return edges
-    usage = getattr(resp, "usage", None)
-    return edges, {"prompt_tokens": getattr(usage, "prompt_tokens", 0) or 0,
-                   "completion_tokens": getattr(usage, "completion_tokens", 0) or 0}
+    return edges, usage
