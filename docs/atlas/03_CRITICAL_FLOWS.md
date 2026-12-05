@@ -50,8 +50,9 @@ the same facet gates (an earlier bug pulled ungated edges in).
 `POST /api/tip` (singular). Honeypot filled = accepted, never stored.
 `allow_request` bucket "tips", 5/hour/IP. Size caps on every field. Doc
 goes to the Vercel Blob store as `tips/<stamp>-<random>.json` with status
-"open" (`src/tips_store.py`: OIDC exchange with `VERCEL_OIDC_TOKEN`, or a
-classic `vercel_blob_rw_...` token as `TIPS_BLOB_TOKEN`); if the store
+"open" (`src/tips_store.py`; credential precedence: `TIPS_BLOB_TOKEN`,
+then the store-injected `VENUE_IMAGES_READ_WRITE_TOKEN`, then a
+`VERCEL_OIDC_TOKEN` exchange at oidc.vercel.com/~token); if the store
 fails the route answers 503, never a silent 200. Triage is manual:
 `scripts/review_tips.py` lists open tips and marks
 resolved/rejected/ingested by re-writing the same blob.

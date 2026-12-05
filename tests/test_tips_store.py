@@ -74,8 +74,8 @@ def test_exchanges_oidc_token_then_puts_a_suffixed_tip(oidc_env):
     pathname = unquote(pathname)
     assert re.fullmatch(r"tips/20261205T100000-?[0-9a-f]{8}\.json", pathname) or \
         re.fullmatch(r"tips/20261205T100000[0-9a-zA-Z:+-]*-[0-9a-f]{8}\.json", pathname), pathname
-    assert put.get_header("X-add-random-suffix").lower() == "true"
-    assert put.get_header("X-allow-overwrite").lower() == "true"
+    assert put.get_header("X-add-random-suffix") == "1"
+    assert put.get_header("X-allow-overwrite") == "1"
     assert put.get_header("X-vercel-blob-store-id") == tips_store.DEFAULT_STORE_ID
     assert put.get_header("Authorization") == "Bearer tok-blob"
     assert json.loads(put.data) == _doc()
