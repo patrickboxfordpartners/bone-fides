@@ -16,17 +16,17 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 UI = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "ui")
 # The seven pages the flagship work creates, rebuilds or touches
-# (plan section 6). The landing is rebuilt in release step 5; until then its
-# stored figures are known debt and the typed-figure rule skips it. The
-# method page states the score FORMULA (55/25/20, weights 12/8/6/3) — those
+# (plan section 6). The landing was rebuilt in release step 5, so the
+# typed-figure and hex rules now cover it like the other flagship pages.
+# The method page states the score FORMULA (55/25/20, weights 12/8/6/3) — those
 # are the definition of the score, not corpus claims, so the figure rule
 # never applied to it. The explorer keeps its own identity (plan section
 # 15, "Not changed") and is outside these style rules.
 PAGES = ["ledger.html", "numbers.html", "tree.html", "connect.html",
          "landing.html", "explorer.html", "method.html"]
-FIGURE_RULE_PAGES = ["ledger.html", "numbers.html"]  # landing joins at step 5
+FIGURE_RULE_PAGES = ["ledger.html", "numbers.html", "landing.html"]
 HEX_RULE_PAGES = ["ledger.html", "numbers.html", "tree.html", "connect.html",
-                  "method.html"]
+                  "method.html", "landing.html"]
 
 
 def _page(name):
@@ -128,8 +128,21 @@ def test_no_hex_colour_outside_root(page):
     assert not re.search(r"#[0-9a-fA-F]{3,8}\b", outside), page
 
 
-@pytest.mark.parametrize("page", ["ledger.html", "numbers.html"])
+@pytest.mark.parametrize("page", ["ledger.html", "numbers.html", "landing.html"])
 def test_pages_use_data_fig_slots(page):
     html = _page(page)
     assert "data-fig" in html, page
     assert "—" in html  # the em-dash placeholder until the payload lands
+
+
+@pytest.mark.parametrize("page", PAGES)
+def test_every_page_carries_the_share_tags(page):
+    """Plan section 14: static og:title, og:description, og:image and
+    twitter:card on each page, one brand card, absolute URL on the
+    production host. The card has no kitchen name and no figure, so it
+    cannot become false."""
+    html = _page(page)
+    assert 'property="og:title"' in html, page
+    assert 'property="og:description"' in html, page
+    assert 'content="https://bone-fides.vercel.app/og.png"' in html, page
+    assert '<meta name="twitter:card" content="summary_large_image">' in html, page

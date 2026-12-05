@@ -55,6 +55,7 @@ bone-fides/
 | `.txt` | 2 |
 | `(no ext: Makefile)` | 1 |
 | `.example` | 1 |
+| `.png` | 1 |
 | `.sh` | 1 |
 | `.yml` | 1 |
 

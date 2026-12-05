@@ -89,6 +89,19 @@ def test_build_copies_every_page_the_rewrites_serve():
     assert pages and all(f"ui/{p}" in build for p in pages), f"build.sh must copy {sorted(pages)}"
 
 
+def test_build_ships_the_share_card_every_page_points_at():
+    """Every page's og:image names /og.png on the production host, so the
+    file must be in the static output or the card 404s on every share
+    (plan section 14)."""
+    build = open(_BUILD).read()
+    assert "ui/og.png" in build, "build.sh does not copy ui/og.png into public/"
+    for page in ("landing.html", "explorer.html", "tree.html", "connect.html",
+                 "ledger.html", "numbers.html", "method.html"):
+        html = open(os.path.join(_ROOT, "ui", page)).read()
+        assert 'content="https://bone-fides.vercel.app/og.png"' in html, (
+            f"ui/{page} lost its og:image card")
+
+
 def test_dispatch_routes_and_guards():
     class Down:
         def search(self, **kw):
