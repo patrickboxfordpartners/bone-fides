@@ -320,6 +320,38 @@ def test_geocoder_writes_where_the_api_reads():
     assert dossier.data_path("venues_geo.json") == os.path.join(_ROOT, "ui", "venues_geo.json")
 
 
+def test_publisher_uploads_use_the_query_param_pathname_contract(monkeypatch, tmp_path):
+    """The live Blob API takes the pathname as a QUERY PARAMETER; the
+    pre-OIDC path-in-URL form answers "Invalid pathname" to every PUT
+    (found live: a full card render uploaded nothing, silently, because
+    each upload failed into the per-card except). This locks the request
+    URL without touching the network."""
+    mod = _load("publish_upload_url", os.path.join(_ROOT, "scripts",
+                                                   "publish_venue_images.py"))
+    seen = {}
+
+    class FakeResp:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def read(self):
+            return b'{"url": "https://x/y.png"}'
+
+    def fake_urlopen(req, timeout=None):
+        seen["url"] = req.full_url
+        return FakeResp()
+
+    monkeypatch.setattr(mod.urllib.request, "urlopen", fake_urlopen)
+    p = tmp_path / "a.png"
+    p.write_bytes(b"png")
+    assert mod.upload("t", "s", "tree-cards/a-1.png", str(p)) == "https://x/y.png"
+    assert seen["url"].startswith(mod.BLOB_API + "/?pathname="), seen["url"]
+    assert "tree-cards%2Fa-1.png" in seen["url"], seen["url"]
+
+
 def test_publisher_names_blobs_by_content_and_saves_atomically(monkeypatch, tmp_path):
     mod = _load("publish_venue_images_entry", os.path.join(_ROOT, "scripts", "publish_venue_images.py"))
     img = tmp_path / "imgs"
@@ -361,13 +393,40 @@ def test_every_dispatch_endpoint_has_a_vercel_rewrite():
     import json
     import re
     text = open(os.path.join(_ROOT, "src", "dossier.py")).read()
-    handled = set(re.findall(r'endpoint == "([a-z.]+)"', text))
+    handled = set(re.findall(r'endpoint == "([a-z.-]+)"', text))
     rewrites = json.load(open(os.path.join(_ROOT, "vercel-app", "vercel.json")))["rewrites"]
     routed = {r["source"][len("/api/"):] for r in rewrites
               if r["source"].startswith("/api/")}
     assert handled, "failed to read dispatch endpoints"
     assert handled == routed, "dispatch() and vercel.json disagree: %s" % (
         handled ^ routed)
+
+
+def test_crawler_rewrite_and_local_gate_agree():
+    """The share-card route has two runtimes: vercel.json's user-agent
+    rewrites send crawler requests for /tree and /explorer to the function
+    in production, and ui/server.py's matching gate routes them to
+    dispatch locally. They must recognise the same crawlers, and each
+    conditional rewrite must come before its plain page rewrite."""
+    import json
+    rewrites = json.load(open(os.path.join(_ROOT, "vercel-app", "vercel.json")))["rewrites"]
+    for page in ("/tree", "/explorer"):
+        idx = [i for i, r in enumerate(rewrites) if r["source"] == page]
+        assert len(idx) == 2, ("expected the crawler and page rewrites for "
+                               + page)
+        cond, plain = rewrites[idx[0]], rewrites[idx[1]]
+        assert "has" in cond and "has" not in plain, page
+        assert cond["destination"] == "/api/search", page
+        assert idx[0] < idx[1], "the crawler rewrite must be checked first"
+    tokens = re.findall(r"[A-Za-z]+", cond["has"][0]["value"])
+    assert tokens
+    server = open(_UI_PATH, encoding="utf-8").read()
+    for t in tokens:
+        assert t in server, "ui/server.py's crawler gate misses " + t
+    # dispatch receives /explorer only for crawlers; the limit is keyed by
+    # endpoint name and must be present
+    src = open(_DOSSIER_PATH, encoding="utf-8").read()
+    assert '"explorer"' in src, "the crawler /explorer route lost its rate limit"
 
 
 def test_numbers_ships_its_data_files():

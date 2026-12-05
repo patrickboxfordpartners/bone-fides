@@ -16,6 +16,7 @@ from src import dossier, graph  # noqa: E402
 
 GRAPH = dossier.data_path("graph.json")
 STAMP = os.path.join(os.path.dirname(_HERE), "ui", "gate_stamp.json")
+CARDS = dossier.data_path("tree_cards.json")
 
 
 def _raw():
@@ -77,6 +78,45 @@ def test_no_move_carries_a_null_or_none_mentor():
     raw = _raw()
     for row in raw["moves"]:
         assert row[8] not in ("null", "none"), row[8]
+
+
+def test_the_tree_cards_map_matches_the_ledger():
+    """ui/tree_cards.json is what crawlers are shown as og:image. Every
+    ledger kitchen must be present and its figures must equal the ledger
+    row: a card that states a figure the site does not is a lie, so a
+    graph rebuild that changes a kitchen's figures must refresh its card
+    in the same run or fail here (plan section 14). A kitchen with no
+    current card carries url null and the endpoint falls back to the
+    brand card, which states no figure at all."""
+    g = graph.load(GRAPH)
+    led = graph.ledger(g)
+    with open(CARDS, encoding="utf-8") as f:
+        m = json.load(f)
+    assert m.get("v") == 1
+    cards = m.get("cards") or {}
+    assert cards, "the share-card map is empty"
+    # the fingerprint of the drawn tree: a renamed or restarred descendant
+    # changes no root figure, so the committed map must carry the tree's
+    # own fingerprint or the kept card would show a label the graph no
+    # longer has
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "render_tree_cards_artifact",
+        os.path.join(os.path.dirname(_HERE), "scripts", "render_tree_cards.py"))
+    rtc = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rtc)
+    for row in led["kitchens"]:
+        slug = row["kitchen"]["slug"]
+        c = cards.get(slug)
+        assert c is not None, slug
+        assert c["name"] == row["kitchen"]["name"], slug
+        assert c["reach"] == row["reach"], slug
+        assert c["starred"] == row["starred"], slug
+        assert c.get("url") is None or c["url"].startswith("http"), slug
+        t = graph.tree(g, slug, depth=3, direction="down", booking=None)
+        assert c.get("tree") == rtc.tree_fingerprint(t), \
+            "%s: the card's fingerprint is stale — re-run " \
+            "scripts/render_tree_cards.py" % slug
 
 
 def test_the_summary_equals_a_recount_from_the_rows():

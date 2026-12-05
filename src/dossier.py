@@ -15,7 +15,7 @@ import re
 import time
 import traceback
 import unicodedata
-from urllib.parse import parse_qs
+from urllib.parse import parse_qs, quote
 
 from .es_query import INDEX, TIPS_INDEX, ensure_tips_index, find_edges, make_client  # noqa: F401
 from .roles import role_bucket
@@ -50,6 +50,27 @@ def _graph():
         _GRAPH_FILE["g"] = _graph_mod.load(path)
         _GRAPH_FILE["path"] = path
     return _GRAPH_FILE["g"]
+
+
+# The share-card map (ui/tree_cards.json): one entry per ledger kitchen with
+# the Blob URL of its rendered card. A kitchen whose figures changed since
+# the last render carries url null and the tree-card endpoint falls back to
+# the brand card, which states no figure at all.
+_TREE_CARDS_FILE = {"path": None, "map": None}
+_BRAND_CARD = "https://bone-fides-pat-mitchells-projects.vercel.app/og.png"
+_SITE = "https://bone-fides-pat-mitchells-projects.vercel.app"
+
+
+def _tree_cards():
+    path = data_path("tree_cards.json")
+    if _TREE_CARDS_FILE["path"] != path:
+        try:
+            with open(path, encoding="utf-8") as f:
+                _TREE_CARDS_FILE["map"] = json.load(f)
+        except (OSError, ValueError):
+            _TREE_CARDS_FILE["map"] = None
+        _TREE_CARDS_FILE["path"] = path
+    return (_TREE_CARDS_FILE["map"] or {}).get("cards") or {}
 
 
 def venue_key_words(v):
@@ -1808,7 +1829,89 @@ def _tip(es, ip, body_bytes):
 _LIMITS = {"search": ("search", 30, 60), "suggest": ("suggest", 90, 60),
            "tip": ("tips", 5, 3600), "tree": ("graph", 60, 60),
            "connect": ("graph", 60, 60), "ledger": ("ledger", 12, 60),
-           "nodes": ("nodes", 120, 60), "numbers": ("numbers", 30, 60)}
+           "nodes": ("nodes", 120, 60), "numbers": ("numbers", 30, 60),
+           "tree-card": ("graph", 60, 60),
+           # only crawlers reach dispatch on /explorer (the rewrite gates
+           # it), so this limit applies to share-bot traffic, not visitors
+           "explorer": ("graph", 60, 60)}
+
+
+def _esc(s):
+    return (str(s).replace("&", "&amp;").replace("<", "&lt;")
+            .replace(">", "&gt;").replace('"', "&quot;"))
+
+
+def _tree_card_response(k, path="", query_string=""):
+    """Share HTML for one kitchen (plan section 14, the later route).
+
+    A crawler cannot run the pages' JavaScript, so the user-agent
+    conditional rewrite sends /tree and /explorer here, and the
+    per-kitchen og:image comes from the card map, resolved by the node's
+    slug so a shared name finds its card too. The canonical URL is the
+    page actually fetched: a share's tap-through follows the shared
+    link, so a dossier link lands on the dossier and a tree link on the
+    tree. Every fallback is the brand card, which states no figure."""
+    k = (k or "").strip()[:MAX_QUERY_LEN]
+    t = None
+    if k:
+        g = _graph()
+        t = _graph_mod.tree(g, k, depth=3, direction="down",
+                            booking=dossier_booking)
+    card = _tree_cards().get((t["root"] or {}).get("slug")) if t else None
+    image = ((card or {}).get("url") or _BRAND_CARD)
+    if t:
+        name = t["root"]["name"]
+        s = t["summary"]
+        title = "%s — family tree · Bone Fides" % name
+        reach = "{:,}".format(s["reach"])
+        base = ("Every branch is a cited move by a named person.")
+        if s["starred"]:
+            stars = "%s of them Michelin-starred. " % "{:,}".format(s["starred"])
+            desc = ("%s kitchens within three cited moves. %s%s"
+                    % (reach, stars, base))
+            line = ("The family tree of %s: %s kitchens within three cited "
+                    "moves, %s of them Michelin-starred."
+                    % (name, reach, "{:,}".format(s["starred"])))
+        else:
+            # an unstarred tree says so by omitting the sentence, not by
+            # asserting a zero
+            desc = "%s kitchens within three cited moves. %s" % (reach, base)
+            line = ("The family tree of %s: %s kitchens within three "
+                    "cited moves." % (name, reach))
+        dossier = "%s/explorer?q=%s" % (_SITE, quote(name))
+        tree = "%s/tree?k=%s" % (_SITE,
+                                 quote((t["root"] or {}).get("slug") or k))
+    else:
+        title = "Bone Fides — the kitchen lineage of San Francisco"
+        desc = ("A kitchen's family tree as a cited outline: every branch a "
+                "quoted move by a named person, out to three moves.")
+        line = "Bone Fides follows the cooks — every move cited."
+        dossier = _SITE + "/explorer"
+        tree = _SITE + "/tree"
+    # the canonical URL is the page the crawler actually fetched
+    link = _SITE + (path or "/tree")
+    if query_string:
+        link += "?" + query_string
+    html = (
+        '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+        '<title>%s</title>'
+        '<meta property="og:title" content="%s">'
+        '<meta property="og:description" content="%s">'
+        '<meta property="og:image" content="%s">'
+        '<meta property="og:image:width" content="1200">'
+        '<meta property="og:image:height" content="630">'
+        '<meta property="og:url" content="%s">'
+        '<meta name="twitter:card" content="summary_large_image">'
+        '<link rel="canonical" href="%s">'
+        '</head><body>'
+        '<p>%s</p>'
+        '<p><a href="%s">Open the dossier</a> · '
+        '<a href="%s">Open the family tree</a></p>'
+        '</body></html>'
+    ) % (_esc(title), _esc(title), _esc(desc), _esc(image), _esc(link),
+         _esc(link), _esc(line), _esc(dossier), _esc(tree))
+    return 200, {"Content-Type": "text/html; charset=utf-8",
+                 "Cache-Control": "public, max-age=3600"}, html.encode("utf-8")
 
 
 def dispatch(path, query_string="", ip="", body_bytes=None, client=make_client):
@@ -1831,6 +1934,15 @@ def dispatch(path, query_string="", ip="", body_bytes=None, client=make_client):
     if endpoint == "map.js":
         return map_js()
     try:
+        if path.rstrip("/") in ("/tree", "/explorer"):
+            # a crawler behind the vercel.json user-agent rewrite (or the
+            # local server's matching gate): share HTML, not the page. A
+            # share's tap-through follows the shared link, so the dossier
+            # and the tree both decorate with the kitchen's card
+            return _tree_card_response(q1("k") or q1("q"), path,
+                                       query_string or "")
+        if endpoint == "tree-card":
+            return _tree_card_response(q1("k"), path, query_string or "")
         if endpoint == "venues":
             return _json_response(200, {"venues": venues_geo()})
         if endpoint == "tree":

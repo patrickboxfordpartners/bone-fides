@@ -46,9 +46,9 @@ bone-fides/
 
 | Extension | Count |
 |-----------|-------|
-| `.py` | 77 |
+| `.py` | 79 |
 | `.html` | 27 |
-| `.json` | 21 |
+| `.json` | 22 |
 | `.md` | 19 |
 | `(no ext: .gitignore)` | 2 |
 | `.js` | 2 |
