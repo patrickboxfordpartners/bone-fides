@@ -902,8 +902,8 @@ async function run(opts){
       const bits = [];
       const cov = [];
       if(namedRole) bits.push('role ' + esc(namedRole)); // role is stamped on every row — no coverage caveat
-      if(namedEra){ bits.push('era ' + esc(namedEra)); cov.push(d.era_coverage || ERA_COVERAGE); }
-      if(namedHood){ bits.push('neighborhood ' + esc(namedHood)); cov.push(d.hood_coverage || HOOD_COVERAGE); }
+      if(namedEra){ bits.push('era ' + esc(namedEra)); cov.push(d.era_coverage || ''); }
+      if(namedHood){ bits.push('neighborhood ' + esc(namedHood)); cov.push(d.hood_coverage || ''); }
       const which = bits.join(' + ');
       const covNote = cov.length ? ' — ' + cov.join(', ') + '.' : '';
       if(!which){
