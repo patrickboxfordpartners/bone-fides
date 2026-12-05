@@ -555,6 +555,9 @@
        gate — only those whose quote itself states a career move — and <b><span data-fig="p-kept">—</span></b>
        join the graph with a named person and a real kitchen. A guest shift, a pop-up or a supplier credit
        stays off the page.</p>
+    <p class="sbody">The record is reported almost entirely by Eater SF (<span data-fig="src-eater">—</span>
+       moves) and SFGATE (<span data-fig="src-sfgate">—</span>); the Chronicle supplies
+       <span data-fig="src-chron">—</span>, and independent writers <span data-fig="src-other">—</span>.</p>
     <div class="stats" aria-label="The record in figures, live">
       <div class="stat"><b id="n-edges">—</b><span>Moves on record</span>
         <small><span data-fig="p-gate-2">—</span> pass the citation gate;
@@ -706,6 +709,7 @@ window.addEventListener('DOMContentLoaded', function () {
     var g = d.graph || {}, gate = d.gate || {};
     var st = g.starred || {}, bk = d.booking || {};
     var cov = (d.live && d.live.coverage) || {};
+    var tiers = (d.live && d.live.tiers) || {};
     setFig('dl-gate', fmt(g.gate_passed));
     setFig('dl-linked', fmt(g.kitchens_linked));
     setFig('lede-moves', fmt(g.gate_passed));
@@ -717,6 +721,10 @@ window.addEventListener('DOMContentLoaded', function () {
     setFig('st-total', fmt(st.total));
     setFig('bk-kitchens', fmt(bk.graph_kitchens));
     setFig('cv-date', fmt(cov.date));
+    setFig('src-eater', fmt(tiers.eater));
+    setFig('src-sfgate', fmt(tiers.sfgate));
+    setFig('src-chron', fmt(tiers.sfchronicle));
+    setFig('src-other', fmt(tiers.other));
   }).catch(function () {});
 
   /* ── /api/ledger: the featured names, the plate tables ── */

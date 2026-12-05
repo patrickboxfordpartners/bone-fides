@@ -172,8 +172,10 @@
       they went to, and the sentence in an article that says so. A move enters the corpus only when
       an extraction pass finds it stated in the article text — never inferred, never assembled from
       separate facts.</p>
-    <p>Sources are Eater SF, SFGATE, and a small number of independent writers and chef-profile sites.
-      The <b>citation gate</b> runs on every edge: the quoted evidence must appear verbatim in the
+    <p>Sources are Eater SF and SFGATE, which together supply nearly every move on record; the
+      Chronicle and a small number of independent writers and chef-profile sites supply the rest —
+      the outlet table below shows the measured mix. The <b>citation gate</b> runs on every edge:
+      the quoted evidence must appear verbatim in the
       article, and the sentence must describe a move rather than a guest appearance, a pop-up, a
       supplier relationship, or a recipe.</p>
 
@@ -251,6 +253,12 @@
           <code>min(1, moves / 12)</code> — cited moves, normalized so twelve saturates the term.</td></tr>
       </tbody>
     </table>
+
+    <p class="note">The Chronicle's weight is the divisor, so it bounds the score by outlet mix alone:
+      a kitchen cited only by Eater caps at <span class="num">72.5</span>, one cited only by SFGATE at
+      about <span class="num">81.7</span>, and the full <span class="num">55</span> for the outlet term
+      needs the Chronicle itself. In practice the Chronicle carries the heaviest weight but supplies
+      very few of the moves, so it rarely applies.</p>
 
     <p class="note" id="score-note">Reading the saved measurement…</p>
 
