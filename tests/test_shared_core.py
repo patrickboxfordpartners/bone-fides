@@ -98,7 +98,7 @@ def test_build_ships_the_share_card_every_page_points_at():
     for page in ("landing.html", "explorer.html", "tree.html", "connect.html",
                  "ledger.html", "numbers.html", "method.html"):
         html = open(os.path.join(_ROOT, "ui", page)).read()
-        assert 'content="https://bone-fides.vercel.app/og.png"' in html, (
+        assert 'content="https://bone-fides-pat-mitchells-projects.vercel.app/og.png"' in html, (
             f"ui/{page} lost its og:image card")
 
 
