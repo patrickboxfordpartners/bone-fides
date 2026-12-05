@@ -46,17 +46,20 @@ bone-fides/
 
 | Extension | Count |
 |-----------|-------|
-| `.py` | 87 |
+| `.py` | 90 |
 | `.html` | 27 |
 | `.json` | 23 |
 | `.md` | 19 |
 | `(no ext: .gitignore)` | 2 |
 | `.js` | 2 |
+| `.log` | 2 |
 | `.txt` | 2 |
 | `(no ext: Makefile)` | 1 |
 | `.example` | 1 |
 | `.png` | 1 |
 | `.sh` | 1 |
+| `.sqlite-shm` | 1 |
+| `.sqlite-wal` | 1 |
 | `.yml` | 1 |
 
 
@@ -65,7 +68,7 @@ bone-fides/
 | Task | Start Here |
 |------|-----------|
 | Search / query behavior (read path) | `src/es_query.py` (`find_edges` builds the request) answered by `src/local_index.py` from `ui/edges.json` — NOT `src/search.py`, which is the web-search provider chain |
-| Rebuild the served corpus | `scripts/export_edges.py` turns `crawl/corpus.sqlite` (preferred) or `ui/graph.json` into `ui/edges.json`; every row must still pass `citation_reason` (locked by `tests/test_local_index.py`) |
+| Rebuild the served corpus | `scripts/export_edges.py` turns `crawl/corpus.sqlite` (preferred) or `ui/graph.json` into `ui/edges.json`; every row must still pass `citation_reason` (locked by `tests/test_local_index.py`). `scripts/build_graph.py` rebuilds `ui/graph.json` from the store or `ui/edges.json` — `--check` reports staleness |
 | Venue closure detection | `src/search.py` + `src/brightdata.py` (SERP parsing) + `ui/venue_sites.json`; workstream lives on branch `fix/closure-detection` |
 | Add or change a facet (role/era/hood) | `src/roles.py` / `src/eras.py` / `src/hoods.py`, then `src/dossier.py` exposes them — both servers dispatch through it |
 | Venue identity / aliasing | `src/venue_aliases.py` + `ui/venue_aliases.json` (human rulings override formatting folds) |
