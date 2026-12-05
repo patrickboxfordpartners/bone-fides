@@ -31,12 +31,69 @@ def test_venue_profile_serves_from_the_bundled_city_files():
     assert "lineage" not in prof  # a profile states what it knows, no more
 
 
-def test_venue_profile_folds_the_query_like_every_identity_rule():
-    # case and the leading article fold through the shared venue_key —
-    # the same discipline every identity match on the site uses
+def test_venue_profile_folds_formatting_but_not_branches():
+    # the formatting-only _booking_key fold: case, accents, punctuation
     assert dossier._venue_profile("hilda and jesse")["name"] == "Hilda And Jesse"
-    assert dossier._venue_profile("The Hilda And Jesse")["name"] == "Hilda And Jesse"
+    assert dossier._venue_profile("HILDA AND JESSE!")["name"] == "Hilda And Jesse"
     assert dossier._venue_profile("zzzqx-not-a-kitchen") is None
+
+
+def test_a_branch_gets_no_borrowed_card():
+    """venue_key merges branches ("A16 Oakland" -> A16) for lineage; a card
+    that carries a booking link must not, or the reader is handed the San
+    Francisco room's reservation page for the Oakland query (Greptile P1).
+    The formatting-only fold finds the SF room only when the query names
+    the SF room."""
+    assert dossier._venue_profile("A16") is not None
+    assert dossier._venue_profile("A16")["name"] == "A16"
+    # the branch is a different physical venue: no match, no card — the
+    # honest empty state, never the wrong room's booking page
+    assert dossier._venue_profile("A16 Oakland") is None
+
+
+def test_missing_credentials_still_serve_the_venue_card():
+    """client() raises before _search even starts when the index
+    credentials are absent; the search must still answer 200 with the
+    venue's bundled card (Greptile P1: dispatch created the client
+    outside the fallback boundary)."""
+    def no_client():
+        raise KeyError("ELASTIC_ENDPOINT")
+
+    status, _, body = dossier.dispatch(
+        "/api/search", "q=Hilda%20And%20Jesse", "vp-3", client=no_client)
+    assert status == 200
+    d = __import__("json").loads(body)
+    assert d["index_unreachable"] is True
+    assert d["venue"]["name"] == "Hilda And Jesse"
+
+
+def test_an_outage_mid_search_still_serves_the_venue_card():
+    """The outage boundary must cover the whole index-reading sequence, not
+    only the first search. Here the hybrid search answers, the facet probe
+    inside assemble_dossier fails — the venue card still serves
+    (Greptile P1)."""
+
+    class FailsOnTheProbe:
+        """Answers the hybrid search, dies on every later read."""
+
+        def __init__(self):
+            self.calls = 0
+
+        def search(self, index=None, body=None):
+            self.calls += 1
+            if self.calls == 1:
+                return {"hits": {"hits": []}}
+            raise RuntimeError("index failed mid-search")
+
+    flaky = FailsOnTheProbe()
+    status, _, body = dossier.dispatch(
+        "/api/search", "q=Hilda%20And%20Jesse&role=chef", "vp-4",
+        client=lambda: flaky)
+    assert status == 200
+    d = __import__("json").loads(body)
+    assert d["index_unreachable"] is True
+    assert d["venue"]["name"] == "Hilda And Jesse"
+    assert flaky.calls >= 2  # the failure was a later read, not the first
 
 
 def test_unreachable_index_serves_the_venue_card_not_a_500():

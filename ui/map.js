@@ -89,16 +89,24 @@
         res.textContent = 'Book on ' + label;
         links.appendChild(res);
       }
-      if (hits.length) {
+      // The trace control is offered for every restaurant, not only the
+      // lineaged ones: with no cited moves it opens the venue's own card
+      // (name, star, verified booking) instead.
+      {
         const tr = document.createElement('a');
         tr.href = '/explorer?q=' + encodeURIComponent(v.lineage_name || v.name);
         tr.className = 'trace';
-        tr.textContent = 'Trace lineage';
-        tr.onclick = ev => { ev.preventDefault(); window.pick(v.lineage_name || v.name); };
+        tr.textContent = hits.length ? 'Trace lineage' : 'Open its card';
+        tr.onclick = ev => { ev.preventDefault(); if (window.pick) window.pick(v.lineage_name || v.name); };
         links.appendChild(tr);
       }
       new mapboxgl.Popup({ offset: 14, maxWidth: '300px' })
         .setLngLat([v.lng, v.lat]).setDOMContent(el).addTo(map);
+      // The owner's rule: clicking a restaurant puts it on the left —
+      // its dossier when it has cited moves, its venue card when it has
+      // none, and the card with the outage note when the index can't be
+      // reached at all. The popup is map context; the rail is the read.
+      if (window.pick) window.pick(v.lineage_name || v.name);
     }
 
     map.on('load', async () => {
