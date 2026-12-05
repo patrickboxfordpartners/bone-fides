@@ -1,24 +1,25 @@
-"""Backfill source image URLs: one fetch per distinct source article, then
-update every edge citing that article with the image URL. Idempotent —
-re-runs skip articles already stamped."""
+"""Backfill source image URLs into crawl/source_images.json: one fetch per
+distinct source article. Idempotent — re-runs skip cached articles. The
+registry is joined onto every edge by scripts/export_edges.py, so a run is
+completed by re-exporting (see stamp())."""
 import os, sys, json, time
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from src.cli import load_env
 load_env(os.path.join(os.getcwd(), ".env"))
-from src.es import make_client, INDEX
+from src import dossier  # the local index over ui/edges.json
 from src.images import fetch_image
 
 CACHE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "crawl", "source_images.json")
 
 def main(limit=None):
-    es = make_client()
+    es = dossier.make_client()
     cache = {}
     if os.path.exists(CACHE):
         with open(CACHE) as f:
             cache = json.load(f)
 
     # distinct articles + how many edges cite each
-    r = es.search(index=INDEX, body={"size": 0, "aggs": {
+    r = es.search(body={"size": 0, "aggs": {
         "u": {"terms": {"field": "source_url.keyword", "size": 65536}}}})
     buckets = r["aggregations"]["u"]["buckets"]
     todo = [b["key"] for b in buckets if b["key"] not in cache]
@@ -42,41 +43,18 @@ def main(limit=None):
     print(f"DONE: {hits} images of {len(todo)} fetched ({len(cache)} cached total)")
 
 def stamp(es=None):
-    """Push cached image URLs onto every edge doc whose article has one."""
+    """Images no longer go onto stored docs: the cache in
+    crawl/source_images.json is the registry, and scripts/export_edges.py
+    joins it onto every edge (store or graph source) when it writes
+    ui/edges.json. Stamping is therefore a re-export."""
     if not os.path.exists(CACHE):
         print("no cache file")
         return
     with open(CACHE) as f:
         cache = json.load(f)
     stamped = {u: img for u, img in cache.items() if img}
-    print(f"{len(stamped)} articles with images")
-    if not stamped:
-        return
-    es = es or make_client()
-    from elasticsearch.helpers import scan, bulk
-    actions = []
-    for h in scan(es, index=INDEX, query={"query": {"terms": {"source_url.keyword": list(stamped.keys())}}},
-                  _source=["source_url"]):
-        s = h["_source"]
-        img = stamped.get(s.get("source_url"))
-        if img and s.get("source_image") != img:
-            actions.append({"_op_type": "update", "_id": h["_id"],
-                            "_index": INDEX, "doc": {"source_image": img}})
-    print(f"updating {len(actions)} edge docs")
-    for attempt in range(4):
-        try:
-            bulk(es, actions, request_timeout=120)
-            break
-        except Exception as e:
-            if attempt == 3:
-                raise
-            print("  bulk timeout, retrying...")
-            time.sleep(15)
-    try:
-        es.indices.refresh(index=INDEX)
-    except Exception:
-        pass
-    print("stamped")
+    print(f"{len(stamped)} articles with images cached — "
+          f"run scripts/export_edges.py to land them on the served corpus")
 
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "stamp":

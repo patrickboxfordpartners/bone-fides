@@ -107,13 +107,11 @@ def test_facet_probes_are_scoped_and_citation_gated():
 
 # Greptile fix 2: the backfill puts keyword mappings on BEFORE the first
 # update (a mapping-less index would auto-create text fields and the term
-# gates would silently match nothing)
-def test_backfill_ensures_keyword_mappings_first():
-    src = open(os.path.join(_ROOT, "scripts", "stamp_era_hoods.py")).read()
-    assert "INDEX_SETTINGS" in src
-    assert "put_mapping" in src
-    # mapping check happens before the scan loop
-    assert src.index("put_mapping") < src.index('for hit in scan(')
+# gates would silently match nothing).
+# Retired with the ES cluster: stamp_era_hoods.py is gone, and its
+# replacement (scripts/restamp_corpus.py) writes typed SQLite columns —
+# there is no mapping to ensure. The era-boundary rule this guarded with
+# is still locked by test_era_trailing_boundary below.
 
 
 # Greptile fix 3: era regex refuses digit runs and attached words

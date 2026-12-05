@@ -486,7 +486,7 @@ def generate_repo_map() -> str:
 | Tips triage (corrections inbox) | `scripts/review_tips.py` reads/marks `tips/` blobs in the venue-images Vercel Blob store; the function writes them via `src/tips_store.py`. Never auto-ingested |
 | UI changes (explorer/landing/method) | `ui/*.html` per `DESIGN.md`; `vercel-app/build.sh` assembles the deploy dir from ui/ at build time |
 | Venue photo discovery / attribution | `src/venue_images.py` + `scripts/backfill_images.py` (official sites only, license-clean); publish via `scripts/publish_venue_images.py` |
-| Corpus backfill / re-stamping | `scripts/stamp_role_buckets.py`, `scripts/stamp_era_hoods.py`, `scripts/stamp_score_sample.py` |
+| Corpus backfill / re-stamping | `scripts/restamp_corpus.py` (facet vocab changes, store-based; replaces the two retired ES stampers), `scripts/stamp_score_sample.py`, `scripts/backfill_images.py` + re-export |
 | Published-date extraction | `src/fetch.py` (`_PUB_PATTERNS`; `extract_published_at` returns the raw matched string, never a guess) |
 | Run the test suite | `.venv/bin/python -m pytest tests/` from repo root (or `make test`) — hermetic, no live network |
 | Deploy the Vercel twin | `vercel-app/build.sh`, then Vercel; handler is `vercel-app/api/search.py` (under `api/`, a thin adapter over `src/dossier.py`) |

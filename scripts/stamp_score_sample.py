@@ -30,9 +30,8 @@ OUT = os.path.join(BASE, "ui", "score_sample.json")
 
 def main():
     from src import dossier
-    from src.es import make_client
 
-    es = make_client()
+    es = dossier.make_client()  # the local index over ui/edges.json
     # measure_score_sample() computes; _score_sample() only reads the file.
     # Calling the reader here passed an ES client into open() — TypeError.
     sample = dossier.measure_score_sample(es)

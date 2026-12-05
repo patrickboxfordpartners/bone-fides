@@ -147,6 +147,16 @@ def main(force=False):
         docs = corpus_store.all_docs()
         provenance = "crawl/corpus.sqlite"
         built_at = None
+        # build_edge_doc does not carry source_image (it is discovery-layer
+        # state, not extraction state); join the committed registry the same
+        # way the graph path does so thumbnails survive the store switch.
+        try:
+            with open(SOURCE_IMAGES) as f:
+                source_images = json.load(f)
+        except FileNotFoundError:
+            source_images = {}
+        for d in docs:
+            d["source_image"] = d.get("source_image") or source_images.get(d.get("source_url"))
     else:
         with open(GRAPH) as f:
             graph = json.load(f)

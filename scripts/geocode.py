@@ -7,7 +7,7 @@ sys.path.insert(0, BASE)
 from src.cli import load_env
 load_env(os.path.join(BASE, ".env"))
 
-from src.es import make_client, INDEX
+from src import dossier  # the local index over ui/edges.json
 
 # Bay Area bounding box: out-of-town alumni destinations stay off the map
 VIEWBOX = "-123.0,38.35,-121.5,37.15"
@@ -17,7 +17,7 @@ def venue_names(es):
         "to": {"terms": {"field": "to_venue.keyword", "size": 300}},
         "fr": {"terms": {"field": "from_venue.keyword", "size": 300}},
     }}
-    r = es.search(index=INDEX, body=body)
+    r = es.search(body=body)
     names = set()
     for b in r["aggregations"]["to"]["buckets"] + r["aggregations"]["fr"]["buckets"]:
         if b["key"]:
@@ -42,7 +42,7 @@ def geocode(name):
     return {"lat": float(f["lat"]), "lng": float(f["lon"]), "website": site}
 
 def main():
-    es = make_client()
+    es = dossier.make_client()
     out = []
     for name in venue_names(es):
         try:

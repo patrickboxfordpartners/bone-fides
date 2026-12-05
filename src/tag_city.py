@@ -47,11 +47,11 @@ def main():
     # lazy import: src.es imports src.hoods which imports this module's norm
     # (the neighborhood join uses the same normalizer), so a top-level import
     # here would be circular
-    from src.es import make_client, INDEX
-    es = make_client()
+    from src import dossier
+    es = dossier.make_client()  # local index
     aggs = {"to": {"terms": {"field": "to_venue.keyword", "size": 65536}},
             "fr": {"terms": {"field": "from_venue.keyword", "size": 65536}}}
-    r = es.search(index=INDEX, body={"size": 0, "aggs": aggs})
+    r = es.search(body={"size": 0, "aggs": aggs})
     # canonical graph name per normalization: several variants can share one
     # norm key ("Atwater Tavern" / "ATwater TAvern", "B. Patisserie" /
     # "b. patisserie", "LuLu" / "Lulu"), and set-iteration order would pick
