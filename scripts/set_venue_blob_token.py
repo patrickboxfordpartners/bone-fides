@@ -48,11 +48,13 @@ def token_is_live(token: str) -> tuple[bool, str]:
 def upsert_env(token: str) -> None:
     lines: list[str] = []
     if os.path.exists(ENV_PATH):
-        lines = [
-            line
-            for line in open(ENV_PATH).read().splitlines()
-            if not line.startswith(f"{KEY}=")
-        ]
+        for line in open(ENV_PATH).read().splitlines():
+            # Match the key after stripping, so " KEY = value" is replaced,
+            # not appended beside (a leftover would win under load_env's
+            # first-match-wins and silently keep the old token in play).
+            if "=" in line and line.partition("=")[0].strip() == KEY:
+                continue
+            lines.append(line)
     lines.append(f"{KEY}={token}")
     with open(ENV_PATH, "w") as f:
         f.write("\n".join(lines) + "\n")

@@ -101,10 +101,11 @@ def test_resolve_prefers_classic_rest_token(monkeypatch):
 
 def test_resolve_mints_when_env_holds_oidc_era_platform_credential(monkeypatch, tmp_path):
     monkeypatch.setenv("VENUE_IMAGES_READ_WRITE_TOKEN", "eyJ2IjoidjIiLCJjIj-platform")
-    auth = tmp_path / "auth.json"
-    auth.write_text(json.dumps({"token": "cli-token"}))
-    pj = tmp_path / "project.json"
-    pj.write_text(json.dumps({"projectId": "p", "orgId": "t"}))
+    # CI has no Vercel CLI files: both credential readers must be patched, not
+    # just the HTTP call, or the test exits with "No Vercel CLI credentials".
+    monkeypatch.setattr(publish, "cli_auth_token", lambda auth_path=None: "cli-token")
+    monkeypatch.setattr(publish, "project_context",
+                        lambda project_json=None: ("prj_x", "team_y"))
 
     class Resp:
         def __enter__(self):
@@ -114,8 +115,7 @@ def test_resolve_mints_when_env_holds_oidc_era_platform_credential(monkeypatch, 
         def read(self):
             return json.dumps({"token": "minted", "expiry": 1}).encode()
 
-    token = publish.resolve_token(
-        urlopen=lambda req, timeout=None: Resp())
+    token = publish.resolve_token(urlopen=lambda req, timeout=None: Resp())
     assert token == "minted"
 
 
@@ -144,3 +144,51 @@ def test_api_version_matches_current_blob_client():
     # @vercel/blob's BLOB_API_VERSION at the time of this rework; the old
     # script's 7 predates the OIDC credential model and the store rejects it.
     assert publish.API_VERSION == "13"
+
+
+# ── dry-run needs no credentials ─────────────────────────────────────
+
+def test_dry_run_counts_without_minting(monkeypatch, tmp_path, capsys):
+    monkeypatch.delenv("VENUE_IMAGES_READ_WRITE_TOKEN", raising=False)
+
+    def must_not_resolve(urlopen=None):
+        raise AssertionError("dry run must not need credentials")
+
+    monkeypatch.setattr(publish, "resolve_token", must_not_resolve)
+    img = tmp_path / "imgs"
+    img.mkdir()
+    (img / "a.jpg").write_bytes(b"x")
+    cache = tmp_path / "venue_images.json"
+    cache.write_text('{"a": {"url": "venue-images/a.jpg"}}')
+    monkeypatch.setattr(publish, "CACHE", str(cache))
+    monkeypatch.setattr(publish, "IMG_DIR", str(img))
+    assert publish.main(["--dry-run"]) == 0
+    assert "1 local urls" in capsys.readouterr().out
+
+
+# ── set_venue_blob_token upsert replaces whitespace-padded entries ──
+
+_setter = importlib.util.spec_from_file_location(
+    "set_venue_blob_token",
+    os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                 "scripts", "set_venue_blob_token.py"))
+setter = importlib.util.module_from_spec(_setter)
+_setter.loader.exec_module(setter)
+
+
+def test_upsert_replaces_exact_and_padded_entries(tmp_path, monkeypatch):
+    env = tmp_path / ".env"
+    env.write_text(
+        "# comment stays\n"
+        f"OTHER_KEY=1\n"
+        f"  {setter.KEY} = old-value\n"
+        f"{setter.KEY}=older\n")
+    monkeypatch.setattr(setter, "ENV_PATH", str(env))
+    setter.upsert_env("new-token")
+    text = env.read_text()
+    assert "new-token" in text
+    assert "old-value" not in text and "older" not in text
+    assert "OTHER_KEY=1" in text and "# comment stays" in text
+    # exactly one entry for the key
+    entries = [l for l in text.splitlines() if l.partition("=")[0].strip() == setter.KEY]
+    assert entries == [f"{setter.KEY}=new-token"]

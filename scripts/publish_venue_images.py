@@ -159,9 +159,10 @@ def main(argv=None):
     args = ap.parse_args(argv)
     load_env(os.path.join(BASE, ".env"))
 
-    token = resolve_token()
-    store_id = os.environ.get("BLOB_STORE_ID", DEFAULT_STORE_ID)
     if args.verify:
+        # the one authenticated inspection path: mint + read-only probe
+        token = resolve_token()
+        store_id = os.environ.get("BLOB_STORE_ID", DEFAULT_STORE_ID)
         verify_auth(token, store_id)
         print("credential verified against the store")
         return 0
@@ -183,7 +184,11 @@ def main(argv=None):
     print(f"{len(pending)} local urls, {len(by_hash)} distinct files, "
           f"{len(missing)} missing on disk, {len(orphans)} unreferenced files")
     if args.dry_run:
+        # counting local files never needed credentials; keep it that way
         return 0
+
+    token = resolve_token()
+    store_id = os.environ.get("BLOB_STORE_ID", DEFAULT_STORE_ID)
 
     def publish(item):
         digest, group = item
