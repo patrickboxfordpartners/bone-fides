@@ -31,10 +31,11 @@ once and is read-only at request time, so it now ships as a committed file:
 | `bone-fides-edges` | Was the canonical corpus — 9,312 docs; now `ui/edges.json` |
 | `bone-fides-tips` | Was the corrections inbox; replaced by `tips/` JSON blobs in the Vercel Blob store (`src/tips_store.py`) |
 
-The offline writers still target ES (`src/cli.py`'s legacy paths,
-`scripts/review_tips.py`'s old index, the stamp scripts) through
-`src/es.py:make_client()` and fail without a cluster —
-`scripts/build_graph.py` already reads the local store instead.
+The maintenance tools all read the local index or the store now
+(`stamp_score_sample`, `geocode`, `tag_city`, `backfill_images`,
+`restamp_corpus`, `build_graph`). What still imports the ES client:
+`src/es.py` itself (the offline doc builder + writers for any future
+cluster) and nothing on the request path.
 
 Edge mapping notes (still the shape of every `ui/edges.json` row):
 

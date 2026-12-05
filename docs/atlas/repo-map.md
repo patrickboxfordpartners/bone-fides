@@ -65,7 +65,7 @@ bone-fides/
 | Task | Start Here |
 |------|-----------|
 | Search / query behavior (read path) | `src/es_query.py` (`find_edges` builds the request) answered by `src/local_index.py` from `ui/edges.json` — NOT `src/search.py`, which is the web-search provider chain |
-| Rebuild the served corpus | `scripts/export_edges.py` turns `crawl/corpus.sqlite` (preferred) or `ui/graph.json` into `ui/edges.json`; every row must still pass `citation_reason` (locked by `tests/test_local_index.py`). `scripts/build_graph.py` rebuilds `ui/graph.json` from the store or `ui/edges.json` — `--check` reports staleness |
+| Rebuild the served corpus | `scripts/export_edges.py` turns `crawl/corpus.sqlite` (preferred) or `ui/graph.json` into `ui/edges.json`; every row must still pass `citation_reason` (locked by `tests/test_local_index.py`). `scripts/build_graph.py` rebuilds `ui/graph.json` from the store or `ui/edges.json` — `--check` reports staleness. The export deduplicates by move identity and refuses to shrink the served corpus without `--force` |
 | Venue closure detection | `src/search.py` + `src/brightdata.py` (SERP parsing) + `ui/venue_sites.json`; workstream lives on branch `fix/closure-detection` |
 | Add or change a facet (role/era/hood) | `src/roles.py` / `src/eras.py` / `src/hoods.py`, then `src/dossier.py` exposes them — both servers dispatch through it |
 | Venue identity / aliasing | `src/venue_aliases.py` + `ui/venue_aliases.json` (human rulings override formatting folds) |
@@ -73,7 +73,7 @@ bone-fides/
 | Tips triage (corrections inbox) | `scripts/review_tips.py` reads/marks `tips/` blobs in the venue-images Vercel Blob store; the function writes them via `src/tips_store.py`. Never auto-ingested |
 | UI changes (explorer/landing/method) | `ui/*.html` per `DESIGN.md`; `vercel-app/build.sh` assembles the deploy dir from ui/ at build time |
 | Venue photo discovery / attribution | `src/venue_images.py` + `scripts/backfill_images.py` (official sites only, license-clean); publish via `scripts/publish_venue_images.py` |
-| Corpus backfill / re-stamping | `scripts/stamp_role_buckets.py`, `scripts/stamp_era_hoods.py`, `scripts/stamp_score_sample.py` |
+| Corpus backfill / re-stamping | `scripts/restamp_corpus.py` (facet vocab changes, store-based; replaces the two retired ES stampers), `scripts/stamp_score_sample.py`, `scripts/backfill_images.py` + re-export |
 | Published-date extraction | `src/fetch.py` (`_PUB_PATTERNS`; `extract_published_at` returns the raw matched string, never a guess) |
 | Run the test suite | `.venv/bin/python -m pytest tests/` from repo root (or `make test`) — hermetic, no live network |
 | Deploy the Vercel twin | `vercel-app/build.sh`, then Vercel; handler is `vercel-app/api/search.py` (under `api/`, a thin adapter over `src/dossier.py`) |

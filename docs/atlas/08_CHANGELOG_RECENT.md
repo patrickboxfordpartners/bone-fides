@@ -8,6 +8,8 @@
 ## Changes by Category
 
 ### Other
+- Collapse duplicate move identities in the served corpus (#56)
+- Regenerate the atlas changelog after the rebase
 - The share cards print the short domain, and every tag follows
 - Remove the recovery runtime files from tracking (ignore rules alone didn't) (#55)
 - Untrack the live run's runtime files (#54)
@@ -26,5 +28,3 @@
 - A restaurant click never leaves the rail empty; the search survives its index
 - 10 (fix): the facet-empty branch referenced the retired coverage constants
 - 10 (tests): the attribution locks follow the scheme-gated image render
-- 10: the facet coverage notes are measured, not remembered
-- 8: a server-active role chip now tells assistive tech it is pressed
