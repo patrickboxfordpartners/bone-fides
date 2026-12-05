@@ -20,6 +20,7 @@ import argparse
 import datetime
 import json
 import os
+import subprocess
 import sys
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -102,6 +103,10 @@ def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument("--check", action="store_true",
                    help="rebuild in memory and compare with the committed file")
+    p.add_argument("--cards", action="store_true",
+                   help="after writing the graph, refresh the per-tree share "
+                        "cards: render changed kitchens with headless Chrome, "
+                        "upload to the Blob store, rewrite ui/tree_cards.json")
     p.add_argument("--edges", help="cached edges file instead of Elasticsearch")
     a = p.parse_args(argv)
 
@@ -138,6 +143,21 @@ def main(argv=None):
     n_groups = write_identity_review(g, os.path.join(BASE, "crawl",
                                                       "graph_identity_review.json"))
     print(f"wrote crawl/graph_identity_review.json ({n_groups} candidate groups)")
+    if a.cards:
+        # the same run that changes the figures must refresh the cards that
+        # state them (plan section 14). Incremental: only kitchens whose
+        # name, reach or starred count changed re-render; the rest keep
+        # their cards, and any that fail fall back to the brand card until
+        # scripts/render_tree_cards.py runs again.
+        print("refreshing share cards")
+        r = subprocess.run([sys.executable,
+                            os.path.join(BASE, "scripts",
+                                         "render_tree_cards.py")], cwd=BASE)
+        if r.returncode != 0:
+            print("WARNING: share cards did not fully refresh; changed "
+                  "kitchens fall back to the brand card until "
+                  "scripts/render_tree_cards.py is re-run")
+            return 0
     return 0
 
 

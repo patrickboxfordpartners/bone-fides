@@ -7,6 +7,7 @@ Run:  .venv/bin/python ui/server.py   ->  http://127.0.0.1:8017
 """
 import json
 import os
+import re
 import sys
 import urllib.parse
 from http.server import HTTPServer, SimpleHTTPRequestHandler
@@ -20,6 +21,14 @@ load_env(os.path.join(BASE, ".env"))
 from src import dossier  # noqa: E402
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+
+# Share-card crawlers cannot run the tree page's JavaScript; in production
+# the matching vercel.json user-agent rewrite sends /tree to the function,
+# and here the same gate routes them to dispatch's tree-card response. The
+# token list must match vercel.json's has condition (a test locks that).
+CRAWLER_UA = re.compile(r"Twitterbot|facebookexternalhit|Slackbot|"
+                         r"LinkedInBot|WhatsApp|Discordbot|TelegramBot|"
+                         r"Googlebot|bingbot")
 
 # Same page routes as the rewrites in vercel-app/vercel.json.
 PAGES = {
@@ -38,6 +47,9 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         parts = urllib.parse.urlsplit(self.path)
         if parts.path.startswith("/api/"):
+            self._api(parts)
+        elif parts.path in ("/tree", "/explorer") and CRAWLER_UA.search(
+                self.headers.get("User-Agent", "")):
             self._api(parts)
         elif parts.path in PAGES:
             self._serve_page(PAGES[parts.path])

@@ -118,17 +118,22 @@ def resolve_token(urlopen=urllib.request.urlopen):
 def upload(token, store_id, pathname, path):
     with open(path, "rb") as f:
         data = f.read()
+    # The pathname travels as a QUERY PARAMETER, not in the URL path: the
+    # path-in-URL form is the pre-OIDC contract and the API answers
+    # "Invalid pathname" to every PUT made that way (caught live by the
+    # tree-card render; @vercel/blob's put.ts is the reference contract).
+    # Word-form header values, matching the SDK.
     req = urllib.request.Request(
-        BLOB_API + "/" + urllib.parse.quote(pathname),
+        BLOB_API + "/?pathname=" + urllib.parse.quote(pathname, safe=""),
         data=data, method="PUT",
         headers={
             "Authorization": "Bearer " + token,
             "x-api-version": API_VERSION,
             "x-vercel-blob-store-id": store_id,
             "x-content-type": mimetypes.guess_type(path)[0] or "application/octet-stream",
-            "x-add-random-suffix": "0",
+            "x-add-random-suffix": "false",
             # content-addressed names: a re-upload carries identical bytes
-            "x-allow-overwrite": "1",
+            "x-allow-overwrite": "true",
             "x-cache-control-max-age": "31536000",
         })
     with urllib.request.urlopen(req, timeout=120) as r:

@@ -43,6 +43,8 @@ cp .env.example .env          # ELASTIC_ENDPOINT, ELASTIC_API_KEY, MISTRAL_API_K
 .venv/bin/python scripts/grow_corpus.py            # discover, extract and index more articles
 .venv/bin/python scripts/plan_chron.py && .venv/bin/python scripts/grow_chron.py   # same for the Chronicle
 .venv/bin/python scripts/build_graph.py            # rebuild ui/graph.json (the tree/connect/ledger views); --check verifies it is current
+.venv/bin/python scripts/build_graph.py --cards    # also refresh the per-tree share cards (headless Chrome + the Blob store); ui/tree_cards.json is the map crawlers' og:image comes from
+.venv/bin/python scripts/render_tree_cards.py      # the cards alone, incremental: only kitchens whose figures changed; --all re-renders every ledger kitchen
 .venv/bin/python scripts/stamp_score_sample.py     # re-measure the lineage-score sample
 .venv/bin/python scripts/measure_gate.py --stamp   # re-measure gate precision into ui/gate_stamp.json; --check verifies
 .venv/bin/python -m src.cli ask "Betelnut"         # query from the shell

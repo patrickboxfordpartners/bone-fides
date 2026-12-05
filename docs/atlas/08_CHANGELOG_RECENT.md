@@ -8,6 +8,7 @@
 ## Changes by Category
 
 ### Other
+- The ledger named a mentor "null"; the guard cleared the count, not the field
 - The share card pointed at a dead host: og:image follows production
 - Five findings from the review of #37, fixed
 - The constellation becomes the record: a fraction of the tree, named
@@ -27,4 +28,3 @@
 - Regenerate the atlas so the record matches the repo it describes
 - A malformed row drops out of the record instead of breaking the load
 - The gauges go on the record before anything else moves
-- Connect: keep the stored endpoints in sync with edited fields

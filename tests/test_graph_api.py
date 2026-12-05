@@ -39,6 +39,60 @@ def test_tree_and_nodes_answer_with_a_dead_client():
     assert status == 200 and b"Quince" in body
 
 
+# ── the share-card endpoint (plan section 14, the later route) ────────────
+
+TREE_CARDS = dossier.data_path("tree_cards.json")
+
+
+def _card_map():
+    try:
+        with open(TREE_CARDS, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {"cards": {}}
+
+
+def test_tree_card_serves_share_html_without_the_index():
+    """A crawler cannot run the pages' JavaScript, so the user-agent
+    rewrite sends /tree and /explorer to the tree-card endpoint: og tags
+    from the committed map and the graph, never a call to Elasticsearch.
+    The canonical URL is the page fetched, so a dossier share lands on
+    the dossier and a tree share on the tree."""
+    html = ""
+    for path, query, slug in (
+            ("/api/tree-card", "k=french-laundry", "french-laundry"),
+            ("/tree", "k=french-laundry", "french-laundry"),
+            ("/explorer", "q=The%20French%20Laundry", "french-laundry"),
+            ("/explorer", "q=Quince", "quince")):
+        status, headers, body = dossier.dispatch(path, query, "card-1",
+                                                 client=lambda: Down())
+        assert status == 200, path
+        assert headers["Content-Type"].startswith("text/html"), path
+        html = body.decode()
+        assert "family tree" in html, path
+        assert 'name="twitter:card" content="summary_large_image">' in html, path
+        # the card is resolved by the node's slug, so a shared NAME finds
+        # its card too
+        cards = _card_map().get("cards") or {}
+        expected = (cards.get(slug) or {}).get("url") or dossier._BRAND_CARD
+        assert 'og:image" content="%s"' % expected in html, (path, query)
+        # the canonical URL is the page the crawler fetched
+        assert 'og:url" content="https://bone-fides-pat-mitchells-projects.vercel.app%s?%s"' \
+            % (path, query) in html, path
+        # the dossier is the primary destination on the page itself
+        assert ">Open the dossier</a>" in html, path
+
+
+def test_tree_card_falls_back_to_the_figure_free_brand_card():
+    """Unknown kitchen, missing k: the brand card, which states no figure,
+    so a share can never show a stale count."""
+    for q in ("k=zzzqx", "k=", ""):
+        status, _, body = dossier.dispatch("/api/tree-card", q, "card-2",
+                                           client=lambda: Down())
+        assert status == 200, q
+        assert dossier._BRAND_CARD.encode() in body, q
+
+
 def test_tree_resolves_slugs_names_and_folded_articles():
     for q in ("french-laundry", "The French Laundry"):
         status, _, body = dossier.dispatch("/api/tree", "k=" + q.replace(" ", "%20"),
