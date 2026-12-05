@@ -1377,6 +1377,17 @@ def pedigree(edges):
             "moves": len(edges), "sources": len(urls), "tiers": tiers}
 
 # ── a venue with no cited lineage still has a card ──
+def _physical_key(name):
+    """The formatting-only fold the profile matches on, plus the one
+    lineage-safe article rule: 'The Fly Trap' and 'Fly Trap' are one
+    room (the map pin's lineage_name drops the article the city file
+    keeps), so the article strips — but a city suffix stays ('A16' and
+    'A16 Oakland' remain two rooms; stripping the article never merges
+    them)."""
+    s = re.sub(r"^the\s+", "", (name or "").strip(), flags=re.I)
+    return _booking_key(s)
+
+
 def _venue_profile(q):
     """The map's own knowledge of a venue, served without the index:
     the bundled city/booking files know its name, its Michelin star and
@@ -1384,21 +1395,22 @@ def _venue_profile(q):
     the rail empty — no lineage means no cited moves to show, not no
     restaurant.
 
-    Matched by the formatting-only _booking_key fold, NOT venue_key:
-    the lineage alias table merges branches into one kitchen ("A16
-    Oakland" -> A16), which is right for lineage and wrong for a card
-    that carries a reservation link — the reader would be handed the
-    San Francisco room's booking page for an Oakland query. A branch
-    the formatter can't match gets no card, the honest empty state.
+    Matched by the _physical_key fold — formatting plus the leading
+    article, deliberately NOT venue_key: the lineage alias table merges
+    branches into one kitchen ("A16 Oakland" -> A16), which is right
+    for lineage and wrong for a card that carries a reservation link —
+    the reader would be handed the San Francisco room's booking page
+    for an Oakland query. A branch the fold can't match gets no card,
+    the honest empty state.
     """
     try:
-        key = _booking_key(q)
+        key = _physical_key(q)
     except Exception:
         return None
     if not key:
         return None
     for v in venues_geo():
-        if _booking_key(v.get("name") or "") == key:
+        if _physical_key(v.get("name") or "") == key:
             out = {"name": v.get("name") or q,
                    "michelin": bool(v.get("michelin"))}
             if v.get("website"):
@@ -1837,25 +1849,6 @@ def _search(es, q1):
         if prof:
             out["venue"] = prof
         return out
-    cl = identity(lin)
-    # targeted completion: fragmented records (name variants, same-chef
-    # candidates) get their full edge set pulled by exact name, then the whole
-    # set is re-clustered, so a bridge the hybrid ranking missed can reconnect
-    # components honestly (shared venue or shared article).
-    need = sorted({n for c in cl if c["homonym"] or c["possible"]
-                   for n in [c["name"], *c["aliases"]]})
-    if need:
-        have = {_edge_key(e) for e in lin}
-        extra = [e for e in fetch_person_edges(es, need) if _edge_key(e) not in have]
-        if extra:
-            # facet gates apply to completion edges too: a row fetched ungated
-            # must not surface in a dossier the chips claim is filtered.
-            extra = [e for e in extra
-                     if (not role or e.get("role_bucket") == role)
-                     and (not era or e.get("era_bucket") == era)
-                     and (not hood or hood in (e.get("venue_hoods") or []))]
-            lin = dedupe(lin + extra)
-    out = assemble_dossier(q, lin, role=role, era=era, hood=hood, es=es)
     booking = dossier_booking(q) if out.get("resolved") else None
     if booking:
         out["booking"] = booking

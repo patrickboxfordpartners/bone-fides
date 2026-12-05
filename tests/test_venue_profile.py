@@ -38,6 +38,18 @@ def test_venue_profile_folds_formatting_but_not_branches():
     assert dossier._venue_profile("zzzqx-not-a-kitchen") is None
 
 
+def test_the_leading_article_folds_for_the_pins_own_name():
+    """A pin's lineage_name drops the article the city file keeps: the
+    Fly Trap pin searches 'Fly Trap', the bundled venue is 'The Fly
+    Trap' — one room, one card (Greptile P1)."""
+    prof = dossier._venue_profile("Fly Trap")
+    assert prof is not None
+    assert prof["name"] == "The Fly Trap"
+    assert prof["booking"]["opentable"] == "https://www.opentable.com/the-fly-trap"
+    # article folding never merges a branch: the suffix stays
+    assert dossier._physical_key("The A16 Oakland") != dossier._physical_key("A16")
+
+
 def test_a_branch_gets_no_borrowed_card():
     """venue_key merges branches ("A16 Oakland" -> A16) for lineage; a card
     that carries a booking link must not, or the reader is handed the San
@@ -49,6 +61,22 @@ def test_a_branch_gets_no_borrowed_card():
     # the branch is a different physical venue: no match, no card — the
     # honest empty state, never the wrong room's booking page
     assert dossier._venue_profile("A16 Oakland") is None
+
+
+def test_the_outage_boundary_is_the_only_dossier_path():
+    """The index-reading sequence must run exactly once, inside the outage
+    boundary (a previous fix added the boundary without deleting the
+    original block, leaving an unguarded second pass that could 500
+    during an outage). Lock the shape so it cannot come back."""
+    src = open(dossier.__file__, encoding="utf-8").read()
+    body = src.split("def _search(")[1].split("\ndef ")[0]
+    assert body.count("assemble_dossier(q,") == 1, \
+        "_search must call assemble_dossier exactly once"
+    assert body.count("fetch_person_edges(es") == 1, \
+        "_search must read completion edges exactly once"
+    # the guarded block, not an unguarded copy
+    assert "try:" in body and body.index("try:") < body.index(
+        "assemble_dossier(q,"), "the only dossier path must sit inside the try"
 
 
 def test_missing_credentials_still_serve_the_venue_card():
