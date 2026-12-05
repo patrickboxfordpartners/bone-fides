@@ -9,10 +9,16 @@ a venue whose photo changes gets a new blob, never an overwrite of one that
 other records may share.
 Files no record references are skipped and listed.
 
-Needs VENUE_IMAGES_READ_WRITE_TOKEN (the bone-fides-venue-images Blob store,
-connected to the Vercel project). Safe to re-run: published urls are skipped.
+Authentication: the store is OIDC-era — the connection-provisioned
+VENUE_IMAGES_READ_WRITE_TOKEN is a platform credential, not a Blob REST
+token, so this script mints a short-lived upload credential the same way
+@vercel/oidc does: exchange the Vercel CLI's access token (auth.json) for a
+project-scoped OIDC token, then send it with x-vercel-blob-store-id and the
+current API version. Needs: `vercel login` once, and a linked project
+(vercel-app/.vercel/project.json). A classic vercel_blob_rw_... token in
+VENUE_IMAGES_READ_WRITE_TOKEN still works if one is ever provided.
 
-Usage: .venv/bin/python scripts/publish_venue_images.py [--dry-run]
+Usage: .venv/bin/python scripts/publish_venue_images.py [--dry-run] [--verify]
 """
 import argparse
 import hashlib
@@ -31,17 +37,94 @@ from src.cli import load_env  # noqa: E402
 CACHE = os.path.join(BASE, "crawl", "venue_images.json")
 IMG_DIR = os.path.join(BASE, "ui", "venue-images")
 LOCAL_PREFIX = "venue-images/"
+BLOB_API = "https://blob.vercel-storage.com"
+# bone-fides-venue-images; the OIDC credential does not embed a store id, so
+# the API needs it on every call. BLOB_STORE_ID overrides (harmless for a
+# classic token, which carries its own).
+DEFAULT_STORE_ID = "store_nC6N4Or2lZOdX2uo"
+# @vercel/blob's BLOB_API_VERSION; 7 predates the OIDC credential model.
+API_VERSION = "13"
 
 
-def upload(token, pathname, path):
+def cli_auth_token(auth_path=None):
+    """The Vercel CLI's access token, from the CLI's own auth config.
+
+    Same file @vercel/oidc reads, same resolution order: the platform data
+    dir for com.vercel.cli, then the legacy ~/.now.
+    """
+    home = os.path.expanduser("~")
+    if sys.platform == "darwin":
+        data_dirs = [os.path.join(home, "Library", "Application Support", "com.vercel.cli")]
+    else:
+        xdg = os.environ.get("XDG_DATA_HOME", os.path.join(home, ".local", "share"))
+        data_dirs = [os.path.join(xdg, "com.vercel.cli")]
+    for d in data_dirs + [os.path.join(home, ".now")]:
+        p = auth_path or os.path.join(d, "auth.json")
+        if os.path.exists(p):
+            data = json.load(open(p))
+            token = (data.get("token") or "").strip()
+            if token:
+                return token
+    raise SystemExit(
+        "No Vercel CLI credentials found (auth.json). Run `vercel login` once."
+    )
+
+
+def project_context(project_json=None):
+    """projectId + teamId from the repo's linked project."""
+    pj = project_json or os.path.join(BASE, "vercel-app", ".vercel", "project.json")
+    if not os.path.exists(pj):
+        raise SystemExit(
+            "vercel-app/.vercel/project.json is missing — run `vercel link` in vercel-app/ once."
+        )
+    ctx = json.load(open(pj))
+    return ctx["projectId"], ctx.get("orgId")
+
+
+def mint_oidc_token(auth_path=None, project_json=None, urlopen=urllib.request.urlopen):
+    """A short-lived Blob upload credential, minted the way @vercel/oidc does.
+
+    POST api.vercel.com/v1/projects/<id>/token with the CLI access token;
+    the response carries a project-scoped OIDC token the Blob API accepts
+    alongside x-vercel-blob-store-id.
+    """
+    auth = cli_auth_token(auth_path)
+    project, team = project_context(project_json)
+    url = f"https://api.vercel.com/v1/projects/{project}/token?source=vercel-oidc-refresh"
+    if team:
+        url += f"&teamId={team}"
+    req = urllib.request.Request(url, method="POST", headers={
+        "Authorization": f"Bearer {auth}",
+    })
+    with urlopen(req, timeout=30) as r:
+        data = json.load(r)
+    token = (data or {}).get("token")
+    if not token:
+        raise SystemExit("OIDC token mint returned no token — is the CLI still logged in?")
+    return token
+
+
+def resolve_token(urlopen=urllib.request.urlopen):
+    """A usable upload credential: a classic REST token if one is configured,
+    otherwise a freshly minted OIDC token. The store's env var holds an
+    OIDC-era platform credential that the Blob API rejects, so only a
+    vercel_blob_rw_... value is trusted from the environment."""
+    env_token = os.environ.get("VENUE_IMAGES_READ_WRITE_TOKEN", "")
+    if env_token.startswith("vercel_blob_rw_"):
+        return env_token
+    return mint_oidc_token(urlopen=urlopen)
+
+
+def upload(token, store_id, pathname, path):
     with open(path, "rb") as f:
         data = f.read()
     req = urllib.request.Request(
-        "https://blob.vercel-storage.com/" + urllib.parse.quote(pathname),
+        BLOB_API + "/" + urllib.parse.quote(pathname),
         data=data, method="PUT",
         headers={
             "Authorization": "Bearer " + token,
-            "x-api-version": "7",
+            "x-api-version": API_VERSION,
+            "x-vercel-blob-store-id": store_id,
             "x-content-type": mimetypes.guess_type(path)[0] or "application/octet-stream",
             "x-add-random-suffix": "0",
             # content-addressed names: a re-upload carries identical bytes
@@ -52,11 +135,36 @@ def upload(token, pathname, path):
         return json.load(r)["url"]
 
 
+def verify_auth(token, store_id, urlopen=urllib.request.urlopen):
+    """Prove the credential works with a read-only list call."""
+    req = urllib.request.Request(
+        BLOB_API + "?list=1&prefix=" + urllib.parse.quote(LOCAL_PREFIX) + "&maxkeys=1",
+        headers={
+            "Authorization": "Bearer " + token,
+            "x-api-version": API_VERSION,
+            "x-vercel-blob-store-id": store_id,
+        },
+        method="GET",
+    )
+    with urlopen(req, timeout=30) as r:
+        r.read()
+    return True
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--verify", action="store_true",
+                    help="mint a credential and prove it against the store, then exit")
     args = ap.parse_args(argv)
     load_env(os.path.join(BASE, ".env"))
+
+    token = resolve_token()
+    store_id = os.environ.get("BLOB_STORE_ID", DEFAULT_STORE_ID)
+    if args.verify:
+        verify_auth(token, store_id)
+        print("credential verified against the store")
+        return 0
 
     cache = json.load(open(CACHE))
     pending = {k: v for k, v in cache.items()
@@ -77,15 +185,10 @@ def main(argv=None):
     if args.dry_run:
         return 0
 
-    token = os.environ.get("VENUE_IMAGES_READ_WRITE_TOKEN")
-    if not token:
-        print("VENUE_IMAGES_READ_WRITE_TOKEN is not set", file=sys.stderr)
-        return 1
-
     def publish(item):
         digest, group = item
         ext = os.path.splitext(group["path"])[1].lower()
-        return group, upload(token, f"{LOCAL_PREFIX}{digest[:24]}{ext}", group["path"])
+        return group, upload(token, store_id, f"{LOCAL_PREFIX}{digest[:24]}{ext}", group["path"])
 
     with ThreadPoolExecutor(max_workers=8) as pool:
         for n, (group, url) in enumerate(pool.map(publish, by_hash.items()), 1):
