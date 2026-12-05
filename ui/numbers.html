@@ -394,10 +394,12 @@ h1 em{color:var(--accent);font-style:italic;font-weight:500}
           <div class="cov2"><b data-fig="gate.precision_low" data-fmt="pct">—</b><span>the lower bound of the same sample</span></div>
           <div class="cov2"><b data-fig="gate.sample_n">—</b><span>sampled moves, drawn by a seeded hash</span></div>
           <div class="cov2"><b data-fig="x.basePct" data-fmt="pct">—</b><span>true before the change: <b data-fig="gate.baseline_true">—</b> of <b data-fig="gate.baseline_n">—</b> sampled moves the old gate displayed</span></div>
+          <div class="cov2"><b data-fig="x.blendPct" data-fmt="pct">—</b><span>blended across all displayed moves: the two samples weighted by the shares of the displayed set they cover</span></div>
         </div>
         <p class="cap figcap">Measured <span data-fig="gate.measured_at" data-fmt="raw">—</span>. Two labellers
-           read each sampled quotation; a row counts as true only when both did. The sample covers only the
-           moves the wider gate newly displays.</p>
+           read each sampled quotation; a row counts as true only when both did. The top figure covers only
+           the moves the wider gate newly displays; the moves it already displayed were measured separately,
+           and the blended figure is their weighted share, not a third sample.</p>
         <div class="whygate">
           <div class="step"><span class="sn">i</span><div>
             <h4>The bigger number would be easy.</h4>
@@ -822,6 +824,14 @@ h1 em{color:var(--accent);font-style:italic;font-weight:500}
       d.x.duoPct = (live.tiers.eater + live.tiers.sfgate) / live.edges;
     }
     if (gate && gate.baseline_n) d.x.basePct = gate.baseline_true / gate.baseline_n;
+    if (gate && gate.baseline_n && gate.displayed_before != null &&
+        gate.newly_displayed != null && gate.displayed) {
+      // the blended precision of all displayed moves: the two measured
+      // samples weighted by the shares of the displayed set they cover
+      d.x.blendPct = (gate.displayed_before * gate.baseline_true / gate.baseline_n +
+                      gate.newly_displayed * gate.sample_true / gate.sample_n) /
+                     gate.displayed;
+    }
     if (book && typeof book.map_pins === 'number' && d.map && d.map.pins) {
       d.x.bookShare = book.map_pins / d.map.pins;
     }

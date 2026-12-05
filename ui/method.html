@@ -207,6 +207,7 @@
       <div class="cov"><b id="gate-displayed">—</b><span>Moves displayed</span><small id="gate-share">—</small></div>
       <div class="cov"><b id="gate-precision">—</b><span>True in a labelled sample</span><small id="gate-sample">—</small></div>
       <div class="cov"><b id="gate-baseline">—</b><span>True before the change</span><small id="gate-baseline-note">—</small></div>
+      <div class="cov"><b id="gate-blend">—</b><span>Blended, all displayed</span><small id="gate-blend-note">—</small></div>
       <div class="cov"><b id="gate-both">—</b><span>Moves naming both kitchens</span><small id="gate-both-note">—</small></div>
     </div>
 
@@ -392,13 +393,22 @@
           '% · measured ' + g.measured_at);
       set('gate-baseline', (g.baseline_true / g.baseline_n * 100).toFixed(1) + '%');
       set('gate-baseline-note', 'of ' + g.baseline_n + ' moves displayed before the change');
+      if (g.displayed_before != null && g.newly_displayed != null) {
+        var blend = (g.displayed_before * g.baseline_true / g.baseline_n +
+                     g.newly_displayed * g.sample_true / g.sample_n) / g.displayed;
+        set('gate-blend', (blend * 100).toFixed(1) + '%');
+        set('gate-blend-note', 'of all displayed moves: the two samples weighted by ' +
+            'the shares of the displayed set they cover');
+      }
       set('gate-both', (g.both_share * 100).toFixed(1) + '%');
       set('gate-both-note', 'of moves that join two named kitchens');
       set('gate-note', 'Each sampled quotation was read by two independent labellers. A row counts' +
           ' as true when both agreed, or when the two disagreed and a third blind reader' +
-          ' resolved the dispute as true. The sample covers only the moves the wider gate' +
-          ' newly displays, drawn by a seeded hash, so the same corpus and seed draw the' +
-          ' same rows again. Measured ' + g.measured_at + '.');
+          ' resolved the dispute as true. The top sample covers only the moves the wider' +
+          ' gate newly displays, drawn by a seeded hash, so the same corpus and seed draw' +
+          ' the same rows again; the moves the old gate already displayed were measured' +
+          ' separately, and the blended figure is their weighted share, not a third' +
+          ' sample. Measured ' + g.measured_at + '.');
     } else {
       set('gate-note', 'The precision of the displayed moves has not been measured yet.');
     }
