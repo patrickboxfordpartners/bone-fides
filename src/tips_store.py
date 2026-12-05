@@ -86,8 +86,11 @@ def put(pathname, doc, urlopen=urllib.request.urlopen, random_suffix=False):
             "x-api-version": API_VERSION,
             "x-vercel-blob-store-id": _store_id(),
             "x-content-type": "application/json",
-            "x-add-random-suffix": "true" if random_suffix else "false",
-            "x-allow-overwrite": "true",
+            # Boolean headers are "1"/"0" in the Blob API contract
+            # (@vercel/blob put.ts) — "true"/"false" are ignored, which made
+            # the triage rewrite answer "blob already exists".
+            "x-add-random-suffix": "1" if random_suffix else "0",
+            "x-allow-overwrite": "1",
             "x-cache-control-max-age": "60",
         })
     try:

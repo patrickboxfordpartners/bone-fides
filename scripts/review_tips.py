@@ -61,7 +61,7 @@ def write_tip(pathname, doc, urlopen=urllib.request.urlopen):
         BLOB_API + "/?pathname=" + urllib.parse.quote(pathname, safe=""),
         data=json.dumps(doc, ensure_ascii=False).encode(), method="PUT",
         headers={**_headers(token), "x-content-type": "application/json",
-                 "x-add-random-suffix": "false", "x-allow-overwrite": "true",
+                 "x-add-random-suffix": "0", "x-allow-overwrite": "1",
                  "x-cache-control-max-age": "60"})
     with urlopen(req, timeout=15) as r:
         return json.load(r).get("url", "")
