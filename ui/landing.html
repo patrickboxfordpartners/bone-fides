@@ -64,6 +64,9 @@
     --measure: 66ch;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  /* an author display rule (.arow { display: grid }) would otherwise
+     override the UA's [hidden] { display: none } */
+  [hidden] { display: none !important; }
   html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body { font-family: 'Fraunces', Georgia, serif; background: var(--bg); color: var(--ink);
@@ -191,7 +194,7 @@
   .vt-p a:hover { color: var(--accent); }
   .vt-kids { margin-top: 6px; }
   .vt-kids li { position: relative; padding: 3px 0 3px 18px; font-size: 15px; line-height: 1.45; }
-  .vt-kids li::before { content: ""; position: absolute; left: 0; top: 14px; width: 10px; border-top: 1px solid var(--faint); }
+  .vt-kids li::before { content: ""; position: absolute; left: 0; top: 14px; width: 10px; border-top: 1px solid var(--dim); }
   .vt-kids li i { font-size: 12.5px; color: var(--dim); margin-left: 6px; }
   .vt-rest { position: relative; padding: 12px 0 0 24px; font-size: 14px; color: var(--dim); line-height: 1.7; }
   .vt-rest::before { content: ""; position: absolute; left: 0; top: 24px; width: 15px;
@@ -368,10 +371,15 @@
   .ringwrap:hover .spin, .ringwrap:focus-within .spin { animation-play-state: paused; }
 
   /* ── Wide → narrow ───────────────────────── */
+  /* the plates stack below 1100px: two plate columns cannot hold the
+     ledger table's bars and numbers once the specimen column drops
+     under about 540px */
+  @media (max-width: 1099px) {
+    .plate { grid-template-columns: 1fr; gap: 22px; padding: 34px 0 38px; }
+  }
   @media (max-width: 899px) {
     .herogrid { grid-template-columns: 1fr; gap: 34px; }
     .treepanel { min-height: 0; }
-    .plate { grid-template-columns: 1fr; gap: 22px; padding: 30px 0 34px; }
     table.led td.kn { white-space: normal; }
     .proofgrid { grid-template-columns: 1fr; gap: 34px; margin-top: 30px; }
     .ltree > li { grid-template-columns: 1fr; gap: 4px; padding: 10px 0 10px 22px; }
@@ -380,7 +388,6 @@
     .barcell .bar { display: none; }
     .barcell { justify-content: flex-end; }
     .ringwrap { position: static; transform: none; width: 200px; margin: 0 auto 34px; }
-    .ringcap { display: none; }
   }
   @media (max-width: 640px) {
     .stats { grid-template-columns: repeat(2, 1fr); }
@@ -629,7 +636,10 @@ window.addEventListener('DOMContentLoaded', function () {
   var L = window.Lineage;
   if (!L) return;
   function $(id) { return document.getElementById(id); }
-  function fmt(n) { return Number(n).toLocaleString('en-US'); }
+  /* a figure the payload could not supply stays an em dash rather than
+     becoming "NaN" — /api/numbers serves 200 with live: null when
+     Elasticsearch is down (Greptile) */
+  function fmt(n) { return (n == null || isNaN(n)) ? '—' : Number(n).toLocaleString('en-US'); }
   function setFig(name, text) {
     document.querySelectorAll('[data-fig="' + name + '"]').forEach(function (el) {
       el.textContent = text;
@@ -815,8 +825,16 @@ window.addEventListener('DOMContentLoaded', function () {
     var svg = document.querySelector('.ringmark');
     var cap = $('ringcap');
     if (!svg || !d.resolved) return;
-    svg.setAttribute('aria-label', 'A fraction of the ' + d.root.name +
-      ' family tree, drawn small');
+    /* on a touch device there is no hover: the dots would navigate to
+       dossiers no name was ever shown for, so the emblem renders as
+       pure decoration and the caption carries only the fraction */
+    var touchOnly = !!(window.matchMedia && window.matchMedia('(hover: none)').matches);
+    if (touchOnly) {
+      svg.setAttribute('aria-hidden', 'true');
+    } else {
+      svg.setAttribute('aria-label', 'A fraction of the ' + d.root.name +
+        ' family tree, drawn small');
+    }
     svg.innerHTML = '';
     var CX = 190, CY = 190, RADII = [54, 102, 148];
     var spin = svgEl('g', { 'class': 'spin' });
@@ -847,6 +865,16 @@ window.addEventListener('DOMContentLoaded', function () {
       spin.appendChild(e);
     }
     function dot(p, r, node, focusable) {
+      if (touchOnly) {
+        var g = svgEl('g', {});
+        var t = svgEl('circle', { 'class': 'dt' + (node.stars ? ' g' : ''),
+          cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: r });
+        t.style.animationDelay = Math.min(0.8 + di * 0.012, 1.8).toFixed(2) + 's';
+        g.appendChild(t);
+        di++; nDots++;
+        spin.appendChild(g);
+        return;
+      }
       var a = document.createElementNS(SVGNS, 'a');
       a.setAttribute('href', dossierHref(node.name));
       a.setAttribute('data-n', node.name);
@@ -920,7 +948,15 @@ window.addEventListener('DOMContentLoaded', function () {
       });
     });
 
-    /* the root: hover names it, click opens its dossier */
+    /* the root: hover names it, click opens its dossier (decorative on touch) */
+    if (touchOnly) {
+      var rt = svgEl('g', {});
+      var rdt = svgEl('circle', { 'class': 'rd', cx: CX, cy: CY, r: 9 });
+      var rct = svgEl('circle', { 'class': 'rc', cx: CX, cy: CY, r: 3.4 });
+      rdt.style.animationDelay = rct.style.animationDelay = '.25s';
+      rt.appendChild(rdt); rt.appendChild(rct);
+      spin.appendChild(rt);
+    } else {
     var ra = document.createElementNS(SVGNS, 'a');
     ra.setAttribute('href', dossierHref(d.root.name));
     ra.setAttribute('tabindex', '-1');
@@ -933,6 +969,7 @@ window.addEventListener('DOMContentLoaded', function () {
     ra.appendChild(rd); ra.appendChild(rc);
     ra.appendChild(svgEl('circle', { 'class': 'hit', cx: CX, cy: CY, r: 15 }));
     spin.appendChild(ra);
+    }
 
     /* the caption is the tooltip: one line beneath the ring that says
        either the fraction drawn or the kitchen under the pointer */
@@ -940,7 +977,7 @@ window.addEventListener('DOMContentLoaded', function () {
       if (!cap) return;
       cap.innerHTML = '<b>' + fmt(nDots) + '</b> of <b>' + fmt(d.summary.reach - 1) +
         '</b> kitchens in the ' + L.esc(d.root.name) +
-        ' tree, drawn small · hover a dot';
+        ' tree, drawn small' + (touchOnly ? '' : ' · hover a dot');
     }
     function say(node) {
       if (!cap) return;
@@ -950,19 +987,21 @@ window.addEventListener('DOMContentLoaded', function () {
           L.starsTxt(Math.min(node.stars, 3)) + '</span>' : '') +
         ((node.via && node.via[0]) ? ' · via ' + L.esc(node.via[0].person) : '');
     }
-    spin.addEventListener('mouseover', function (ev) {
-      var a = ev.target.closest ? ev.target.closest('a[data-n]') : null;
-      if (a) say(nodes[a.getAttribute('data-n')]);
-    });
-    spin.addEventListener('mouseout', function (ev) {
-      var rt = ev.relatedTarget;
-      if (!rt || !rt.closest || !rt.closest('a[data-n]')) say(null);
-    });
-    spin.addEventListener('focusin', function (ev) {
-      var a = ev.target.closest ? ev.target.closest('a[data-n]') : null;
-      if (a) say(nodes[a.getAttribute('data-n')]);
-    });
-    spin.addEventListener('focusout', function () { say(null); });
+    if (!touchOnly) {
+      spin.addEventListener('mouseover', function (ev) {
+        var a = ev.target.closest ? ev.target.closest('a[data-n]') : null;
+        if (a) say(nodes[a.getAttribute('data-n')]);
+      });
+      spin.addEventListener('mouseout', function (ev) {
+        var rt2 = ev.relatedTarget;
+        if (!rt2 || !rt2.closest || !rt2.closest('a[data-n]')) say(null);
+      });
+      spin.addEventListener('focusin', function (ev) {
+        var a = ev.target.closest ? ev.target.closest('a[data-n]') : null;
+        if (a) say(nodes[a.getAttribute('data-n')]);
+      });
+      spin.addEventListener('focusout', function () { say(null); });
+    }
     defaultCap();
   }
 
