@@ -8,6 +8,10 @@
 ## Changes by Category
 
 ### Other
+- The share card pointed at a dead host: og:image follows production
+- Five findings from the review of #37, fixed
+- The constellation becomes the record: a fraction of the tree, named
+- The front door answers with the live graph, and the brand gets its card
 - One stray brace silenced the whole report
 - A kitchen answers with its profile, and the reservations follow
 - The rail says it once, with air between the sections
@@ -24,7 +28,3 @@
 - A malformed row drops out of the record instead of breaking the load
 - The gauges go on the record before anything else moves
 - Connect: keep the stored endpoints in sync with edited fields
-- Address the greptile and testdriver review findings on Connect
-- Connect: apply the review fixes
-- Connect, shared header and lineage.js
-- Tree view: graph file, /api/tree, and the rings page (#26)

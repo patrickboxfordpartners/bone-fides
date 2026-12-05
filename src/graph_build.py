@@ -239,6 +239,11 @@ def build(edges, starred_rows=None, alias_data=None, hood_maps=None):
                 mentor_moves += 1
             else:
                 mentor = None
+        else:
+            # "null"/"none" is an extraction artefact, not a mentor (plan
+            # section 3); skipping the surname check alone let the string
+            # reach the file, and the public ledger, as a mentor named null
+            mentor = None
         row = [p, fi, ti, e.get("role") or "", e.get("year"),
                dossier.outlet_tier(e.get("source"), e.get("source_url")),
                e.get("source_url") or "", ev, mentor or None,

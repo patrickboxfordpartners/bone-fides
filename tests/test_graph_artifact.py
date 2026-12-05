@@ -69,6 +69,16 @@ def test_every_kitchen_is_named_and_its_key_matches_its_name():
         assert dossier.venue_key(name) == key, (name, key)
 
 
+def test_no_move_carries_a_null_or_none_mentor():
+    """"null" and "none" are extraction artefacts, not mentors (plan
+    section 3). One shipped in the committed file and reached the public
+    ledger as a mentor named "null" with three chefs; neither string may
+    ride in a move row again."""
+    raw = _raw()
+    for row in raw["moves"]:
+        assert row[8] not in ("null", "none"), row[8]
+
+
 def test_the_summary_equals_a_recount_from_the_rows():
     raw = _raw()
     s = raw["summary"]

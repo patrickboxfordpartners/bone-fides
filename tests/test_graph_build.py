@@ -171,6 +171,13 @@ def test_mentor_credit_needs_the_surname_in_the_quote():
               source_url="https://sf.eater.com/w")
     g = _build([a, b, c])
     assert g["summary"]["mentor_moves"] == 1
+    # the artefact must not merely fail to count — it must not ship as a
+    # mentor at all. One did: the public ledger listed "null" as a mentor
+    # with three chefs, because the guard skipped the check instead of
+    # clearing the field.
+    credited = [r[8] for r in g["moves"] if r[8]]
+    assert "Thomas Keller" in credited
+    assert "null" not in credited and "none" not in credited
 
 
 # ── Bay Area ─────────────────────────────────────────────────────────────────
