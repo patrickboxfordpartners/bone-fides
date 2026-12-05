@@ -8,6 +8,9 @@
 ## Changes by Category
 
 ### Other
+- Blob boolean headers are "1"/"0", not "true"/"false" (#48)
+- Use the store-injected Blob token when the platform exposes no OIDC token
+- Store reader tips in Vercel Blob after the ES tips index died (#47)
 - Serve the lineage corpus from a committed file after the ES trial expired (#46)
 - The atlas recounts the tree after the audit landed
 - The latest click owns the rail; an article is not a branch
@@ -25,6 +28,3 @@
 - 1: the funnel says what the graph actually draws
 - The card says whose tree it is; the map cannot lie about what it drew
 - The crawler rewrite anchors its match to the whole user agent
-- A card for every kitchen in the ledger, and a share that opens the dossier
-- The ledger named a mentor "null"; the guard cleared the count, not the field
-- The share card pointed at a dead host: og:image follows production

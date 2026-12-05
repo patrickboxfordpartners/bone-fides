@@ -13,10 +13,12 @@ lies), per-URL try/except so one failed source never kills the run.
 `src/extract.py` calls Mistral with a strict json_schema response format;
 raw model output goes through `parse_extraction`
 (person/venue/confidence/evidence gates) and the citation gate. Surviving
-edges get `source_url` tagged, `build_edge_doc` stamps the facets,
-`index_edges` bulk-indexes into `bone-fides-edges` — server-side embeddings
-mean bulk indexing retries 4x with 15*(n+1)s backoff and a 120s request
-timeout, so ingests are slow-but-safe. Read side: `python -m src.cli ask`.
+edges get `source_url` tagged, `build_edge_doc` stamps the facets, and
+`src/corpus_store.py` stores every doc in `crawl/corpus.sqlite` —
+idempotently (an edge re-extracted from the same move is skipped) with a
+per-URL resume ledger. Extraction is expensive, so this local file is the
+durable landing spot; `scripts/export_edges.py` derives the served
+`ui/edges.json` from it. Read side: `python -m src.cli ask`.
 
 ## 2. Search (`/api/search?q=...`)
 

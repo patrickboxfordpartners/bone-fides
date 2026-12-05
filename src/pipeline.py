@@ -4,12 +4,15 @@ from src import fetch as fetch_mod
 from src.extract import extract_edges
 
 def run_pipeline(urls=None, fetch=None, extract=None, reading_list="READING-LIST.md",
-                 mistral_client=None, model="mistral-large-latest"):
+                 mistral_client=None, model="mistral-large-latest", sleep=0.0):
     """Fetch each source, extract edges, tag every edge with source_url.
 
     fetch: url -> text (injected; default src.fetch.fetch_text)
     extract: article_text -> list of edge dicts (injected; default Mistral call)
+    sleep: seconds between fetches — long runs stay polite to publishers.
     """
+    import time
+
     if fetch is None:
         fetch = fetch_mod.fetch_text
     if extract is None:
@@ -20,7 +23,9 @@ def run_pipeline(urls=None, fetch=None, extract=None, reading_list="READING-LIST
         urls = [s["url"] for s in load_sources(reading_list)]
 
     all_edges = []
-    for url in urls:
+    for i, url in enumerate(urls):
+        if sleep and i:
+            time.sleep(sleep)
         try:
             text = fetch(url)
             raw = extract(text)

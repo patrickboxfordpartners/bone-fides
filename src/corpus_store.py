@@ -1,0 +1,125 @@
+"""Local write store for the lineage corpus (stdlib sqlite3).
+
+The Elasticsearch cluster that received every ingest expired. Extraction
+work is expensive (Mistral per article), so the write side now lands in a
+local SQLite file that cannot expire: crawl/corpus.sqlite, scrape-run state
+(gitignored, like the URL ledgers). The committed product artifact stays
+ui/edges.json, derived from this store by scripts/export_edges.py.
+
+Two tables:
+  edges(source_url, edge_key UNIQUE, doc_json)
+      Every extracted edge that passed the extraction gates — gate-FAILING
+      moves are kept too (they are the raw material for a future widening of
+      the display gate). edge_key is dossier._edge_key, so re-running an
+      article or an overlapping source is idempotent.
+  sources(url PRIMARY KEY, fetched_at, edge_count)
+      The resume ledger: a future run skips URLs already extracted, so a
+      long crawl can be stopped and restarted without paying again.
+
+This module is NOT shipped to the Vercel function: the request path reads
+ui/edges.json (src/local_index.py), never SQLite.
+"""
+import json
+import os
+import sqlite3
+from datetime import datetime, timezone
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+DEFAULT_PATH = os.path.join(os.path.dirname(_HERE), "crawl", "corpus.sqlite")
+
+_SCHEMA = """
+CREATE TABLE IF NOT EXISTS edges (
+    source_url TEXT NOT NULL,
+    edge_key   TEXT NOT NULL UNIQUE,
+    doc_json   TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS sources (
+    url        TEXT PRIMARY KEY,
+    fetched_at TEXT NOT NULL,
+    edge_count INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS edges_by_source ON edges(source_url);
+"""
+
+
+def edge_key(doc):
+    """The dossier identity of a move: same tuple dossier._edge_key uses."""
+    return json.dumps([doc.get(k) for k in
+                       ("person", "from_venue", "to_venue", "role",
+                        "action", "source_url")], ensure_ascii=False)
+
+
+def connect(path=None):
+    path = path or os.environ.get("CORPUS_DB") or DEFAULT_PATH
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    conn = sqlite3.connect(path)
+    conn.executescript(_SCHEMA)
+    return conn
+
+
+def ingest_docs(docs, conn=None, source_url=None):
+    """Store docs idempotently; returns (inserted, skipped_duplicates).
+
+    Every doc is kept regardless of the DISPLAY gate — citation_reason
+    decides what gets exported to ui/edges.json, not what gets stored."""
+    own = conn is None
+    conn = conn or connect()
+    inserted = skipped = 0
+    urls = set()
+    try:
+        for doc in docs:
+            key = edge_key(doc)
+            try:
+                conn.execute(
+                    "INSERT INTO edges(source_url, edge_key, doc_json) VALUES (?,?,?)",
+                    (doc.get("source_url") or source_url or "", key,
+                     json.dumps(doc, ensure_ascii=False)))
+                inserted += 1
+                urls.add(doc.get("source_url") or source_url or "")
+            except sqlite3.IntegrityError:
+                skipped += 1
+        for url in urls:
+            conn.execute(
+                "INSERT OR REPLACE INTO sources(url, fetched_at, edge_count) "
+                "VALUES (?,?,?)",
+                (url, datetime.now(timezone.utc).isoformat(),
+                 conn.execute("SELECT COUNT(*) FROM edges WHERE source_url=?",
+                              (url,)).fetchone()[0]))
+        conn.commit()
+    finally:
+        if own:
+            conn.close()
+    return inserted, skipped
+
+
+def done_urls(conn=None):
+    """URLs already extracted — the resume ledger for a future run."""
+    own = conn is None
+    conn = conn or connect()
+    try:
+        return {r[0] for r in conn.execute("SELECT url FROM sources")}
+    finally:
+        if own:
+            conn.close()
+
+
+def all_docs(conn=None):
+    own = conn is None
+    conn = conn or connect()
+    try:
+        return [json.loads(r[0]) for r in
+                conn.execute("SELECT doc_json FROM edges ORDER BY rowid")]
+    finally:
+        if own:
+            conn.close()
+
+
+def counts(conn=None):
+    """(stored, gate_passing) — gate passing means dossier.citation_reason."""
+    from .dossier import citation_reason
+    docs = all_docs(conn)
+    return len(docs), sum(1 for d in docs if citation_reason(d))
+
+
+def exists(path=None):
+    return os.path.exists(path or os.environ.get("CORPUS_DB") or DEFAULT_PATH)

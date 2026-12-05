@@ -478,11 +478,11 @@ def generate_repo_map() -> str:
 | Task | Start Here |
 |------|-----------|
 | Search / query behavior (read path) | `src/es_query.py` (`find_edges` builds the request) answered by `src/local_index.py` from `ui/edges.json` — NOT `src/search.py`, which is the web-search provider chain |
-| Rebuild the served corpus | `scripts/export_edges.py` turns `ui/graph.json` into `ui/edges.json`; every row must still pass `citation_reason` (locked by `tests/test_local_index.py`) |
+| Rebuild the served corpus | `scripts/export_edges.py` turns `crawl/corpus.sqlite` (preferred) or `ui/graph.json` into `ui/edges.json`; every row must still pass `citation_reason` (locked by `tests/test_local_index.py`) |
 | Venue closure detection | `src/search.py` + `src/brightdata.py` (SERP parsing) + `ui/venue_sites.json`; workstream lives on branch `fix/closure-detection` |
 | Add or change a facet (role/era/hood) | `src/roles.py` / `src/eras.py` / `src/hoods.py`, then `src/dossier.py` exposes them — both servers dispatch through it |
 | Venue identity / aliasing | `src/venue_aliases.py` + `ui/venue_aliases.json` (human rulings override formatting folds) |
-| Ingest new sources | `READING-LIST.md` (3-column table) then `python -m src.cli ingest` (`src/cli.py`, `src/pipeline.py`) |
+| Ingest new sources | `READING-LIST.md` (3-column table) then `python -m src.cli ingest` (`src/cli.py`, `src/pipeline.py`) — writes crawl/corpus.sqlite via `src/corpus_store.py`, never ES; `--urls-file` + `--sleep` for long runs (resumable: done URLs are skipped) |
 | Tips triage (corrections inbox) | `scripts/review_tips.py` reads/marks `tips/` blobs in the venue-images Vercel Blob store; the function writes them via `src/tips_store.py`. Never auto-ingested |
 | UI changes (explorer/landing/method) | `ui/*.html` per `DESIGN.md`; `vercel-app/build.sh` assembles the deploy dir from ui/ at build time |
 | Venue photo discovery / attribution | `src/venue_images.py` + `scripts/backfill_images.py` (official sites only, license-clean); publish via `scripts/publish_venue_images.py` |
