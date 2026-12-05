@@ -82,13 +82,19 @@ def parse_extraction(raw, article_text=None):
             continue
         role = (e.get("role") or "").strip()
         action = e.get("action") or "OTHER"
+        mentor = (e.get("mentor") or "").strip()
+        if mentor.lower() in ("", "null", "none"):
+            # "null" here is the model writing JSON null as a literal string
+            # (or naming the concept), not a chef; it reached the ledger as a
+            # mentor named "null" until graph_build learned to filter it
+            mentor = None
         row = {
             "person": e["person"].strip(),
             "from_venue": (e.get("from_venue") or "").strip() or None,
             "to_venue": (e.get("to_venue") or "").strip() or None,
             "role": role,
             "action": action,
-            "mentor": (e.get("mentor") or "").strip() or None,
+            "mentor": mentor,
             "date": e.get("date"),
             "evidence": evidence,
             "confidence": e.get("confidence"),

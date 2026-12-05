@@ -1306,7 +1306,11 @@ function timelineHTML(tl, ql, chipFor, uid){
   const undId = 'tl-und-' + (uid || '0');
   const rows = tl.dated.map(r => {
     const e = r.e;
-    const mentor = e.mentor ? `<div class="tlmentor">under ${esc(e.mentor)}</div>` : '';
+    // "null"/"none" is an extraction artefact, not a mentor (the ledger
+    // filters the same strings in graph_build); never print it
+    const mentor = e.mentor && String(e.mentor).toLowerCase() !== 'null' &&
+                   String(e.mentor).toLowerCase() !== 'none'
+      ? `<div class="tlmentor">under ${esc(e.mentor)}</div>` : '';
     const meta = [e.role, e.date].filter(Boolean).join(' · ');
     return `<div class="tlrow" role="listitem">
       <div class="tlyr">${esc(r.year != null ? String(r.year) : r.era)}</div>
