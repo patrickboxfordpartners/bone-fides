@@ -8,6 +8,7 @@
 ## Changes by Category
 
 ### Other
+- The rail says it once, with air between the sections
 - A wide family is a long outline, not a chart
 - A record of rankings, and a report of the record, join the site
 - A dry run counts photos without asking anyone for a passport
@@ -27,4 +28,3 @@
 - Tree view: graph file, /api/tree, and the rings page (#26)
 - Citation gate: widen the display gate with a labelled-sample proof (96.5%) (#25)
 - Bank the flagship plan and mockups (docs only) (#24)
-- Touch layout: clear the 'View as tree' rows and the Instagram badge (#23)

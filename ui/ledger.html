@@ -588,7 +588,7 @@ td.key .num{color:var(--accent)}
   function fromUrl() {
     var p = new URLSearchParams(location.search);
     var s = p.get('sort');
-    if (s && DEF_DIR[s]) {
+    if (s && Object.prototype.hasOwnProperty.call(DEF_DIR, s)) {
       state.sort = s;
       var dv = p.get('dir');
       state.dir = (dv === 'up' || dv === 'down') ? dv : DEF_DIR[s];

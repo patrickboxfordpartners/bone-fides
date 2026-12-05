@@ -233,3 +233,19 @@ def test_numbers_rate_limit_bucket():
         assert status == 200, i
     status, _, _ = dossier.dispatch("/api/numbers", "", "num-lim", client=lambda: Down())
     assert status == 429
+
+
+def test_numbers_serves_local_figures_without_elasticsearch_env(monkeypatch):
+    """A misconfigured deployment (missing ELASTIC_ENDPOINT/KEY) must not 500
+    /api/numbers: the endpoint runs before the eager client, so its local
+    figures still serve (Greptile PR-36 review)."""
+    monkeypatch.delenv("ELASTIC_ENDPOINT", raising=False)
+    monkeypatch.delenv("ELASTIC_API_KEY", raising=False)
+    _cold_caches(monkeypatch)
+    status, headers, body = dossier.dispatch("/api/numbers", "", "num-env",
+                                             client=None)  # the real default
+    assert status == 200
+    assert headers.get("Cache-Control") == "no-store"
+    d = json.loads(body)
+    assert d["live"] is None and d["fresh"] is None
+    assert d["graph"]["gate_passed"] > 0

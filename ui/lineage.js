@@ -312,6 +312,27 @@
     rootEl.appendChild(foot);
   }
 
+  /** Verified booking links for a kitchen row: the same pill style and the
+   * same http(s) gate as the map popups. None when the payload has none. */
+  function bookingRow(b) {
+    var out = document.createElement('span');
+    out.className = 'bookrow';
+    [['tock', 'Book on Tock'], ['resy', 'Book on Resy'],
+     ['opentable', 'Book on OpenTable'], ['url', 'Book a table']]
+      .forEach(function (pair) {
+        var u = safeUrl(b[pair[0]]);
+        if (!u) return;
+        var a = document.createElement('a');
+        a.className = 'pill';
+        a.href = u;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = pair[1];
+        out.appendChild(a);
+      });
+    return out.childElementCount ? out : document.createElement('span');
+  }
+
   function listNode(node, children, depth, phone, isRoot) {
     var li = document.createElement('li');
     if (node.stars) li.className = 'star';
@@ -319,12 +340,23 @@
     row.className = 'row';
     var k = document.createElement('a');
     k.className = 'k';
-    k.href = '/tree?k=' + encodeURIComponent(node.slug || node.name);
+    // Clicking a restaurant opens its profile — the dossier — not another
+    // copy of this page. Growing the tree from here is the small link.
+    k.href = '/explorer?q=' + encodeURIComponent(node.name);
     k.innerHTML = esc(node.name) +
       (node.stars ? '<span class="st" aria-label="' +
         esc(starsLabel(node.stars)) + '">' +
         starsTxt(Math.min(node.stars, 3)) + '</span>' : '');
+    if (!isRoot) {
+      var grow = document.createElement('a');
+      grow.className = 'growlink';
+      grow.href = '/tree?k=' + encodeURIComponent(node.slug || node.name);
+      grow.textContent = 'tree ↗';
+      grow.setAttribute('aria-label', 'Grow the tree from ' + node.name);
+      k.appendChild(grow);
+    }
     row.appendChild(k);
+    if (node.booking) row.appendChild(bookingRow(node.booking));
     if (!isRoot && node.via && node.via.length) {
       var v0 = node.via[0];
       var via = document.createElement('span');

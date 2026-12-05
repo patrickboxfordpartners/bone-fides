@@ -146,6 +146,12 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 .tl ul ul .row .k{font-size:15.5px}
 .row .k .st{font-size:12px;margin-left:8px}
 .row .k:hover{color:var(--accent)}
+/* the secondary grow-the-tree affordance sits inside the name; the profile
+   page itself is the name's link */
+.row .k .growlink{font-size:11.5px;color:var(--dim);border:0;margin-left:10px;letter-spacing:.04em;white-space:nowrap}
+.row .k .growlink:hover{color:var(--accent)}
+/* booking pills span the full row width under the kitchen line */
+.row .bookrow{grid-column:1/-1;margin-top:2px}
 .row .via{font-size:13.5px;color:var(--dim);font-style:italic;font-weight:340;line-height:1.4}
 .row .via a{font-style:normal;color:var(--ink);font-weight:480;border-bottom:1px solid var(--faint)}
 .row .via .yr{font-style:normal;color:var(--gold);font-size:11.5px;letter-spacing:.06em;margin-left:4px}

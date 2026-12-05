@@ -1883,6 +1883,13 @@ def dispatch(path, query_string="", ip="", body_bytes=None, client=make_client):
             out = _graph_mod.nodes(g, q, kind=kind, limit=limit, near=near_id)
             return _json_response(200, {"query": q, "nodes": out},
                                    {"Cache-Control": _GRAPH_CACHE_CONTROL})
+        if endpoint == "numbers":
+            # handled before the eager client: a missing ELASTIC_ENDPOINT or
+            # key must still serve the graph, gate, booking and map figures
+            # from their committed files (200, no-store), not a 500
+            fresh, body = _numbers(client)
+            cache = _NUMBERS_CACHE_CONTROL if fresh else "no-store"
+            return _json_response(200, body, {"Cache-Control": cache})
         es = client()
         if endpoint == "search":
             body = _search(es, q1)
@@ -1893,13 +1900,6 @@ def dispatch(path, query_string="", ip="", body_bytes=None, client=make_client):
             body = stats(es)
         elif endpoint == "method":
             body = method(es)
-        elif endpoint == "numbers":
-            # the one endpoint with a bespoke cache rule: the live part is
-            # cacheable for a minute, an outage must never be cached at all
-            fresh, body = _numbers(lambda: es)
-            cache = (_NUMBERS_CACHE_CONTROL if fresh
-                     else "no-store")
-            return _json_response(200, body, {"Cache-Control": cache})
         elif endpoint == "tip":
             return _tip(es, ip, body_bytes)
         else:

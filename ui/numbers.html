@@ -478,7 +478,7 @@ h1 em{color:var(--accent);font-style:italic;font-weight:500}
           <div class="cov2"><b data-fig="graph.starred.total">—</b><span>kitchens on the starred roster, from <b data-fig="graph.starred.source" data-fmt="raw">—</b></span></div>
           <div class="cov2"><b data-fig="graph.starred.with_move">—</b><span>listed with a displayed move</span></div>
           <div class="cov2"><b data-fig="graph.starred.linked">—</b><span>linked to another kitchen by one</span></div>
-          <div class="cov2"><b>—</b><span>with no displayed move yet: <b data-starred-missing>—</b></span></div>
+          <div class="cov2"><b data-fig="starred-no-move">—</b><span>with no displayed move yet: <b data-starred-missing>—</b></span></div>
         </div>
         <p class="figlabel"><span class="f">Figure</span><span class="ft">The nine gaps, each with its figure</span></p>
         <ol class="gaps">
@@ -733,12 +733,18 @@ h1 em{color:var(--accent);font-style:italic;font-weight:500}
   }
 
   function starredMissing(d) {
-    var rows = d.graph && d.graph.starred && d.graph.starred.missing_rows;
+    var st = d.graph && d.graph.starred;
+    var rows = st && st.missing_rows;
     document.querySelectorAll('[data-starred-missing]').forEach(function (el) {
       el.textContent = (rows && rows.length)
         ? rows.map(function (r) { return r.name; }).join(' · ')
         : 'none today';
     });
+    var nomove = document.querySelector('[data-fig="starred-no-move"]');
+    if (nomove && st && typeof st.total === 'number' && typeof st.with_move === 'number') {
+      nomove.textContent = String(st.total - st.with_move);
+    }
+  }
   }
 
   function bayArea(d) {
