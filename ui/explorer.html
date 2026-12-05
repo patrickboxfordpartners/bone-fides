@@ -387,6 +387,14 @@
   /* the same booking pills, in the dossier header */
   .bookrow { display: flex; flex-wrap: wrap; margin-top: 12px; }
 
+  /* ── a venue with no cited lineage still gets its card ── */
+  .vprofile { border: 1px solid var(--faint); background: var(--bg2);
+              border-radius: 6px; padding: 20px 22px 16px; margin-bottom: 18px; }
+  .vprofile .vname { font-size: clamp(22px, 2.4vw, 28px); font-weight: 420; line-height: 1.2; }
+  .vprofile .vstar { color: var(--gold); }
+  .vprofile .vstarline { font-size: 12.5px; color: var(--gold); letter-spacing: .04em; margin-top: 6px; }
+  .vprofile .src { margin-top: 12px; }
+
   /* ── a11y ─────────────────────────────────── */
   .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
   :focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
@@ -877,6 +885,18 @@ async function run(opts){
   }
   if(mine !== lastFetch) return;
   CARD.setAttribute('aria-busy','false');
+  /* the index was unreachable but the venue itself is knowable from the
+     bundled city files: its card renders (name, star, verified booking)
+     with the outage said plainly, and the retry still offered */
+  if(d.index_unreachable){
+    const vp = d.venue ? venueCard(d.venue) : '';
+    CARD.innerHTML = vp
+      + `<div class="err" role="alert">The lineage index can’t be reached right now, so no cited moves can be shown. <button class="chip" type="button" data-action="retry">Try again</button></div>`;
+    if(window.__bfHighlight) window.__bfHighlight(q);
+    else window.__bfPendingHighlight = q;
+    scrollResultIntoView();
+    return;
+  }
   /* resolved=false means nothing in the record actually IS the query.
      The API returns an empty dossier in that case. */
   if(d.resolved === false){
@@ -906,13 +926,16 @@ async function run(opts){
       if(namedHood){ bits.push('neighborhood ' + esc(namedHood)); cov.push(d.hood_coverage || ''); }
       const which = bits.join(' + ');
       const covNote = cov.length ? ' — ' + cov.join(', ') + '.' : '';
+      const filterCard = d.venue ? venueCard(d.venue) : '';
       if(!which){
         // filter state exists client-side but the server dropped/never
         // validated it — the plain empty state is the honest one
-        CARD.innerHTML = '<div class="empty">“' + esc(q) + '” has no cited moves in the record under the active filters.'
+        CARD.innerHTML = filterCard
+          + '<div class="empty">“' + esc(q) + '” has no cited moves in the record under the active filters.'
           + ' <button type="button" class="chip" data-facetclear="all">clear the filter</button></div>';
       } else {
-      CARD.innerHTML = '<div class="empty">“' + esc(q) + '”' + (d.facet_empty ? ' is in the record, but none of its cited moves carry ' + which : ' has no cited moves under ' + which)
+      CARD.innerHTML = filterCard
+        + '<div class="empty">“' + esc(q) + '”' + (d.facet_empty ? ' is in the record, but none of its cited moves carry ' + which : ' has no cited moves under ' + which)
         + covNote
         + ' <button type="button" class="chip" data-facetclear="all">clear the filter</button></div>';
       }
@@ -923,6 +946,16 @@ async function run(opts){
     }
     const close = (d.identity || []).slice(0, 6).map(c =>
       `<button type="button" class="chip" data-pick="${esc(c.name)}">${esc(c.name)}</button>`).join('');
+    if(d.venue){
+      // a known venue with no cited lineage: its card, then the honest
+      // line — no cited moves yet, not "not in the record"
+      CARD.innerHTML = venueCard(d.venue)
+        + '<div class="empty">No cited moves name “' + esc(d.venue.name) + '” yet, so there is no lineage to show — only what the city files verify.</div>';
+      if(window.__bfHighlight) window.__bfHighlight(q);
+      else window.__bfPendingHighlight = q;
+      scrollResultIntoView();
+      return;
+    }
     CARD.innerHTML = '<div class="empty">No kitchen or chef named “' + esc(q) + '” in the record yet.'
       + (close ? ' Closest cited names:' + close : ' Check the spelling, or start with one of the kitchens above.')
       + '</div>';
@@ -1524,6 +1557,21 @@ function bookingRow(links){
     .map(([key, label]) => `<a class="res" href="${esc(links[key])}" target="_blank" rel="noopener">Book on ${label}</a>`)
     .join('');
   return html ? `<div class="bookrow">${html}</div>` : '';
+}
+
+/* A venue with no cited lineage still gets its card: the name, the
+   Michelin star, the website and the same verified booking pills the
+   map pin shows — served from the bundled city files, so it renders
+   even when the index can't be reached. */
+function venueCard(v){
+  const site = (v.website && /^https?:\/\//.test(v.website))
+    ? `<a href="${Lesc(v.website)}" target="_blank" rel="noopener">${Lesc(hostOf(v.website))} ↗</a>` : '';
+  return `<div class="vprofile">`
+    + `<h3 class="vname">${v.michelin ? '<span class="vstar" title="Michelin-starred kitchen">★</span> ' : ''}${Lesc(v.name)}</h3>`
+    + (v.michelin ? `<p class="vstarline">Michelin-starred kitchen</p>` : '')
+    + bookingRow(v.booking || null)
+    + (site ? `<p class="src">${site}</p>` : '')
+    + `</div>`;
 }
 
 /* Person-query chain: no venue pivot exists, so lay the chef's cited moves

@@ -1376,6 +1376,35 @@ def pedigree(edges):
     return {"score": min(100, score),
             "moves": len(edges), "sources": len(urls), "tiers": tiers}
 
+# ── a venue with no cited lineage still has a card ──
+def _venue_profile(q):
+    """The map's own knowledge of a venue, served without the index:
+    the bundled city/booking files know its name, its Michelin star and
+    its verified booking pages. Clicking a restaurant must never leave
+    the rail empty — no lineage means no cited moves to show, not no
+    restaurant. Matched by the shared venue_key fold, so 'Quince',
+    'quince' and 'THE Quince' are the same venue; no match means no
+    card (the spelling chips still help)."""
+    try:
+        key = venue_key(q)
+    except Exception:
+        return None
+    if not key:
+        return None
+    for v in venues_geo():
+        if venue_key(v.get("name") or "") == key:
+            out = {"name": v.get("name") or q,
+                   "michelin": bool(v.get("michelin"))}
+            if v.get("website"):
+                out["website"] = v["website"]
+            # the same verified links the map pin shows, by the same
+            # exact-name rule — no match, no button
+            if v.get("booking"):
+                out["booking"] = v["booking"]
+            return out
+    return None
+
+
 # ── ES query layer ──
 def lineage(es, query, size=25, role=None, era=None, hood=None):
     """All edges matching a venue or person, split into inbound/outbound by the UI.
@@ -1768,7 +1797,22 @@ def _search(es, q1):
     hood = hood if hood in _HOOD_VOCAB else None
     if not q:
         return {"query": "", "resolved": False, "lineage": [], "identity": [], "pedigree": None}
-    lin = lineage(es, q, size=size, role=role, era=era, hood=hood)
+    try:
+        lin = lineage(es, q, size=size, role=role, era=era, hood=hood)
+    except Exception:
+        # the index is unreachable (observed in the wild: ES Cloud's
+        # embedding endpoint 403s and the whole hybrid request fails).
+        # The venue itself is still knowable from the bundled city files,
+        # so serve its card with no lineage and say so, rather than a 500
+        # that leaves the rail empty. Precedent: /api/numbers serves
+        # live:null the same way.
+        traceback.print_exc()
+        out = {"query": q, "resolved": False, "lineage": [], "identity": [],
+               "pedigree": None, "index_unreachable": True}
+        prof = _venue_profile(q)
+        if prof:
+            out["venue"] = prof
+        return out
     cl = identity(lin)
     # targeted completion: fragmented records (name variants, same-chef
     # candidates) get their full edge set pulled by exact name, then the whole
@@ -1791,6 +1835,12 @@ def _search(es, q1):
     booking = dossier_booking(q) if out.get("resolved") else None
     if booking:
         out["booking"] = booking
+    if not out.get("resolved"):
+        # no cited lineage is not no restaurant: the venue's own card —
+        # star, website, verified booking — comes from the bundled files
+        prof = _venue_profile(q)
+        if prof:
+            out["venue"] = prof
     return out
 
 
