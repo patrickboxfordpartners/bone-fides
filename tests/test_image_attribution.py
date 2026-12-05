@@ -90,9 +90,12 @@ def test_eater_label_never_renames_a_foreign_host():
 def test_image_is_wrapped_in_a_captioned_figure():
     # The caption lives in `imgCredit` and is interpolated into the figure, so
     # check the figure references it rather than that both strings appear in
-    # the same literal.
+    # the same literal. The image renders only through the shared scheme
+    # gate (LsafeUrl), so the figure is drawn for http(s) images only.
     src = _html()
-    m = re.search(r"const img = pivot\.source_image\s*\?\s*`(.*?)`\s*:", src, re.S)
+    m = re.search(r"const evImg = LsafeUrl\(pivot\.source_image\)", src)
+    assert m, "the image source must pass the shared http(s) gate"
+    m = re.search(r"const img = evImg\s*\n?\s*\?\s*`(.*?)`\s*:", src, re.S)
     assert m, "image template not found"
     tpl = m.group(1)
     assert "<figure" in tpl and "evfig" in tpl, "photo must be a figure"
@@ -101,7 +104,7 @@ def test_image_is_wrapped_in_a_captioned_figure():
 
 def test_credit_line_is_a_figcaption():
     src = _html()
-    m = re.search(r"const imgCredit = pivot\.source_url\s*\n?\s*\?\s*`(.*?)`", src, re.S)
+    m = re.search(r"const imgCredit = imgSrc\s*\n?\s*\?\s*`(.*?)`", src, re.S)
     assert m, "imgCredit template not found"
     tpl = m.group(1)
     assert "<figcaption" in tpl and "imgcredit" in tpl
@@ -110,10 +113,12 @@ def test_credit_line_is_a_figcaption():
 
 def test_credit_links_to_the_cited_article():
     src = _html()
-    m = re.search(r"const imgCredit = pivot\.source_url\s*\n?\s*\?\s*`(.*?)`", src, re.S)
+    m = re.search(r"const imgSrc = LsafeUrl\(pivot\.source_url\)", src)
+    assert m, "the credit link must pass the shared http(s) gate"
+    m = re.search(r"const imgCredit = imgSrc\s*\n?\s*\?\s*`(.*?)`", src, re.S)
     assert m, "imgCredit template not found"
     tpl = m.group(1)
-    assert 'href="${esc(pivot.source_url)}"' in tpl
+    assert 'href="${Lesc(imgSrc)}"' in tpl
     assert "outletName(" in tpl
 
 
