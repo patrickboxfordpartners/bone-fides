@@ -2,7 +2,9 @@
 
 Bone Fides is a kitchen-lineage explorer for San Francisco restaurants:
 Mistral extracts cited career moves from public food-media articles, they
-land in Elasticsearch behind a citation gate, and two thin servers (a
+land in the local corpus store behind a citation gate (crawl/corpus.sqlite;
+the served corpus is the committed ui/edges.json, answered in-process by
+src/local_index.py — the ES trial expired), and two thin servers (a
 local stdlib server and a Vercel serverless function) both dispatch to one
 shared core, `src/dossier.py`, which serves the explorer UI. The citation
 gate is the product; everything else protects it.

@@ -6,14 +6,15 @@ went, with a cited article on every edge.
 
 The corpus is built from public food journalism (Eater SF, the Chronicle,
 SFGate). Mistral extracts person/venue moves from each article, a citation gate
-keeps only moves the quoted text actually states, and Elasticsearch serves
-hybrid (fuzzy keyword + semantic) search over the result.
+keeps only moves the quoted text actually states, and the committed corpus
+(`ui/edges.json`) is served in-process (`src/local_index.py`: BM25 with
+fuzzy matching — no hosted search service).
 
 ## Layout
 
 | Path | What it is |
 |---|---|
-| `src/` | The library. `dossier.py` is all query/dossier logic for the web API; `es_query.py` the ES client and search; `es.py` index mapping and doc building; `extract.py`, `fetch.py`, `pipeline.py` the extraction pipeline; `venue_images.py`, `hoods.py`, `eras.py`, `roles.py`, `venue_aliases.py` corpus enrichment. |
+| `src/` | The library. `dossier.py` is all query/dossier logic for the web API; `es_query.py` builds the search request and `local_index.py` answers it from the corpus; `es.py` offline doc building (legacy ES client for offline writers); `corpus_store.py` the local write store; `extract.py`, `fetch.py`, `pipeline.py` the extraction pipeline; `venue_images.py`, `hoods.py`, `eras.py`, `roles.py`, `venue_aliases.py` corpus enrichment. |
 | `scripts/` | Command-line entry points: corpus planning and growth, backfills, tip triage, image publishing. Run from the repo root. |
 | `ui/` | The front end — seven single-file pages (`landing.html`, `explorer.html`, `tree.html`, `connect.html`, `ledger.html`, `numbers.html`, `method.html`), the shared renderers (`lineage.js`), the committed data the pages read (`graph.json`, `gate_stamp.json`, `tree_cards.json`), and `server.py`, the local demo server. |
 | `vercel-app/` | The Vercel deployment. `api/search.py` is the one Python function; `build.sh` assembles everything else from `ui/` and `src/` at deploy time. |
@@ -38,7 +39,7 @@ cp .env.example .env          # ELASTIC_ENDPOINT, ELASTIC_API_KEY, MISTRAL_API_K
 ## Build the corpus
 
 ```bash
-.venv/bin/python -m src.cli ingest                 # READING-LIST.md -> Mistral -> ES
+.venv/bin/python -m src.cli ingest                 # READING-LIST.md -> Mistral -> crawl/corpus.sqlite
 .venv/bin/python scripts/plan_corpus.py            # Eater SF URL plan -> crawl/eater_urls.json
 .venv/bin/python scripts/grow_corpus.py            # discover, extract and index more articles
 .venv/bin/python scripts/plan_chron.py && .venv/bin/python scripts/grow_chron.py   # same for the Chronicle
