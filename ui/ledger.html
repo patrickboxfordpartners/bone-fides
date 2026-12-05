@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bone Fides — The Ledger</title>
+<meta name="description" content="The Ledger: San Francisco kitchens ranked by cited alumni, the kitchens within three cited moves of each, the starred kitchens among them, and the mentors chefs name in their own quoted sentences. Every figure comes from the cited record.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#171310;--bg2:#1f1a15;--ink:#efe6d3;--dim:#9b8f7c;--faint:rgba(239,230,211,.14);
+  --accent:#d08152;--gold:#c2a05a;--stargold:#efd9a0;--ok:#8fb996;--bad:#d9776b;
+  --sfgate:#7dcec8;--sfchron:#e7b0a4;--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:'Fraunces',Georgia,serif;font-size:17px;line-height:1.6;font-weight:350;font-variant-numeric:tabular-nums}
+a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(194,160,90,.35)}
+a:hover{color:var(--ink);border-color:var(--ink)}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+::selection{background:rgba(208,129,82,.35)}
+/* bf:chrome */
+/* Shared header, phone menu and footer. Tokens from docs/DESIGN.md only. */
+.bf-skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--bg2);color:var(--ink);
+  border:1px solid var(--accent);border-radius:999px;padding:0 18px;min-height:44px;
+  display:inline-flex;align-items:center;font-size:13.5px}
+.bf-skip:focus{top:8px;left:12px}
+.bf-top{min-height:60px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:0 28px;padding:0 32px;border-bottom:1px solid var(--faint);background:var(--bg);
+  position:relative;z-index:5}
+.wordmark{font-size:19px;font-weight:560;letter-spacing:.01em;color:var(--ink);border:0;
+  display:inline-flex;align-items:baseline;gap:7px;line-height:1}
+.wordmark em{color:var(--accent);font-style:italic;font-weight:500}
+.bf-nav{display:flex;gap:28px;align-self:stretch}
+.bf-nav a{font-size:13.5px;font-weight:400;color:var(--dim);border:0;border-bottom:1px solid transparent;
+  margin-bottom:-1px;display:flex;align-items:center;line-height:1;min-height:59px}
+.bf-nav a:hover{color:var(--ink)}
+.bf-nav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--accent)}
+.bf-menu{font:500 12px/1 'Fraunces',Georgia,serif;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--dim);background:transparent;border:1px solid var(--faint);border-radius:999px;
+  padding:0 18px;min-height:44px;cursor:pointer;display:none}
+.bf-menu:hover,.bf-menu[aria-expanded=true]{color:var(--accent);border-color:var(--accent)}
+/* JavaScript folds the nav behind the Menu button at 760 px and narrower.
+   Without JavaScript the button stays hidden and the links show as a
+   wrapped block under the wordmark, so every link stays reachable. */
+@media (max-width:760px){
+  .bf-top{min-height:56px;padding:0 20px}
+  .bf-nav a{min-height:44px}
+  body.bf-js .bf-nav{display:none;flex-direction:column;gap:0;position:absolute;top:100%;
+    left:0;right:0;background:var(--bg2);border-bottom:1px solid var(--faint);
+    padding:0 20px 10px;z-index:6}
+  body.bf-js .bf-nav.open{display:flex}
+  body.bf-js .bf-menu{display:inline-flex;align-items:center}
+  .bf-nav a{min-height:44px}
+}
+/* Shared footer */
+.bf-foot{border-top:1px solid var(--faint);padding:26px 32px 44px;margin-top:56px}
+.bf-foot .footrow{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;
+  font-size:13.5px;color:var(--dim)}
+.bf-foot .footrow b{color:var(--ink);font-weight:560}
+.bf-foot .footrow a{color:var(--gold);border-bottom:1px solid rgba(194,160,90,.35)}
+.bf-foot .footrow a:hover{color:var(--ink);border-color:var(--ink)}
+.bf-foot .footnote{font-size:12.5px;color:var(--dim);line-height:1.6;margin-top:14px;max-width:72ch}
+/* /bf:chrome */
+/* ledger page */
+.kicker{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);line-height:1.4}
+.st{color:var(--stargold);letter-spacing:.1em;font-style:normal}
+.srcbadge{display:inline-block;font-size:10.5px;font-weight:560;letter-spacing:.08em;text-transform:uppercase;padding:1px 7px 2px;
+  border:1px solid currentColor;border-radius:99px;margin-left:8px;vertical-align:1px;line-height:1.4}
+.srcbadge.sfgate{color:var(--sfgate)}.srcbadge.eater{color:var(--gold)}.srcbadge.sfchronicle{color:var(--sfchron)}.srcbadge.other{color:var(--dim)}
+.src{font-size:12.5px;color:var(--dim);letter-spacing:.04em;line-height:1.5}
+.src a{color:var(--gold);border-bottom:1px solid rgba(194,160,90,.35)}
+blockquote.ev{font-size:14.5px;line-height:1.5;color:var(--dim);font-weight:350;font-style:italic}
+.who{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pname{font-size:19px;font-weight:560;letter-spacing:.01em;line-height:1.2;color:var(--ink);border:0}
+.hom{font-size:12px;color:var(--dim);font-style:italic}
+.role{color:var(--dim);font-size:13.5px;font-style:italic;font-weight:340}
+.yr{font:340 11.5px Fraunces,Georgia,serif;color:var(--gold);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.citebody{margin:0 0 14px 0;padding:12px 18px 14px;background:rgba(208,129,82,.06);border-left:2px solid var(--accent);max-width:78ch}
+.citebody .src{margin-top:6px}
+.textlink{font-size:13.5px;color:var(--gold);border-bottom:1px solid rgba(194,160,90,.35)}
+.err{border:1px solid var(--faint);background:var(--bg2);padding:18px 20px;margin:34px var(--pad) 0;max-width:72ch}
+.err p{color:var(--ink);font-size:15px;line-height:1.5}
+.retry{font:500 12px/1 'Fraunces',Georgia,serif;letter-spacing:.2em;text-transform:uppercase;padding:0 18px;min-height:44px;
+  background:transparent;color:var(--dim);border:1px solid var(--faint);border-radius:999px;cursor:pointer;margin-top:14px}
+.retry:hover{color:var(--accent);border-color:var(--accent)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* page head */
+.lh{padding:48px var(--pad) 0}
+.lh h1{font-size:clamp(36px,4.6vw,56px);line-height:1.02;font-weight:380;letter-spacing:-.015em;margin-top:18px;max-width:14em;text-wrap:balance}
+.lh h1 em{color:var(--accent);font-style:italic;font-weight:500}
+.lede{font-size:clamp(16px,1.6vw,18px);color:var(--dim);line-height:1.55;font-weight:350;max-width:66ch;margin-top:18px}
+
+/* record holders: the .stat figure-block pattern of the landing page */
+.leads{margin:34px var(--pad) 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--faint);border:1px solid var(--faint)}
+.stat{background:var(--bg);padding:22px 22px 18px}
+.stat .lk{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);line-height:1.5}
+.stat b{display:block;font-size:clamp(30px,3.6vw,46px);font-weight:420;line-height:1;font-variant-numeric:tabular-nums;
+  letter-spacing:-.01em;margin-top:12px;color:var(--accent)}
+.stat.star b{color:var(--stargold)}
+.stat .who-a{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:19px;font-weight:420;
+  line-height:1.25;color:var(--ink);border:0}
+.stat .who-a:hover{color:var(--accent)}
+.stat .unit{display:block;font-size:12.5px;color:var(--dim);font-style:italic;line-height:1.4;margin-top:2px}
+@media (max-width:640px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--faint)}
+  .stat .lk{letter-spacing:.12em}
+  .stat .who-a{font-size:16px}
+}
+
+/* sections */
+.lgrid{padding:44px var(--pad) 0}
+@media (min-width:1080px){
+  .lgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;align-items:start}
+}
+.bh{font-size:clamp(24px,2.4vw,30px);font-weight:380;line-height:1.15;letter-spacing:-.01em}
+.brule{font-size:14px;color:var(--dim);font-style:italic;line-height:1.45;margin-top:6px;max-width:70ch}
+.brule b{color:var(--ink);font-style:normal;font-weight:480}
+
+/* the kitchen table */
+.tsum{font-size:13.5px;color:var(--dim);margin-top:16px;min-height:22px;max-width:72ch}
+.tsum b{color:var(--ink);font-weight:480}
+.ltable{width:100%;border-collapse:collapse;margin-top:8px}
+.ltable caption{text-align:left;font-size:12.5px;color:var(--dim);font-style:italic;line-height:1.5;padding-bottom:12px;caption-side:top}
+.ltable thead th{text-align:left;vertical-align:top;padding:12px 18px 12px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--faint);font-weight:400}
+.ltable th .h{display:block;font-weight:500;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);line-height:1.5}
+.ltable th .def{display:block;font-size:12.5px;color:var(--dim);font-style:italic;line-height:1.4;margin-top:4px}
+.ltable th[data-key] button{display:flex;align-items:center;gap:6px;background:none;border:0;padding:0;min-height:44px;
+  cursor:pointer;font:inherit;color:var(--gold);text-align:left}
+.ltable th[data-key] button:hover{color:var(--accent)}
+.ltable th[data-key] .dir{font-size:11px;color:var(--dim);line-height:1}
+.ltable th[aria-sort=descending] .h,.ltable th[aria-sort=ascending] .h{color:var(--accent)}
+.ltable th[aria-sort=descending] .dir::after{content:'\25BE'}
+.ltable th[aria-sort=ascending] .dir::after{content:'\25B4'}
+.ltable th[aria-sort=descending] .dir,.ltable th[aria-sort=ascending] .dir{color:var(--accent)}
+.ltable tbody td{padding:15px 18px 14px 0;border-bottom:1px solid var(--faint);vertical-align:top}
+.rk{font-size:13.5px;color:var(--gold);letter-spacing:.1em;font-weight:560;width:44px;padding-top:19px}
+.kn .nm{font-size:21px;font-weight:420;color:var(--ink);border:0;line-height:1.25;display:inline-flex;align-items:baseline;flex-wrap:wrap}
+.kn .nm:hover{color:var(--accent)}
+.kn .nm .st{font-size:12px;margin-left:7px}
+.kn .lnk{display:flex;gap:16px;margin-top:4px}
+.kn .lnk a{font-size:12.5px;font-weight:400;color:var(--gold);border-bottom:1px solid rgba(194,160,90,.35);line-height:1.5}
+.num{display:block;font-size:24px;font-weight:420;line-height:1.1;letter-spacing:-.01em;color:var(--ink)}
+td.key .num{color:var(--accent)}
+.pedbar{height:5px;border-radius:3px;background:var(--faint);overflow:hidden;margin-top:9px;max-width:180px}
+.pedbar span{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--gold))}
+.sd{display:grid;grid-template-columns:50px 1fr;gap:0 6px;align-items:start}
+.sd .cnt{font-size:24px;font-weight:420;line-height:1.1;color:var(--stargold);white-space:nowrap}
+.sd .cnt i{font-style:normal;font-size:14px;vertical-align:3px;margin-right:5px}
+.sd .cnt.none{color:var(--dim)}
+.sd .names{font-size:12.5px;color:var(--dim);font-style:italic;font-weight:340;line-height:1.5;padding-top:5px}
+.trule{font-size:12.5px;color:var(--dim);line-height:1.6;margin-top:14px;max-width:72ch}
+.trule b{color:var(--ink);font-weight:550}
+
+/* mentors */
+.mlist{list-style:none;margin-top:18px;border-top:2px solid var(--ink)}
+.mdet{border-bottom:1px solid var(--faint)}
+.mdet summary{display:grid;grid-template-columns:34px 1fr auto 18px;gap:0 8px;align-items:baseline;padding:13px 0 12px;
+  cursor:pointer;list-style:none;color:var(--ink);width:100%;text-align:left;font:inherit;background:none;border:0;min-height:56px}
+.mdet summary::-webkit-details-marker{display:none}
+.mdet .rk{padding-top:0;width:auto}
+.mdet .mn{font-size:18px;font-weight:420;line-height:1.25}
+.mdet summary:hover .mn{color:var(--accent)}
+.mdet .mc{font-size:18px;font-weight:420;color:var(--accent)}
+.mdet .tw{font-size:11px;color:var(--dim);align-self:center}
+.mdet .tw::after{content:'\25BE'}
+.mdet[open] .tw{color:var(--accent)}
+.mdet[open] .tw::after{content:'\25B4'}
+.mbody{margin:0 0 16px;padding-left:42px}
+.msrc{font-size:12.5px;color:var(--dim);line-height:1.6;margin-bottom:4px}
+.msrc b{color:var(--ink);font-weight:550}
+.mbody .citebody{margin-top:10px;max-width:66ch}
+.mnote{font-size:12.5px;color:var(--dim);line-height:1.6;margin-top:14px;max-width:72ch}
+.mnote b{color:var(--ink);font-weight:550}
+
+/* the starred kitchens */
+.ssec{padding:44px var(--pad) 0}
+.slist{list-style:none;margin-top:18px;border-top:2px solid var(--ink);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+.srow{padding:14px 0 12px;border-bottom:1px solid var(--faint)}
+.srow .nm{font-size:19px;font-weight:420;color:var(--ink);border:0;line-height:1.25;display:inline-flex;align-items:baseline;flex-wrap:wrap}
+.srow .nm:hover{color:var(--accent)}
+.srow .nm .st{font-size:12px;margin-left:7px}
+.srow .dos{font-size:12.5px;color:var(--gold);border-bottom:1px solid rgba(194,160,90,.35);margin-left:16px}
+.smeta{font-size:13.5px;color:var(--dim);line-height:1.5;margin-top:4px;max-width:66ch}
+.smeta b{color:var(--ink);font-weight:480}
+.smeta.none{font-style:italic}
+.snote{font-size:12.5px;color:var(--dim);line-height:1.6;margin-top:14px;max-width:72ch}
+
+/* foot line */
+.lfoot{margin:28px var(--pad) 0;border-top:1px solid var(--faint);padding:16px 0 0;font-size:12.5px;color:var(--dim);line-height:1.6;max-width:88ch}
+.lfoot b{color:var(--ink);font-weight:550}
+
+/* narrow: definitions fold away, the starred list becomes one column */
+@media (max-width:1079px){
+  #mentors{margin-top:44px}
+}
+@media (max-width:899px){
+  .slist{grid-template-columns:1fr}
+  .ltable th .def{display:none}
+}
+/* phone: the sort control is a row of chips and each kitchen is a stacked
+   row. The table keeps its roles: table, thead, tbody, tr, th and td stay. */
+@media (max-width:760px){
+  .lh{padding:26px var(--pad) 0}
+  .leads{margin:24px var(--pad) 0}
+  .stat{padding:16px 14px 14px}
+  .stat b{font-size:34px}
+  .ltable{margin-top:14px}
+  .ltable thead{display:block}
+  .ltable thead tr{display:flex;flex-wrap:wrap;gap:8px;border-top:2px solid var(--ink);border-bottom:0;padding:14px 0 2px}
+  .ltable thead th{border:0;padding:0;display:block}
+  .ltable th[data-key]{display:inline-flex;align-items:center;border:1px solid var(--faint);border-radius:999px;background:var(--bg2)}
+  .ltable th[aria-sort=descending],.ltable th[aria-sort=ascending]{border-color:var(--accent)}
+  .ltable th[data-key] button{min-height:44px;padding:0 16px;border-radius:999px}
+  .ltable th[data-key] .h{font-size:12px;letter-spacing:.08em}
+  .ltable tbody{display:block}
+  .ltable tbody tr{display:block;border-bottom:1px solid var(--faint);padding:10px 0 14px}
+  .ltable tbody td{display:block;border:0;padding:2px 0}
+  .ltable td.rk{font-size:11px;letter-spacing:.18em;padding:2px 0 0}
+  .ltable td[data-th]::before{content:attr(data-th);display:block;font-size:10.5px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--dim);margin-top:9px}
+  .kn .nm{min-height:44px;align-items:center}
+  .kn .lnk{margin-top:6px;gap:22px}
+  .kn .lnk a{min-height:44px;display:inline-flex;align-items:center}
+  .num{font-size:22px}
+  .sd .cnt{font-size:22px}
+  .pedbar{max-width:220px}
+  .mdet .mn{font-size:17px}
+  .mbody{padding-left:34px}
+  .srow .nm{min-height:44px;align-items:center}
+  .srow .dos{min-height:44px;display:inline-flex;align-items:center;margin-left:12px}
+}
+</style>
+</head>
+<body>
+<!-- bf:header -->
+<a class="bf-skip" href="#main">Skip to content</a>
+<header class="bf-top">
+  <a class="wordmark" href="/" aria-label="Bone Fides, home">Bone <em>Fides</em></a>
+  <button type="button" class="bf-menu" hidden aria-expanded="false" aria-controls="bf-nav">Menu</button>
+  <nav class="bf-nav" id="bf-nav" aria-label="Site">
+    <a href="/explorer">Explore</a>
+    <a href="/tree">Trees</a>
+    <a href="/connect">Connect</a>
+    <a href="/ledger" aria-current="page">Ledger</a>
+    <a href="/method">Method</a>
+    <a href="/numbers">Numbers</a>
+  </nav>
+</header>
+<!-- /bf:header -->
+
+<main id="main">
+  <div class="lh">
+    <p class="kicker">The Ledger</p>
+    <h1>The kitchens San Francisco’s chefs <em>came from</em>.</h1>
+    <p class="lede">Ranked from the record, by moves you can read on this site. These are counts of what
+      has been reported and cited, not of everyone who ever worked the line.</p>
+  </div>
+
+  <div class="err" id="lerr" role="alert" hidden>
+    <p>The ledger could not be loaded. The request failed, so no figure is shown.</p>
+    <button type="button" class="retry" id="retry">Try again</button>
+  </div>
+
+  <section class="leads" id="alumni" aria-label="Record holders" aria-busy="true">
+    <div class="stats">
+      <div class="stat">
+        <span class="lk">Most cited alumni</span>
+        <b data-fig="ld-alumni">—</b>
+        <a class="who-a" data-slot="ld-alumni-name" href="#kitchens">—</a>
+        <span class="unit">named people with a displayed cited move out</span>
+      </div>
+      <div class="stat">
+        <span class="lk">Widest reach</span>
+        <b data-fig="ld-reach">—</b>
+        <a class="who-a" data-slot="ld-reach-name" href="#kitchens">—</a>
+        <span class="unit">kitchens within three cited moves</span>
+      </div>
+      <div class="stat star">
+        <span class="lk">Most starred within three moves</span>
+        <b data-fig="ld-starred">—</b>
+        <a class="who-a" data-slot="ld-starred-name" href="#kitchens">—</a>
+        <span class="unit">Michelin-starred kitchens within three moves</span>
+      </div>
+      <div class="stat">
+        <span class="lk">Most-named mentor</span>
+        <b data-fig="ld-mentor">—</b>
+        <a class="who-a" data-slot="ld-mentor-name" href="#mentors">—</a>
+        <span class="unit">chefs whose quoted sentence names them</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="lgrid">
+    <section id="kitchens" aria-labelledby="kitchens-h" aria-busy="true">
+      <h2 class="bh" id="kitchens-h">Most cited alumni</h2>
+      <p class="brule">The kitchens of the record with the most named people who have a displayed cited
+        move out. Sort by any column; the sort stays in the address.</p>
+      <p class="tsum" data-fig="k-sum" aria-live="polite">—</p>
+      <table class="ltable" id="ktable">
+        <caption>Kitchens of the cited record, with the kitchens and the starred kitchens within three moves of each.</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="sr-only">Rank</th>
+            <th scope="col" data-key="kitchen" aria-sort="none">
+              <button type="button"><span class="h">Kitchen</span><span class="dir" aria-hidden="true"></span></button>
+            </th>
+            <th scope="col" data-key="alumni" aria-sort="descending">
+              <button type="button"><span class="h">Cited alumni</span><span class="dir" aria-hidden="true"></span></button>
+              <span class="def">Named people with a displayed cited move out of the kitchen.</span>
+            </th>
+            <th scope="col" data-key="reach" aria-sort="none">
+              <button type="button"><span class="h">Kitchens within three moves</span><span class="dir" aria-hidden="true"></span></button>
+              <span class="def">Kitchens reachable by following displayed cited moves, up to three.</span>
+            </th>
+            <th scope="col" data-key="starred" aria-sort="none">
+              <button type="button"><span class="h">Starred within three moves</span><span class="dir" aria-hidden="true"></span></button>
+              <span class="def">Of those kitchens, the ones with San Francisco stars in the Michelin Guide 2026.</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody id="ktb"></tbody>
+      </table>
+      <p class="trule">Kitchens with <b data-fig="r-min-alumni">—</b> or more cited alumni. Reach follows cited
+        moves up to <b data-fig="r-depth">—</b>. Stars: Michelin Guide 2026, San Francisco kitchens only.
+        Each row opens its family tree and its dossier.</p>
+    </section>
+
+    <section id="mentors" aria-labelledby="mentors-h" aria-busy="true">
+      <h2 class="bh" id="mentors-h">Named mentors</h2>
+      <p class="brule">Chefs whose quoted sentence names this person as their mentor.</p>
+      <ol class="mlist" id="mlist"></ol>
+      <p class="mnote">A mentor is counted only where the quotation names one, so this list is a floor, not
+        a census: <b data-fig="r-mentor-moves">—</b> displayed moves name a mentor, and a mentor appears
+        here once at least <b data-fig="r-mentor-min">—</b> chefs name them. Open a row to read the
+        quotations.</p>
+    </section>
+  </div>
+
+  <section class="ssec" id="starred" aria-labelledby="starred-h" aria-busy="true">
+    <h2 class="bh" id="starred-h">The starred kitchens</h2>
+    <p class="brule">The San Francisco star list holds <b data-fig="r-starred-n">—</b> kitchens. Each row
+      shows the cited arrivals that reached it and the kitchens those chefs came from.</p>
+    <ol class="slist" id="slist"></ol>
+    <p class="snote">The star list covers San Francisco kitchens only, so a kitchen outside the city carries
+      no star here even when its alumni fill this page.</p>
+  </section>
+
+  <p class="lfoot">Every figure on this page counts only moves whose quoted sentence states the move — the
+    same cited evidence the family trees show. Built from the record on <b data-fig="built-at">—</b>.</p>
+</main>
+
+<script src="/lineage.js"></script>
+<script>
+(function () {
+  'use strict';
+  var L = window.Lineage;
+  var esc = L.esc, fmt = L.fmt, starsTxt = L.starsTxt, starsLabel = L.starsLabel,
+      safeUrl = L.safeUrl, citeCard = L.citeCard;
+  var state = { data: null, sort: 'alumni', dir: 'down', req: 0 };
+  var $ = function (id) { return document.getElementById(id); };
+  var fig = function (name) { return document.querySelector('[data-fig="' + name + '"]'); };
+  var slot = function (name) { return document.querySelector('[data-slot="' + name + '"]'); };
+  var FIGS = ['ld-alumni', 'ld-reach', 'ld-starred', 'ld-mentor', 'r-min-alumni', 'r-depth',
+              'r-mentor-moves', 'r-mentor-min', 'r-starred-n', 'built-at', 'k-sum'];
+  var SLOTS = ['ld-alumni-name', 'ld-reach-name', 'ld-starred-name', 'ld-mentor-name'];
+  var BUSY = ['alumni', 'kitchens', 'mentors', 'starred'];
+  // a sort key and the direction a first click gives it
+  var DEF_DIR = { kitchen: 'up', alumni: 'down', reach: 'down', starred: 'down' };
+  var SORT_LABEL = { kitchen: 'kitchen name', alumni: 'cited alumni',
+                     reach: 'kitchens within three moves', starred: 'starred within three moves' };
+  var VAL = {
+    kitchen: function (r) { return String(r.kitchen.name || '').toLowerCase(); },
+    alumni: function (r) { return r.alumni; },
+    reach: function (r) { return r.reach; },
+    starred: function (r) { return r.starred; }
+  };
+
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+
+  // ── loading ─────────────────────────────────────────────────────────
+  function setBusy(on) {
+    BUSY.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.setAttribute('aria-busy', String(on));
+    });
+    if (on) resetSlots();
+  }
+
+  function resetSlots() {
+    // a retry starts from the em dash: no stored figure rides along
+    FIGS.forEach(function (f) { var el = fig(f); if (el) el.textContent = '—'; });
+    SLOTS.forEach(function (s) { var el = slot(s); if (el) el.textContent = '—'; });
+    ['ktb', 'mlist', 'slist'].forEach(function (id) { $(id).innerHTML = ''; });
+  }
+
+  function load() {
+    var n = ++state.req;
+    $('lerr').hidden = true;
+    setBusy(true);
+    fetch('/api/ledger')
+      .then(function (r) {
+        if (!r.ok) throw new Error('ledger request failed');
+        return r.json();
+      })
+      .then(function (d) {
+        if (n !== state.req) return;   // a newer request superseded this one
+        state.data = d;
+        renderAll(d);
+        setBusy(false);
+      })
+      .catch(function () {
+        if (n !== state.req) return;   // a stale failure must not clobber the page
+        setBusy(false);
+        $('lerr').hidden = false;
+        $('retry').focus();
+      });
+  }
+  $('retry').addEventListener('click', load);
+
+  // ── rendering ───────────────────────────────────────────────────────
+  function renderAll(d) {
+    renderLeaders(d.leaders || {});
+    var rules = d.rules || {};
+    setFig('r-min-alumni', rules.min_alumni);
+    setFig('r-depth', rules.depth);
+    setFig('r-mentor-moves', rules.mentor_moves);
+    setFig('r-mentor-min', rules.mentor_min_chefs);
+    setFig('r-starred-n', (d.starred || []).length);
+    var built = fig('built-at');
+    if (built) built.textContent = d.built_at || '—';   // a date, not a count
+    renderTable();
+    renderMentors(d.mentors || []);
+    renderStarred(d.starred || []);
+  }
+
+  function setFig(name, v) {
+    var el = fig(name);
+    if (el) el.textContent = (v === null || v === undefined) ? '—' : fmt(v);
+  }
+
+  function renderLeaders(ld) {
+    setLead('alumni', ld.alumni, true);
+    setLead('reach', ld.reach, true);
+    setLead('starred', ld.starred_within, true);
+    setLead('mentor', ld.mentor, false);
+  }
+
+  function setLead(key, lead, isKitchen) {
+    setFig('ld-' + key, lead && lead.value);
+    var el = slot('ld-' + key + '-name');
+    if (!el) return;
+    el.textContent = (lead && lead.name) || '—';
+    if (isKitchen && lead && lead.slug) {
+      el.setAttribute('href', '/tree?k=' + encodeURIComponent(lead.slug));
+    }
+  }
+
+  // ── the kitchen table ────────────────────────────────────────────────
+  function sortRows(rows) {
+    var v = VAL[state.sort], down = state.dir === 'down';
+    var out = rows.slice();
+    out.sort(function (a, b) {
+      var va = v(a), vb = v(b), r;
+      if (typeof va === 'string') { r = va.localeCompare(vb); }
+      else { r = va - vb; }
+      if (down) r = -r;   // high to low; for the name column, low to high is
+                          // the first click and 'down' is the toggled state
+      if (r === 0) {
+        // ties keep the payload order: more alumni, then more reach, then name
+        r = (b.alumni - a.alumni) || (b.reach - a.reach) ||
+            String(a.kitchen.name || '').localeCompare(String(b.kitchen.name || ''));
+      }
+      return r;
+    });
+    return out;
+  }
+
+  function renderTable() {
+    var d = state.data;
+    if (!d) return;
+    var all = d.kitchens || [];
+    var rows = sortRows(all);
+    var tb = $('ktb');
+    tb.innerHTML = '';
+    var maxA = 1, maxR = 1;
+    all.forEach(function (r) {
+      if (r.alumni > maxA) maxA = r.alumni;
+      if (r.reach > maxR) maxR = r.reach;
+    });
+    rows.forEach(function (r, i) {
+      var k = r.kitchen || {};
+      var tr = document.createElement('tr');
+      var rank = document.createElement('td');
+      rank.className = 'rk';
+      rank.textContent = pad2(i + 1);
+      tr.appendChild(rank);
+
+      var kn = document.createElement('td');
+      kn.className = 'kn';
+      kn.setAttribute('data-th', 'Kitchen');
+      kn.innerHTML = '<a class="nm" href="/tree?k=' + encodeURIComponent(k.slug || k.name) + '">' +
+        esc(k.name) +
+        (k.stars ? '<span class="st" role="img" aria-label="' + esc(starsLabel(k.stars)) + '">' +
+          starsTxt(Math.min(k.stars, 3)) + '</span>' : '') +
+        '</a><span class="lnk"><a href="/explorer?q=' + encodeURIComponent(k.name) +
+        '">Dossier →</a></span>';
+      tr.appendChild(kn);
+
+      tr.appendChild(numCell(r.alumni, maxA, 'key', 'Cited alumni'));
+      tr.appendChild(numCell(r.reach, maxR, '', 'Kitchens within three moves'));
+
+      var sd = document.createElement('td');
+      sd.setAttribute('data-th', 'Starred within three moves');
+      if (r.starred > 0) {
+        sd.innerHTML = '<div class="sd"><span class="cnt"><i aria-hidden="true">★</i>' +
+          fmt(r.starred) + '</span><span class="names">' +
+          esc((r.starred_names || []).join(', ')) + '</span></div>';
+      } else {
+        sd.innerHTML = '<div class="sd"><span class="cnt none">' + fmt(0) + '</span>' +
+          '<span class="names">None within three moves</span></div>';
+      }
+      tr.appendChild(sd);
+      tb.appendChild(tr);
+    });
+    applySortAttrs();
+    syncSummary(rows.length);
+  }
+
+  function numCell(v, max, cls, label) {
+    var td = document.createElement('td');
+    if (cls) td.className = cls;
+    td.setAttribute('data-th', label);
+    var pct = v <= 0 ? 0 : Math.max(2, Math.round(v / max * 100));
+    td.innerHTML = '<span class="num">' + fmt(v) + '</span>' +
+      '<div class="pedbar" aria-hidden="true"><span style="width:' + pct + '%"></span></div>';
+    return td;
+  }
+
+  function applySortAttrs() {
+    Array.prototype.forEach.call(
+      document.querySelectorAll('.ltable th[data-key]'),
+      function (th) {
+        th.setAttribute('aria-sort', th.getAttribute('data-key') === state.sort
+          ? (state.dir === 'up' ? 'ascending' : 'descending')
+          : 'none');
+      });
+  }
+
+  function syncSummary(n) {
+    var rules = (state.data && state.data.rules) || {};
+    var el = fig('k-sum');
+    if (!el) return;
+    el.textContent = fmt(n) + ' kitchens with ' + fmt(rules.min_alumni) +
+      ' or more cited alumni, sorted by ' + SORT_LABEL[state.sort] +
+      (state.dir === 'up' ? ' from low to high.' : ' from high to low.');
+  }
+
+  // ── sorting ─────────────────────────────────────────────────────────
+  Array.prototype.forEach.call(
+    document.querySelectorAll('.ltable th[data-key] button'),
+    function (b) {
+      b.addEventListener('click', function () {
+        var th = b.closest('th');
+        var key = th.getAttribute('data-key');
+        if (state.sort === key) {
+          state.dir = state.dir === 'up' ? 'down' : 'up';
+        } else {
+          state.sort = key;
+          state.dir = DEF_DIR[key];
+        }
+        renderTable();
+        syncUrl();
+      });
+    });
+
+  function syncUrl() {
+    var u = new URL(location.href);
+    u.searchParams.set('sort', state.sort);
+    if (state.dir === DEF_DIR[state.sort]) { u.searchParams.delete('dir'); }
+    else { u.searchParams.set('dir', state.dir); }
+    history.replaceState(null, '', u);
+  }
+
+  function fromUrl() {
+    var p = new URLSearchParams(location.search);
+    var s = p.get('sort');
+    if (s && Object.prototype.hasOwnProperty.call(DEF_DIR, s)) {
+      state.sort = s;
+      var dv = p.get('dir');
+      state.dir = (dv === 'up' || dv === 'down') ? dv : DEF_DIR[s];
+    }
+  }
+
+  // ── mentors ─────────────────────────────────────────────────────────
+  function renderMentors(mentors) {
+    var ol = $('mlist');
+    ol.innerHTML = '';
+    var rank = 0;
+    mentors.forEach(function (m) {
+      var name = String(m.mentor || '').trim();
+      // the record can hold a placeholder where a mentor was not meant to
+      // be named; it is not a mentor and gets no row
+      if (!name || name.toLowerCase() === 'null') return;
+      rank += 1;
+      var li = document.createElement('li');
+      var det = document.createElement('details');
+      det.className = 'mdet';
+      var sum = document.createElement('summary');
+      sum.setAttribute('aria-label', esc(name) + ': named as mentor by ' + fmt(m.chefs) +
+        (m.chefs === 1 ? ' chef' : ' chefs') + ' in ' + fmt(m.moves) +
+        ' displayed moves. Show the quotations.');
+      sum.innerHTML = '<span class="rk">' + pad2(rank) + '</span>' +
+        '<span class="mn">' + esc(name) + '</span>' +
+        '<span class="mc">' + fmt(m.chefs) + '</span>' +
+        '<span class="tw" aria-hidden="true"></span>';
+      det.appendChild(sum);
+      var body = document.createElement('div');
+      body.className = 'mbody';
+      var html = '<p class="msrc">Named as mentor in <b>' + fmt(m.moves) + '</b> displayed move' +
+        (m.moves === 1 ? '' : 's') + ' by <b>' + fmt(m.chefs) + '</b> chef' +
+        (m.chefs === 1 ? '' : 's') + '. The first quotations:</p>';
+      (m.sample || []).forEach(function (v) {
+        html += '<div class="citebody">' + citeCard(v) + '</div>';
+      });
+      body.innerHTML = html;
+      det.appendChild(body);
+      li.appendChild(det);
+      ol.appendChild(li);
+    });
+  }
+
+  // ── the starred kitchens ─────────────────────────────────────────────
+  function renderStarred(rows) {
+    var ol = $('slist');
+    ol.innerHTML = '';
+    rows.forEach(function (s) {
+      var k = s.kitchen || {};
+      var li = document.createElement('li');
+      li.className = 'srow';
+      var stars = '<span class="st" role="img" aria-label="' + esc(starsLabel(k.stars)) + '">' +
+        starsTxt(Math.min(k.stars, 3)) + '</span>';
+      var head = document.createElement('p');
+      head.className = 'srow-top';
+      if (k.slug) {
+        head.innerHTML = '<a class="nm" href="/tree?k=' + encodeURIComponent(k.slug) +
+          '&dir=up">' + esc(k.name) + stars + '</a>' +
+          '<a class="dos" href="/explorer?q=' + encodeURIComponent(k.name) + '">Dossier →</a>';
+      } else {
+        head.innerHTML = '<span class="nm">' + esc(k.name) + stars + '</span>';
+      }
+      li.appendChild(head);
+      var meta = document.createElement('p');
+      meta.className = 'smeta';
+      if (s.status === 'none') {
+        meta.classList.add('none');
+        meta.textContent = 'No cited move yet.';
+      } else if (s.arrivals > 0) {
+        meta.innerHTML = '<b>' + fmt(s.arrivals) + '</b> cited arrival' +
+          (s.arrivals === 1 ? '' : 's') +
+          ((s.from && s.from.length) ? ' — chefs came from ' +
+            s.from.map(esc).join(', ') : '');
+      } else {
+        meta.classList.add('none');
+        meta.textContent = 'No cited arrival yet.';
+      }
+      li.appendChild(meta);
+      ol.appendChild(li);
+    });
+  }
+
+  fromUrl();
+  load();
+})();
+</script>
+<!-- bf:footer -->
+<footer class="bf-foot">
+  <div class="footrow">
+    <span><b>Bone Fides</b> · the kitchen lineage of San Francisco</span>
+    <span><a href="/explorer">Explore</a> · <a href="/tree">Trees</a> · <a href="/connect">Connect</a> · <a href="/ledger">Ledger</a> · <a href="/method">Method</a> · <a href="/numbers">Numbers</a></span>
+  </div>
+  <p class="footnote">Lineage is reconstructed from public reporting and can be incomplete or
+    contested. Every claim on this page links to the article behind it, so you can read the same
+    evidence we did. A line between two kitchens is a cited move by a named person, and nothing
+    more is claimed. Corrections and source tips welcome.</p>
+</footer>
+<!-- /bf:footer -->
+<!-- bf:chrome-js -->
+<script>
+(function () {
+  'use strict';
+  // Phone menu: fold the nav behind the Menu button. Without JavaScript the
+  // button stays hidden (the hidden attribute) and the links stay visible.
+  document.body.classList.add('bf-js');
+  var btn = document.querySelector('.bf-menu');
+  var nav = document.getElementById('bf-nav');
+  if (!btn || !nav) return;
+  btn.removeAttribute('hidden');
+  function setOpen(open) {
+    nav.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.textContent = open ? 'Close' : 'Menu';
+  }
+  btn.addEventListener('click', function () {
+    setOpen(!nav.classList.contains('open'));
+  });
+  btn.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') { setOpen(false); }
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && nav.classList.contains('open')) {
+      setOpen(false);
+      btn.focus();
+    }
+  });
+  nav.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { setOpen(false); });
+  });
+})();
+</script>
+<!-- /bf:chrome-js -->
+</body>
+</html>

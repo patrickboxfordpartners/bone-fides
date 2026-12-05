@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>By the numbers — Bone Fides</title>
+<meta name="description" content="The Bone Fides record in figures, read live when the page loads: moves on record and after the citation gate, the outlet mix behind them, measured coverage, the gaps that remain, verified booking, and what a second city takes.">
+<meta property="og:title" content="Bone Fides — By the numbers">
+<meta property="og:description" content="The Bone Fides record in figures, read live: moves on record and after the citation gate, the outlet mix, coverage and gaps, verified booking, and what a second city takes.">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#171310;--bg2:#1f1a15;--ink:#efe6d3;--dim:#9b8f7c;--faint:rgba(239,230,211,.14);
+  --accent:#d08152;--gold:#c2a05a;--stargold:#efd9a0;--ok:#8fb996;--bad:#d9776b;
+  --src-sfgate:#7dcec8;--src-chron:#e7b0a4;--measure:66ch;--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:'Fraunces',Georgia,serif;font-size:17px;line-height:1.6;font-weight:350}
+a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(194,160,90,.35)}
+a:hover{color:var(--ink);border-color:var(--ink)}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:rgba(208,129,82,.35)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* bf:chrome */
+/* Shared header, phone menu and footer. Tokens from docs/DESIGN.md only. */
+.bf-skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--bg2);color:var(--ink);
+  border:1px solid var(--accent);border-radius:999px;padding:0 18px;min-height:44px;
+  display:inline-flex;align-items:center;font-size:13.5px}
+.bf-skip:focus{top:8px;left:12px}
+.bf-top{min-height:60px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:0 28px;padding:0 32px;border-bottom:1px solid var(--faint);background:var(--bg);
+  position:relative;z-index:5}
+.wordmark{font-size:19px;font-weight:560;letter-spacing:.01em;color:var(--ink);border:0;
+  display:inline-flex;align-items:baseline;gap:7px;line-height:1}
+.wordmark em{color:var(--accent);font-style:italic;font-weight:500}
+.bf-nav{display:flex;gap:28px;align-self:stretch}
+.bf-nav a{font-size:13.5px;font-weight:400;color:var(--dim);border:0;border-bottom:1px solid transparent;
+  margin-bottom:-1px;display:flex;align-items:center;line-height:1;min-height:59px}
+.bf-nav a:hover{color:var(--ink)}
+.bf-nav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--accent)}
+.bf-menu{font:500 12px/1 'Fraunces',Georgia,serif;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--dim);background:transparent;border:1px solid var(--faint);border-radius:999px;
+  padding:0 18px;min-height:44px;cursor:pointer;display:none}
+.bf-menu:hover,.bf-menu[aria-expanded=true]{color:var(--accent);border-color:var(--accent)}
+/* JavaScript folds the nav behind the Menu button at 760 px and narrower.
+   Without JavaScript the button stays hidden and the links show as a
+   wrapped block under the wordmark, so every link stays reachable. */
+@media (max-width:760px){
+  .bf-top{min-height:56px;padding:0 20px}
+  .bf-nav a{min-height:44px}
+  body.bf-js .bf-nav{display:none;flex-direction:column;gap:0;position:absolute;top:100%;
+    left:0;right:0;background:var(--bg2);border-bottom:1px solid var(--faint);
+    padding:0 20px 10px;z-index:6}
+  body.bf-js .bf-nav.open{display:flex}
+  body.bf-js .bf-menu{display:inline-flex;align-items:center}
+  .bf-nav a{min-height:44px}
+}
+/* Shared footer */
+.bf-foot{border-top:1px solid var(--faint);padding:26px 32px 44px;margin-top:56px}
+.bf-foot .footrow{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;
+  font-size:13.5px;color:var(--dim)}
+.bf-foot .footrow b{color:var(--ink);font-weight:560}
+.bf-foot .footrow a{color:var(--gold);border-bottom:1px solid rgba(194,160,90,.35)}
+.bf-foot .footrow a:hover{color:var(--ink);border-color:var(--ink)}
+.bf-foot .footnote{font-size:12.5px;color:var(--dim);line-height:1.6;margin-top:14px;max-width:72ch}
+/* /bf:chrome */
+/* numbers page */
+.wrap{padding-left:var(--pad);padding-right:var(--pad)}
+b[data-fig]{font-variant-numeric:tabular-nums}
+.kicker{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:22px;line-height:1.4}
+h1{font-size:clamp(44px,7.2vw,92px);line-height:.98;font-weight:380;letter-spacing:-.015em;text-wrap:balance}
+h1 em{color:var(--accent);font-style:italic;font-weight:500}
+.lede{font-size:clamp(19px,2.2vw,24px);color:var(--dim);line-height:1.55;max-width:54ch;margin-top:28px}
+.lede b{color:var(--ink);font-weight:480}
+.shead{font-size:clamp(27px,3.4vw,40px);font-weight:380;line-height:1.12;letter-spacing:-.01em;max-width:22em}
+.shead em{color:var(--accent);font-style:italic;font-weight:500}
+.sbody{color:var(--dim);max-width:var(--measure);margin-top:18px;font-size:16.5px}
+.sbody b{color:var(--ink);font-weight:480}
+.cap{font-size:13.5px;font-style:italic;color:var(--dim);line-height:1.5}
+.micro{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.st{color:var(--stargold);font-size:.78em;letter-spacing:.12em;white-space:nowrap}
+/* hero: the record */
+.nhero{padding-top:clamp(40px,7vw,72px)}
+.nherogrid{display:grid;grid-template-columns:1fr 340px;gap:72px;align-items:end}
+.nhero h1{max-width:9.5em}
+.nhero .lede{max-width:34em}
+.livecard{border:1px solid var(--faint);background:var(--bg2);padding:20px 22px 22px}
+.livecard .micro{color:var(--gold);display:inline-flex;align-items:center;gap:9px}
+.livecard .micro i{width:6px;height:6px;border-radius:50%;background:var(--ok);display:inline-block}
+.livecard p{font-size:14.5px;color:var(--dim);margin-top:10px;line-height:1.55}
+.livecard p b{color:var(--ink);font-weight:480}
+.livecard a{font-size:13.5px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--faint);
+  border:1px solid var(--faint);margin-top:clamp(30px,5vw,56px)}
+.stat{background:var(--bg);padding:24px 22px 20px}
+.stat b{display:block;font-size:clamp(30px,3.6vw,46px);font-weight:420;line-height:1;color:var(--ink);
+  font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.stat span{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-top:10px}
+.stat small{display:block;font-size:12.5px;color:var(--dim);font-style:italic;margin-top:6px;line-height:1.4}
+/* report sections: numbered rail + content */
+.rsec{display:grid;grid-template-columns:232px 1fr;gap:32px;margin-top:clamp(48px,7vw,88px);
+  padding-top:36px;border-top:1px solid var(--faint)}
+.rsec>*{min-width:0}
+.rail .t{display:block;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.rsec .shead{max-width:20em}
+.rsec .sbody{max-width:62ch}
+.figlabel{display:flex;align-items:baseline;gap:14px;margin:40px 0 18px;padding-bottom:10px;border-bottom:1px solid var(--faint)}
+.figlabel .f{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.figlabel .ft{font-size:15.5px;font-weight:480}
+.figcap{margin-top:14px;max-width:72ch}
+.twocol{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:64px;align-items:start}
+.twocol>*{min-width:0}
+.callout{border-left:2px solid var(--accent);padding:4px 0 4px 18px;margin-top:26px}
+.callout h4{font-size:17px;font-weight:480}
+.callout p{font-size:15px;color:var(--dim);margin-top:6px}
+.callout p b{color:var(--ink);font-weight:480}
+/* the funnel */
+.funnel{border-top:2px solid var(--ink)}
+.frow{display:grid;grid-template-columns:250px 1fr;gap:32px;padding:22px 0;border-top:1px solid var(--faint);align-items:start}
+.frow:first-child{border-top:0}
+.frow .fn b{display:block;font-size:54px;font-weight:400;line-height:1;letter-spacing:-.015em;
+  font-variant-numeric:tabular-nums;color:var(--ink)}
+.frow.kept .fn b{color:var(--accent)}
+.frow .fn span{display:block;margin-top:10px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);line-height:1.5}
+.fbar{height:22px;width:0;background:var(--ink);opacity:.9;transform-origin:left center}
+.frow.kept .fbar{background:var(--accent);opacity:1}
+.frow.link .fbar{background:var(--gold);opacity:1}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.fbar.an-grow{animation:grow .8s ease-out both}
+.frow .ft{font-size:15px;color:var(--dim);margin-top:12px;max-width:62ch}
+.frow .ft b{color:var(--ink);font-weight:480}
+.frow .drop{font-size:13.5px;font-style:italic;color:var(--dim);margin-top:6px}
+.frow .drop::before{content:'✕';color:var(--bad);font-style:normal;font-size:12px;margin-right:9px}
+/* figure grids */
+.linkfigs{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--faint);
+  border:1px solid var(--faint);margin-top:26px}
+.cov2{background:var(--bg);padding:18px 20px}
+.cov2 b{display:block;font-size:26px;font-weight:420;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.cov2 span{font-size:12.5px;color:var(--dim);display:block;margin-top:4px;line-height:1.45}
+.cov2 span b{display:inline;font-size:12.5px;color:var(--ink);font-weight:480}
+/* why the gate */
+.whygate{margin-top:30px;border-top:2px solid var(--ink)}
+.whygate .step{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:20px 0;border-top:1px solid var(--faint)}
+.whygate .step:first-child{border-top:0}
+.whygate .step .sn{font-size:15px;color:var(--gold);letter-spacing:.1em;font-weight:560;padding-top:3px}
+.whygate .step h4{font-size:19px;font-weight:480}
+.whygate .step p{font-size:15px;color:var(--dim);margin-top:6px}
+.whygate .step p b{color:var(--ink);font-weight:480}
+/* sources */
+.mixbar{display:flex;height:34px;gap:2px}
+.mixbar span{display:block;min-width:2px}
+.mixbar .eater{background:var(--gold)}
+.mixbar .sfgate{background:var(--src-sfgate)}
+.mixbar .chron{background:var(--src-chron)}
+.mixbar .other{background:var(--dim)}
+.mixleg{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:20px;list-style:none}
+.mixleg li{padding:0 20px 0 0}
+.mixleg .sw{display:inline-block;width:10px;height:10px;margin-right:9px}
+.mixleg .nm{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.mixleg b{display:block;font-size:34px;font-weight:420;line-height:1.15;margin-top:6px;
+  font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.mixleg small{display:block;font-size:13px;font-style:italic;color:var(--dim);margin-top:2px}
+/* coverage */
+.covrow{padding:16px 0 18px;border-top:1px solid var(--faint)}
+.covrow:first-child{border-top:0;padding-top:4px}
+.covtop{display:flex;align-items:baseline;justify-content:space-between;gap:18px}
+.covtop .cl{font-size:16.5px;font-weight:480}
+.covtop .cl .tag{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;margin-left:12px;font-weight:400}
+.tag.thin{color:var(--bad)}
+.tag.solid{color:var(--ok)}
+.tag.part{color:var(--gold)}
+.covtop .cv{font-size:26px;font-weight:420;font-variant-numeric:tabular-nums;letter-spacing:-.01em;
+  white-space:nowrap;line-height:1}
+.covtop .cv small{font-size:14px;color:var(--dim);font-weight:350;margin:0 5px}
+.covtop .cv .of{color:var(--dim);font-size:17px}
+.track{position:relative;height:12px;margin-top:12px;background:rgba(239,230,211,.07);
+  box-shadow:inset 0 0 0 1px var(--faint)}
+.track i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--ink);display:block}
+.track i.acc{background:var(--accent)}
+.covnote{font-size:13.5px;font-style:italic;color:var(--dim);margin-top:8px}
+/* the nine gaps */
+.gaps{list-style:none;margin-top:26px;border-top:2px solid var(--ink)}
+.gaps li{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:18px 0;border-top:1px solid var(--faint)}
+.gaps li:first-child{border-top:0}
+.gaps .gn{font-size:15px;color:var(--gold);letter-spacing:.1em;font-weight:560;padding-top:2px}
+.gaps h4{font-size:17px;font-weight:480}
+.gaps p{font-size:15px;color:var(--dim);margin-top:6px;max-width:70ch}
+.gaps p b{color:var(--ink);font-weight:480;font-variant-numeric:tabular-nums}
+/* booking */
+.bigfig{font-size:clamp(44px,8vw,92px);font-weight:380;line-height:.95;letter-spacing:-.02em;
+  color:var(--accent);font-variant-numeric:tabular-nums}
+.bigsub{font-size:17px;color:var(--ink);margin-top:10px;max-width:26em}
+.plat{margin-top:22px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.plat .micro{margin-right:6px}
+.plat span.p{font-size:15.5px;font-weight:480}
+.plat span.p+span.p::before{content:'·';color:var(--dim);margin-right:10px}
+.checks{margin-top:10px;font-size:14.5px;list-style:none}
+.checks li{position:relative;padding-left:22px;line-height:1.5;margin-top:6px;color:var(--dim)}
+.checks li::before{content:'✓';position:absolute;left:0;color:var(--ok)}
+.colhead{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
+  padding-bottom:8px;border-bottom:1px solid var(--faint);margin-bottom:4px}
+/* the next market */
+.baystat{display:flex;align-items:baseline;gap:16px;margin-top:6px;flex-wrap:wrap}
+.baystat b{font-size:clamp(30px,3.6vw,46px);font-weight:420;color:var(--accent);
+  font-variant-numeric:tabular-nums;letter-spacing:-.01em;line-height:1}
+.baystat span{font-size:14.5px;color:var(--dim);max-width:44ch}
+.anchors{list-style:none;margin-top:18px;border-top:1px solid var(--faint)}
+.anchors li{padding:14px 0;border-bottom:1px solid var(--faint);font-size:15px;color:var(--dim)}
+.anchors li:last-child{border-bottom:0}
+.anchors b{color:var(--ink);font-weight:480;font-size:16.5px}
+.anchors .town{color:var(--gold);margin-left:10px;font-size:13.5px}
+.anchors p{margin:4px 0 0;color:var(--dim);font-size:14px}
+.anchors .n{color:var(--ink);font-weight:420}
+.towns{list-style:none;margin-top:14px}
+.towns li{display:grid;grid-template-columns:1fr 150px 44px;gap:12px;align-items:center;
+  padding:8px 0;border-top:1px solid var(--faint);font-size:15px}
+.towns li:first-child{border-top:0}
+.towns .mb{height:3px;background:var(--accent)}
+.towns b{text-align:right;font-weight:420;font-variant-numeric:tabular-nums;color:var(--ink)}
+.needs{list-style:none;margin-top:4px}
+.needs li{padding:16px 0;border-top:1px solid var(--faint)}
+.needs li:first-child{border-top:0;padding-top:4px}
+.needs h4{font-size:17px;font-weight:480}
+.needs p{font-size:14.5px;color:var(--dim);margin-top:6px;line-height:1.6}
+.ct{display:inline-block;font-size:10.5px;font-weight:560;letter-spacing:.08em;text-transform:uppercase;
+  padding:1px 8px 2px;border:1px solid currentColor;border-radius:99px;margin-right:10px;white-space:nowrap}
+.ct.local{color:var(--gold)}
+.ct.same{color:var(--ok)}
+/* contact */
+.ncontact{margin-top:clamp(48px,7vw,88px);border-top:1px solid var(--faint);
+  padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(56px,9vw,104px)}
+.ncontact h2{font-size:clamp(34px,5vw,62px);font-weight:380;line-height:1.05;letter-spacing:-.012em;max-width:15em}
+.ncontact h2 em{color:var(--accent);font-style:italic;font-weight:500}
+.ncontact .sub{color:var(--dim);margin-top:20px;font-size:17px;max-width:54ch}
+.cta{font:500 13px/1 'Fraunces',Georgia,serif;letter-spacing:.2em;text-transform:uppercase;
+  padding:15px 30px;border-radius:999px;background:var(--gold);color:var(--bg);border:1px solid var(--gold);
+  cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:44px;white-space:nowrap;text-decoration:none}
+.cta:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.cta svg{width:13px;height:13px}
+.maillink{font-size:17px;color:var(--dim)}
+.herocta{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:38px}
+.contactalso{margin-top:30px;display:flex;gap:26px;flex-wrap:wrap}
+.ctasecondary{font-size:13.5px;color:var(--dim)}
+/* phone */
+@media (max-width:899px){
+  .nherogrid{grid-template-columns:1fr;gap:26px}
+  .nhero .lede{margin-top:18px}
+  .nhero .kicker{margin-bottom:16px;letter-spacing:.24em}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat{padding:20px 16px 16px}
+  .rsec{grid-template-columns:1fr;gap:16px;margin-top:52px;padding-top:22px}
+  .rail{display:flex;align-items:baseline;gap:14px}
+  .rail .t{margin-top:0}
+  .figlabel{margin:28px 0 16px;flex-direction:column;gap:4px}
+  .twocol{grid-template-columns:1fr;gap:32px}
+  .frow{grid-template-columns:1fr;gap:12px;padding:20px 0}
+  .frow .fn b{font-size:44px}
+  .linkfigs{grid-template-columns:1fr 1fr}
+  .mixleg{grid-template-columns:1fr 1fr;gap:20px 0}
+  .mixleg b{font-size:28px}
+  .covtop{flex-direction:column;gap:6px}
+  .towns li{grid-template-columns:1fr 96px 40px}
+  .whygate .step{grid-template-columns:34px 1fr;gap:10px}
+  .gaps li{grid-template-columns:26px 1fr;gap:10px}
+  .needs .ct{display:inline-block;margin-bottom:8px}
+  .anchors .town{display:block;margin:2px 0 0}
+  .maillink,.contactalso a{display:inline-flex;min-height:44px;align-items:center}
+  .contactalso{gap:4px 24px;margin-top:18px}
+}
+</style>
+</head>
+<body>
+<!-- bf:header -->
+<a class="bf-skip" href="#main">Skip to content</a>
+<header class="bf-top">
+  <a class="wordmark" href="/" aria-label="Bone Fides, home">Bone <em>Fides</em></a>
+  <button type="button" class="bf-menu" hidden aria-expanded="false" aria-controls="bf-nav">Menu</button>
+  <nav class="bf-nav" id="bf-nav" aria-label="Site">
+    <a href="/explorer">Explore</a>
+    <a href="/tree">Trees</a>
+    <a href="/connect">Connect</a>
+    <a href="/ledger">Ledger</a>
+    <a href="/method">Method</a>
+    <a href="/numbers" aria-current="page">Numbers</a>
+  </nav>
+</header>
+<!-- /bf:header -->
+
+<main id="main" aria-busy="true">
+  <div class="wrap nhero">
+    <div class="nherogrid">
+      <div>
+        <p class="kicker">By the numbers · San Francisco</p>
+        <h1><em data-fig="live.edges">—</em> moves on record. <em data-fig="graph.gate_passed">—</em> pass the gate.</h1>
+        <p class="lede">Bone Fides is a graph of who cooked where in San Francisco, built from public food
+           journalism. <b>It shows a move only when the quoted sentence itself states it.</b> This page reports
+           what is on record, what passes that gate, and what is still missing.</p>
+      </div>
+      <div class="livecard">
+        <span class="micro"><i aria-hidden="true"></i>Live figures</span>
+        <p>Every figure on this page is <b>read from the record when the page loads</b>, and each can be
+           checked on the site. Nothing is projected or estimated.</p>
+        <p id="live-note">Reading the record…</p>
+        <p><button type="button" class="cta" id="retry" hidden>Try again</button></p>
+        <p><a href="/method">How each figure is counted →</a></p>
+      </div>
+    </div>
+    <div class="stats" aria-label="The record in figures">
+      <div class="stat"><b data-fig="live.edges">—</b><span>Moves on record</span><small>extracted, each quote found word for word in its article</small></div>
+      <div class="stat"><b data-fig="graph.gate_passed">—</b><span>Displayed</span><small>pass the citation gate: the quote states a career move</small></div>
+      <div class="stat"><b data-fig="graph.hops">—</b><span>Between two named kitchens</span><small>the moves that draw every tree, every line and every rank</small></div>
+      <div class="stat"><b data-fig="live.sources">—</b><span>Source articles</span><small>each one linked from the moves it supports</small></div>
+    </div>
+    <div class="linkfigs" aria-label="People and kitchens on record">
+      <div class="cov2"><b data-fig="live.people">—</b><span>people named on record</span></div>
+      <div class="cov2"><b data-fig="graph.people">—</b><span>named people after disambiguation; same-name people are flagged, not merged</span></div>
+      <div class="cov2"><b data-fig="graph.homonym_flags">—</b><span>names flagged “possibly two people”</span></div>
+      <div class="cov2"><b data-fig="live.venues">—</b><span>kitchen names on record: distinct names, not a count of restaurants</span></div>
+    </div>
+  </div>
+
+  <section class="wrap" id="gate">
+    <div class="rsec">
+      <div class="rail"><span class="t">The gate</span></div>
+      <div>
+        <h2 class="shead">The gate decides <em>what the site shows</em>.</h2>
+        <p class="sbody">Each step below holds back moves and names the evidence does not fully support.
+           <b>Every displayed move links to the article that reported it and carries the quoted evidence</b>,
+           so the smaller number is the one a reader can check on the site today.</p>
+        <p class="figlabel"><span class="f">Figure</span><span class="ft">From article to graph</span></p>
+        <div class="funnel">
+          <div class="frow">
+            <div class="fn"><b data-fig="live.edges">—</b><span>Moves on record</span></div>
+            <div>
+              <div class="fbar" id="fbar-1"></div>
+              <p class="ft">Extracted from <b data-fig="live.sources">—</b> articles of public food journalism.
+                 Each has a person, a kitchen, a role and a quoted sentence, and <b>the quote was found
+                 word for word in its article</b>.</p>
+            </div>
+          </div>
+          <div class="frow kept">
+            <div class="fn"><b data-fig="graph.gate_passed">—</b><span>Displayed after the citation gate</span></div>
+            <div>
+              <div class="fbar" id="fbar-2"></div>
+              <p class="ft"><b>The quote itself must state a career move.</b> Only these moves appear
+                 anywhere on the site.</p>
+              <p class="drop">Held back: guest shifts, pop-ups, supplier credits, and quotes that set a
+                 name beside a kitchen without saying the person worked there.</p>
+            </div>
+          </div>
+          <div class="frow link">
+            <div class="fn"><b data-fig="graph.hops">—</b><span>Between two named kitchens</span></div>
+            <div>
+              <div class="fbar" id="fbar-3"></div>
+              <p class="ft">Displayed moves that state both the kitchen left and the kitchen joined.
+                 <b>These draw every tree, every line and every rank.</b></p>
+              <p class="drop">The rest state one kitchen only. They appear on a dossier and draw no line.</p>
+            </div>
+          </div>
+          <div class="frow link">
+            <div class="fn"><b data-fig="graph.kitchens_linked">—</b><span>Kitchens linked</span></div>
+            <div>
+              <div class="fbar" id="fbar-4"></div>
+              <p class="ft">Distinct kitchen names joined by at least one such move, of the
+                 <b data-fig="live.venues">—</b> kitchen names on record.</p>
+            </div>
+          </div>
+          <div class="frow link">
+            <div class="fn"><b data-fig="graph.largest_set">—</b><span>Largest connected set</span></div>
+            <div>
+              <div class="fbar" id="fbar-5"></div>
+              <p class="ft">The largest set of kitchens in which any two can be joined by a chain of cited
+                 moves. The rest sit in smaller sets.</p>
+            </div>
+          </div>
+        </div>
+        <p class="cap figcap">The bars for moves share the moves on record; the bars for kitchens share the
+           kitchen names on record.</p>
+        <p class="figlabel"><span class="f">Figure</span><span class="ft">The measured precision</span></p>
+        <div class="linkfigs" aria-label="The measured precision of the gate">
+          <div class="cov2"><b data-fig="gate.precision" data-fmt="pct">—</b><span>true in a hand-labelled sample of the newly displayed moves</span></div>
+          <div class="cov2"><b data-fig="gate.precision_low" data-fmt="pct">—</b><span>the lower bound of the same sample</span></div>
+          <div class="cov2"><b data-fig="gate.sample_n">—</b><span>sampled moves, drawn by a seeded hash</span></div>
+          <div class="cov2"><b data-fig="x.basePct" data-fmt="pct">—</b><span>true before the change: <b data-fig="gate.baseline_true">—</b> of <b data-fig="gate.baseline_n">—</b> sampled moves the old gate displayed</span></div>
+        </div>
+        <p class="cap figcap">Measured <span data-fig="gate.measured_at" data-fmt="raw">—</span>. Two labellers
+           read each sampled quotation; a row counts as true only when both did. The sample covers only the
+           moves the wider gate newly displays.</p>
+        <div class="whygate">
+          <div class="step"><span class="sn">i</span><div>
+            <h4>The bigger number would be easy.</h4>
+            <p>Showing all <b data-fig="graph.source_moves">—</b> moves would make every figure on this page
+               larger. Some of those quotes are real and still do not say what a line on a tree would claim.
+               <b>The gate keeps the site to what a sentence in print states.</b></p></div></div>
+          <div class="step"><span class="sn">ii</span><div>
+            <h4>It can be audited by a stranger.</h4>
+            <p>Every displayed move is one click from its sentence and its article. A buyer does not have to
+               trust the graph. They can read it.</p></div></div>
+          <div class="step"><span class="sn">iii</span><div>
+            <h4>The work is in the refusals, and it compounds.</h4>
+            <p>A list of chef names is easy to scrape. A graph that holds back what its sources do not state,
+               merges a kitchen’s aliases and flags two people who share a name is built move by move. New
+               articles attach to people and kitchens already there.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="sources">
+    <div class="rsec">
+      <div class="rail"><span class="t">Sources</span></div>
+      <div>
+        <h2 class="shead">Two outlets carry <em>almost all</em> of the record.</h2>
+        <p class="sbody">Moves on record, counted by the outlet of the article that cites them. The four
+           figures sum to the moves on record.</p>
+        <p class="figlabel"><span class="f">Figure</span><span class="ft">Moves on record by outlet</span></p>
+        <div id="mixwrap">
+          <div class="mixbar" id="mixbar"></div>
+          <ul class="mixleg">
+            <li><span class="nm"><span class="sw" style="background:var(--gold)"></span>Eater SF</span><b data-fig="live.tiers.eater">—</b><small>the restaurant wire</small></li>
+            <li><span class="nm"><span class="sw" style="background:var(--src-sfgate)"></span>SFGATE</span><b data-fig="live.tiers.sfgate">—</b><small>food and culture coverage</small></li>
+            <li><span class="nm"><span class="sw" style="background:var(--src-chron)"></span>SF Chronicle</span><b data-fig="live.tiers.sfchronicle">—</b><small>thin in the record so far</small></li>
+            <li><span class="nm"><span class="sw" style="background:var(--dim)"></span>Other outlets</span><b data-fig="live.tiers.other">—</b><small>independent writers and chef-profile sites</small></li>
+          </ul>
+        </div>
+        <p class="cap figcap" id="sources-note" hidden></p>
+        <p class="cap figcap">The Chronicle and the other outlets are the two hairlines at the right edge of
+           the bar. That concentration is a known limit of the record, stated here rather than left for a
+           reader to find.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="coverage">
+    <div class="rsec">
+      <div class="rail"><span class="t">Coverage</span></div>
+      <div>
+        <h2 class="shead">What the record holds, and <em>what it is missing</em>.</h2>
+        <p class="sbody">Coverage is uneven, and a reader should know where. These are measured rates, not
+           targets.</p>
+        <p class="figlabel"><span class="f">Figure</span><span class="ft">Coverage of the record, measured</span></p>
+        <div class="cov">
+          <div class="covrow"><div class="covtop">
+            <span class="cl">Moves on record with a date<span class="tag" id="tag-1"></span></span>
+            <span class="cv"><b data-fig="live.coverage.date">—</b><small>of</small><span class="of"><b data-fig="live.edges">—</b></span></span>
+          </div><div class="track"><i id="tb-1" class="acc"></i></div>
+          <p class="covnote">A move gets a date only when the article states one.</p></div>
+          <div class="covrow"><div class="covtop">
+            <span class="cl">Moves on record with a usable year<span class="tag" id="tag-2"></span></span>
+            <span class="cv"><b data-fig="live.coverage.era_bucket">—</b><small>of</small><span class="of"><b data-fig="live.edges">—</b></span></span>
+          </div><div class="track"><i id="tb-2" class="acc"></i></div>
+          <p class="covnote">Era buckets fold a vague date into a usable year.</p></div>
+          <div class="covrow"><div class="covtop">
+            <span class="cl">Moves on record with a neighbourhood<span class="tag" id="tag-3"></span></span>
+            <span class="cv"><b data-fig="live.coverage.venue_hoods">—</b><small>of</small><span class="of"><b data-fig="live.edges">—</b></span></span>
+          </div><div class="track"><i id="tb-3" class="acc"></i></div>
+          <p class="covnote">From the city permit file, matched to the kitchen’s name.</p></div>
+          <div class="covrow"><div class="covtop">
+            <span class="cl">Moves on record with a typed action<span class="tag" id="tag-4"></span></span>
+            <span class="cv"><b data-fig="live.coverage.action">—</b><small>of</small><span class="of"><b data-fig="live.edges">—</b></span></span>
+          </div><div class="track"><i id="tb-4" class="acc"></i></div>
+          <p class="covnote">Joined, left, promoted or opened — typed where the quote states it.</p></div>
+          <div class="covrow"><div class="covtop">
+            <span class="cl">Moves on record with a named mentor<span class="tag" id="tag-5"></span></span>
+            <span class="cv"><b data-fig="live.coverage.mentor">—</b><small>of</small><span class="of"><b data-fig="live.edges">—</b></span></span>
+          </div><div class="track"><i id="tb-5" class="acc"></i></div>
+          <p class="covnote">Counted only where an article names the mentor.</p></div>
+          <div class="covrow"><div class="covtop">
+            <span class="cl">Displayed moves that carry a year<span class="tag" id="tag-6"></span></span>
+            <span class="cv"><b data-fig="graph.moves_with_year">—</b><small>of</small><span class="of"><b data-fig="graph.gate_passed">—</b></span></span>
+          </div><div class="track"><i id="tb-6" class="acc"></i></div>
+          <p class="covnote">Timelines and era filters see only these.</p></div>
+        </div>
+        <p class="figlabel"><span class="f">Figure</span><span class="ft">The starred roster</span></p>
+        <div class="linkfigs" aria-label="The starred roster">
+          <div class="cov2"><b data-fig="graph.starred.total">—</b><span>kitchens on the starred roster, from <b data-fig="graph.starred.source" data-fmt="raw">—</b></span></div>
+          <div class="cov2"><b data-fig="graph.starred.with_move">—</b><span>listed with a displayed move</span></div>
+          <div class="cov2"><b data-fig="graph.starred.linked">—</b><span>linked to another kitchen by one</span></div>
+          <div class="cov2"><b data-fig="starred-no-move">—</b><span>with no displayed move yet: <b data-starred-missing>—</b></span></div>
+        </div>
+        <p class="figlabel"><span class="f">Figure</span><span class="ft">The nine gaps, each with its figure</span></p>
+        <ol class="gaps">
+          <li><span class="gn"></span><div>
+            <h4>A large share of the record is not displayed.</h4>
+            <p>The quote does not state the move: the gate holds back <b data-fig="graph.dropped.gate">—</b>
+               of <b data-fig="graph.source_moves">—</b> moves on record.</p></div></li>
+          <li><span class="gn"></span><div>
+            <h4>The precision is a sample measurement.</h4>
+            <p><b data-fig="gate.precision" data-fmt="pct">—</b> of a hand-labelled sample of
+               <b data-fig="gate.sample_n">—</b> newly displayed moves was true, lower bound
+               <b data-fig="gate.precision_low" data-fmt="pct">—</b>, measured
+               <span data-fig="gate.measured_at" data-fmt="raw">—</span>. Before the change,
+               <b data-fig="gate.baseline_true">—</b> of <b data-fig="gate.baseline_n">—</b> sampled moves
+               were true.</p></div></li>
+          <li><span class="gn"></span><div>
+            <h4>Dates are thin.</h4>
+            <p><b data-fig="x.datePct" data-fmt="pct">—</b> of moves on record carry a date,
+               <b data-fig="x.eraPct" data-fmt="pct">—</b> a usable year. The site makes no timeline claim.</p></div></li>
+          <li><span class="gn"></span><div>
+            <h4>Two outlets dominate.</h4>
+            <p>Eater SF and SFGATE supply <b data-fig="x.duoPct" data-fmt="pct">—</b> of the moves on record
+               between them.</p></div></li>
+          <li><span class="gn"></span><div>
+            <h4>Some starred kitchens have no displayed move.</h4>
+            <p><b data-fig="graph.starred.with_move">—</b> of <b data-fig="graph.starred.total">—</b>
+               starred kitchens are linked in the graph. Not yet: <b data-starred-missing>—</b>.</p></div></li>
+          <li><span class="gn"></span><div>
+            <h4>About half the linked kitchens sit outside the main set.</h4>
+            <p><b data-fig="graph.largest_set">—</b> of <b data-fig="graph.kitchens_linked">—</b> linked
+               kitchens are in the largest connected set; the rest sit in smaller sets.</p></div></li>
+          <li><span class="gn"></span><div>
+            <h4>No article publication date is on record.</h4>
+            <p><b data-fig="graph.published_at">—</b> records carry one, so this page shows no growth
+               chart.</p></div></li>
+          <li><span class="gn"></span><div>
+            <h4>Booking covers a small share of the map.</h4>
+            <p><b data-fig="booking.map_pins">—</b> of <b data-fig="map.pins">—</b> places on the explorer
+               map carry a verified booking link.</p></div></li>
+          <li><span class="gn"></span><div>
+            <h4>No kitchen has a location, and the star list covers one city.</h4>
+            <p>The permit file places <b data-fig="graph.bay_area.kitchens_placed_sf">—</b> of the
+               <b data-fig="graph.kitchens_linked">—</b> linked kitchens in San Francisco, and the starred
+               roster covers San Francisco only.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="booking">
+    <div class="rsec">
+      <div class="rail"><span class="t">Booking</span></div>
+      <div>
+        <h2 class="shead">From lineage to a table, <em>only where verified</em>.</h2>
+        <p class="sbody">A booking button appears on a kitchen only when its page on Resy, OpenTable or Tock
+           has been checked against that exact restaurant.</p>
+        <p class="figlabel"><span class="f">Figure</span><span class="ft">Booking coverage</span></p>
+        <div class="twocol">
+          <div>
+            <p class="bigfig" data-fig="booking.map_pins">—</p>
+            <p class="bigsub">places carry a verified booking link.</p>
+            <div class="plat"><span class="micro">Platforms</span><span class="p">Resy</span><span class="p">OpenTable</span><span class="p">Tock</span></div>
+            <div class="linkfigs" aria-label="Booking figures">
+              <div class="cov2"><b data-fig="booking.dossier_names">—</b><span>kitchen names checked against a booking page</span></div>
+              <div class="cov2"><b data-fig="booking.graph_kitchens">—</b><span>kitchens in the graph with a verified link</span></div>
+              <div class="cov2"><b data-fig="map.pins">—</b><span>places on the explorer map, for scale</span></div>
+              <div class="cov2"><b data-fig="x.bookShare" data-fmt="pct">—</b><span>of the map carries a verified link</span></div>
+            </div>
+          </div>
+          <div>
+            <p class="colhead">A link is kept only when</p>
+            <ul class="checks">
+              <li>the booking page’s address names this restaurant, on a word boundary;</li>
+              <li>no leftover word points to a second name or another branch;</li>
+              <li>the page names San Francisco, or names no other city;</li>
+              <li>the dossier’s name is the exact name the page was verified for.</li>
+            </ul>
+            <p class="covnote">A same-named restaurant in another city fails the third check. No match, no
+               button.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="bay-area">
+    <div class="rsec">
+      <div class="rail"><span class="t">The next market</span></div>
+      <div>
+        <h2 class="shead">The record already reaches <em>the wider Bay Area</em>.</h2>
+        <p class="sbody">San Francisco’s reporting follows its cooks there. The anchors below are already in
+           the graph, each traceable to quotations that name its town.</p>
+        <p class="figlabel"><span class="f">Figure</span><span class="ft">What the record already reaches</span></p>
+        <div class="baystat">
+          <b data-fig="graph.bay_area.moves">—</b>
+          <span>displayed moves whose quotation names a Bay Area town outside San Francisco.</span>
+        </div>
+        <ul class="anchors" id="anchors" aria-label="Bay Area anchor kitchens in the graph"></ul>
+        <p class="colhead" style="margin-top:26px">Towns named in quotation, moves on record</p>
+        <ol class="towns" id="towns"></ol>
+        <div class="callout">
+          <h4>What this page does not count.</h4>
+          <p>The record holds no location for a kitchen. The city permit file places
+             <b data-fig="graph.bay_area.kitchens_placed_sf">—</b> of the <b data-fig="graph.kitchens_linked">—</b>
+             linked kitchens in San Francisco; the rest are closed San Francisco kitchens, Bay Area kitchens
+             and kitchens elsewhere, and the record cannot split them. No count of kitchens outside San
+             Francisco is offered.</p>
+        </div>
+        <p class="figlabel"><span class="f">Figure</span><span class="ft">What a new market needs</span></p>
+        <ol class="needs">
+          <li><h4>A source list</h4>
+            <p><span class="ct local">per market</span>Reporting from the rest of the Bay Area, planned
+               outlet by outlet, as today’s reading list is.</p></li>
+          <li><h4>A permit file for each city</h4>
+            <p><span class="ct local">per market</span>The city file that places each kitchen in a
+               neighbourhood, as San Francisco’s does today.</p></li>
+          <li><h4>A starred roster</h4>
+            <p><span class="ct local">per market</span>The guide’s list for the wider area, matched to
+               kitchen names, as the San Francisco list is.</p></li>
+        </ol>
+        <p class="cap figcap"><span class="ct same">carries over</span>The code that reads the articles,
+           checks each quote verbatim and applies the citation gate carries over unchanged. No date is
+           given for the next market, because none has been measured.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="ncontact" id="contact">
+      <p class="kicker">Contact</p>
+      <h2>Ask for the data, or <em>check ours</em>.</h2>
+      <p class="sub">Investors, press and restaurant groups: write for a walkthrough of the graph. Every
+         row comes with its sentence and its source.</p>
+      <div class="herocta">
+        <a class="cta" href="mailto:patrick@boxfordpartners.com">Write to us <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8 3.5 12.5 8 8 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <span class="maillink">patrick@boxfordpartners.com</span>
+      </div>
+      <p class="contactalso"><a class="ctasecondary" href="/explorer">Open the explorer →</a>
+        <a class="ctasecondary" href="/method">Read the method →</a></p>
+    </div>
+  </section>
+</main>
+
+<script src="/lineage.js"></script>
+<script>
+(function () {
+  'use strict';
+  var L = window.Lineage;
+  var $ = function (id) { return document.getElementById(id); };
+  var main = $('main');
+  var req = 0;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // the nine gaps are numbered by list position, not by a typed figure
+  document.querySelectorAll('.gaps .gn').forEach(function (el, i) {
+    el.textContent = i + 1;
+  });
+
+  function get(d, path) {
+    return path.split('.').reduce(function (o, k) {
+      return o == null ? undefined : o[k];
+    }, d);
+  }
+
+  // Every figure on the page is a data-fig slot. Until the payload arrives
+  // the slot shows an em dash; if a value is missing (the index is down, the
+  // stamp is absent) it keeps the em dash rather than a stored figure.
+  function fillSlots(d) {
+    document.querySelectorAll('[data-fig]').forEach(function (el) {
+      var v = get(d, el.getAttribute('data-fig'));
+      if (v === undefined || v === null) return;
+      var f = el.getAttribute('data-fmt');
+      if (f === 'pct') el.textContent = (v * 100).toFixed(1) + '%';
+      else if (f === 'raw') el.textContent = String(v);
+      else el.textContent = L.fmt(v);
+    });
+  }
+
+  function funnelBars(d) {
+    var live = d.live, graph = d.graph || {};
+    var rows = [
+      ['fbar-1', live ? live.edges : null, live ? live.edges : null, 'moves on record'],
+      ['fbar-2', graph.gate_passed, live ? live.edges : null, 'moves on record'],
+      ['fbar-3', graph.hops, live ? live.edges : null, 'moves on record'],
+      ['fbar-4', graph.kitchens_linked, live ? live.venues : null, 'kitchen names on record'],
+      ['fbar-5', graph.largest_set, live ? live.venues : null, 'kitchen names on record']
+    ];
+    rows.forEach(function (r) {
+      var el = $(r[0]);
+      if (!el || typeof r[1] !== 'number' || typeof r[2] !== 'number' || !(r[2] > 0)) return;
+      el.style.width = Math.max(0.5, r[1] / r[2] * 100) + '%';
+      el.setAttribute('role', 'img');
+      el.setAttribute('aria-label', L.fmt(r[1]) + ' of ' + L.fmt(r[2]) + ' ' + r[3]);
+      if (!reduce) el.classList.add('an-grow');
+    });
+  }
+
+  // coverage rows: a tag (thin / partial / solid) and a share bar, both
+  // computed from the payload so they cannot go stale
+  var COV = [
+    ['tag-1', 'tb-1', 'live.coverage.date', 'live.edges'],
+    ['tag-2', 'tb-2', 'live.coverage.era_bucket', 'live.edges'],
+    ['tag-3', 'tb-3', 'live.coverage.venue_hoods', 'live.edges'],
+    ['tag-4', 'tb-4', 'live.coverage.action', 'live.edges'],
+    ['tag-5', 'tb-5', 'live.coverage.mentor', 'live.edges'],
+    ['tag-6', 'tb-6', 'graph.moves_with_year', 'graph.gate_passed']
+  ];
+  function coverageRows(d) {
+    COV.forEach(function (r) {
+      var tagEl = $(r[0]), barEl = $(r[1]);
+      var num = get(d, r[2]), den = get(d, r[3]);
+      if (typeof num !== 'number' || typeof den !== 'number' || !(den > 0)) return;
+      var share = num / den;
+      if (tagEl) {
+        if (share >= .75) { tagEl.textContent = 'solid'; tagEl.className = 'tag solid'; }
+        else if (share >= .25) { tagEl.textContent = 'partial'; tagEl.className = 'tag part'; }
+        else { tagEl.textContent = 'thin'; tagEl.className = 'tag thin'; }
+      }
+      if (barEl) {
+        barEl.style.width = (share * 100) + '%';
+        var track = barEl.parentElement;
+        track.setAttribute('role', 'img');
+        track.setAttribute('aria-label', L.fmt(num) + ' of ' + L.fmt(den));
+      }
+    });
+  }
+
+  function outletMix(d) {
+    var wrap = $('mixwrap'), bar = $('mixbar');
+    if (!wrap || !bar) return;
+    var t = d.live && d.live.tiers;
+    if (!t) {
+      wrap.hidden = true;
+      var n = $('sources-note');
+      if (n) { n.hidden = false; n.textContent = 'The outlet mix is measured live from the index; it is not available right now.'; }
+      return;
+    }
+    bar.innerHTML = '';
+    var parts = [];
+    [['eater', 'Eater SF'], ['sfgate', 'SFGATE'], ['sfchronicle', 'SF Chronicle'],
+     ['other', 'other outlets']].forEach(function (o) {
+      var c = t[o[0]] || 0;
+      if (!c) return;
+      var s = document.createElement('span');
+      s.className = o[0] === 'sfchronicle' ? 'chron' : o[0];
+      s.style.flex = c + ' 1 0';
+      bar.appendChild(s);
+      parts.push(o[1] + ' ' + L.fmt(c));
+    });
+    bar.setAttribute('role', 'img');
+    bar.setAttribute('aria-label', parts.join(', '));
+  }
+
+  function starredMissing(d) {
+    var st = d.graph && d.graph.starred;
+    var rows = st && st.missing_rows;
+    document.querySelectorAll('[data-starred-missing]').forEach(function (el) {
+      el.textContent = (rows && rows.length)
+        ? rows.map(function (r) { return r.name; }).join(' · ')
+        : 'none today';
+    });
+    var nomove = document.querySelector('[data-fig="starred-no-move"]');
+    if (nomove && st && typeof st.total === 'number' && typeof st.with_move === 'number') {
+      nomove.textContent = String(st.total - st.with_move);
+    }
+  }
+
+  function bayArea(d) {
+    var bay = d.graph && d.graph.bay_area;
+    var aEl = $('anchors'), tEl = $('towns');
+    if (aEl) {
+      aEl.innerHTML = '';
+      (bay && bay.anchors || []).forEach(function (an) {
+        if (!(an.quotes_naming_town >= 1)) return;  // a town with no quotation is not traceable
+        var li = document.createElement('li');
+        var b = document.createElement('b'); b.textContent = an.name;
+        var town = document.createElement('span'); town.className = 'town'; town.textContent = an.town;
+        var p = document.createElement('p');
+        var n1 = document.createElement('b'); n1.className = 'n'; n1.textContent = L.fmt(an.moves);
+        var n2 = document.createElement('b'); n2.className = 'n'; n2.textContent = L.fmt(an.quotes_naming_town);
+        p.appendChild(n1);
+        p.appendChild(document.createTextNode(' displayed moves in the graph, '));
+        p.appendChild(n2);
+        p.appendChild(document.createTextNode(' of them with a quotation that names the town.'));
+        li.appendChild(b); li.appendChild(town); li.appendChild(p);
+        aEl.appendChild(li);
+      });
+    }
+    if (tEl) {
+      tEl.innerHTML = '';
+      var towns = (bay && bay.towns || []).slice().sort(function (a, b) { return b[1] - a[1]; }).slice(0, 6);
+      var max = towns.length ? (towns[0][1] || 1) : 1;
+      towns.forEach(function (row) {
+        var li = document.createElement('li');
+        var nm = document.createElement('span'); nm.textContent = row[0];
+        var bar = document.createElement('span'); bar.className = 'mb';
+        bar.style.width = (row[1] / max * 100) + '%';
+        var n = document.createElement('b'); n.textContent = L.fmt(row[1]);
+        li.appendChild(nm); li.appendChild(bar); li.appendChild(n);
+        tEl.appendChild(li);
+      });
+    }
+  }
+
+  function setStatus(d) {
+    var note = $('live-note');
+    var live = d.live, graph = d.graph || {};
+    if (!live) {
+      note.textContent = 'The live figures are not available right now. The figures read from the committed graph file still show below.';
+    } else if (d.fresh === false && graph.built_at) {
+      note.textContent = 'The graph views were built on ' + graph.built_at + ' from ' +
+        L.fmt(graph.source_moves) + ' moves. The index now holds ' + L.fmt(live.edges) + '.';
+    } else if (graph.built_at) {
+      note.textContent = 'Figures read live from the index; the graph views were built on ' + graph.built_at + '.';
+    } else {
+      note.textContent = 'Figures read live from the index when the page loaded.';
+    }
+  }
+
+  function apply(d) {
+    var live = d.live, graph = d.graph, gate = d.gate, book = d.booking;
+    d.x = {};
+    if (live && typeof live.edges === 'number' && live.edges > 0) {
+      if (graph && typeof graph.gate_passed === 'number') {
+        d.x.held = Math.max(0, live.edges - graph.gate_passed);
+      }
+      d.x.datePct = live.coverage.date / live.edges;
+      d.x.eraPct = live.coverage.era_bucket / live.edges;
+      d.x.duoPct = (live.tiers.eater + live.tiers.sfgate) / live.edges;
+    }
+    if (gate && gate.baseline_n) d.x.basePct = gate.baseline_true / gate.baseline_n;
+    if (book && typeof book.map_pins === 'number' && d.map && d.map.pins) {
+      d.x.bookShare = book.map_pins / d.map.pins;
+    }
+    fillSlots(d);
+    funnelBars(d);
+    coverageRows(d);
+    outletMix(d);
+    starredMissing(d);
+    bayArea(d);
+    setStatus(d);
+    main.removeAttribute('aria-busy');
+  }
+
+  function fail() {
+    $('live-note').textContent = 'The figures are not available right now.';
+    $('retry').hidden = false;
+    main.removeAttribute('aria-busy');
+  }
+
+  function load() {
+    var n = ++req;   // a late response for an old request must not replace a newer one
+    $('retry').hidden = true;
+    main.setAttribute('aria-busy', 'true');
+    fetch('/api/numbers')
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.json();
+      })
+      .then(function (d) {
+        if (n !== req) return;
+        apply(d);
+      })
+      .catch(function () {
+        if (n !== req) return;
+        fail();
+      });
+  }
+
+  $('retry').addEventListener('click', load);
+  load();
+})();
+</script>
+<!-- bf:footer -->
+<footer class="bf-foot">
+  <div class="footrow">
+    <span><b>Bone Fides</b> · the kitchen lineage of San Francisco</span>
+    <span><a href="/explorer">Explore</a> · <a href="/tree">Trees</a> · <a href="/connect">Connect</a> · <a href="/ledger">Ledger</a> · <a href="/method">Method</a> · <a href="/numbers">Numbers</a></span>
+  </div>
+  <p class="footnote">Lineage is reconstructed from public reporting and can be incomplete or
+    contested. Every claim on this page links to the article behind it, so you can read the same
+    evidence we did. A line between two kitchens is a cited move by a named person, and nothing
+    more is claimed. Corrections and source tips welcome.</p>
+</footer>
+<!-- /bf:footer -->
+<!-- bf:chrome-js -->
+<script>
+(function () {
+  'use strict';
+  // Phone menu: fold the nav behind the Menu button. Without JavaScript the
+  // button stays hidden (the hidden attribute) and the links stay visible.
+  document.body.classList.add('bf-js');
+  var btn = document.querySelector('.bf-menu');
+  var nav = document.getElementById('bf-nav');
+  if (!btn || !nav) return;
+  btn.removeAttribute('hidden');
+  function setOpen(open) {
+    nav.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.textContent = open ? 'Close' : 'Menu';
+  }
+  btn.addEventListener('click', function () {
+    setOpen(!nav.classList.contains('open'));
+  });
+  btn.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') { setOpen(false); }
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && nav.classList.contains('open')) {
+      setOpen(false);
+      btn.focus();
+    }
+  });
+  nav.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { setOpen(false); });
+  });
+})();
+</script>
+<!-- /bf:chrome-js -->
+</body>
+</html>

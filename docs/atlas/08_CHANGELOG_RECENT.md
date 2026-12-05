@@ -8,6 +8,15 @@
 ## Changes by Category
 
 ### Other
+- The rail says it once, with air between the sections
+- A wide family is a long outline, not a chart
+- A record of rankings, and a report of the record, join the site
+- A dry run counts photos without asking anyone for a passport
+- The publisher's own lockstep test moves with its new signature
+- The publisher earns its own credentials instead of borrowing a dead token
+- A photograph rejoins the record only when the site is the venue it names
+- Two hundred and two recovered venue photographs rejoin the record
+- The map is a function of the commit, not of the machine that drew it
 - A changelog cannot contain the commit that carries it, so the drift gate checks the repo map only
 - Regenerate the atlas so the record matches the repo it describes
 - A malformed row drops out of the record instead of breaking the load
@@ -19,12 +28,3 @@
 - Tree view: graph file, /api/tree, and the rings page (#26)
 - Citation gate: widen the display gate with a labelled-sample proof (96.5%) (#25)
 - Bank the flagship plan and mockups (docs only) (#24)
-- Touch layout: clear the 'View as tree' rows and the Instagram badge (#23)
-- Explorer UX: lead with the dossier, book from it, keep to the palette (#22)
-- Booking cities: collapse whitespace before reading the city
-- Booking lookup: prefer SF URLs; save city checks per batch; fix docstring
-- Booking cities: check every city-less URL; South San Francisco is another city
-- Find more booking pages with Tavily; confirm city-less links by their page
-- Show verified Resy/OpenTable/Tock booking buttons on the map (onto main) (#20)
-- Clean up bone-fides: one shared API core, sorted repo, photos in Vercel Blob (#18)
-- A clause conjunction separates the verb from a later service line
