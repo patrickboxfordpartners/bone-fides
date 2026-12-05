@@ -319,14 +319,17 @@ def test_publisher_names_blobs_by_content_and_saves_atomically(monkeypatch, tmp_
                      ' "c": {"url": "venue-images/c.png"}, "d": {"url": null}}')
     uploads = []
 
-    def fake_upload(token, pathname, path):
+    def fake_upload(token, store_id, pathname, path):
         uploads.append(pathname)
         return "https://blob.example/" + pathname
 
+    def fake_resolve(urlopen=None):
+        return "vercel_blob_rw_test"
+
     monkeypatch.setattr(mod, "upload", fake_upload)
+    monkeypatch.setattr(mod, "resolve_token", fake_resolve)
     monkeypatch.setattr(mod, "CACHE", str(cache))
     monkeypatch.setattr(mod, "IMG_DIR", str(img))
-    monkeypatch.setenv("VENUE_IMAGES_READ_WRITE_TOKEN", "t")
     assert mod.main([]) == 0
     import hashlib
     import json
