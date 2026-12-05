@@ -52,13 +52,24 @@
     window.__bfMapResize = () => map.resize();
     window.__bfMapStop = () => map.stop();
 
+    // Pin clicks are a selection, not just a popup: each click claims the
+    // rail immediately, in click order, and a slower earlier click can
+    // neither open a stale popup over the newer selection nor start a
+    // newer search that replaces it (the explorer's own lastFetch guard
+    // settles races between the picks themselves).
+    let lastPinClick = 0;
     async function openPop(v) {
+      const mine = ++lastPinClick;
+      // select before waiting: the reader's latest click owns the rail and
+      // the URL the moment it happens
+      if (window.pick) window.pick(v.lineage_name || v.name);
       let hits = [];
       try {
         const r = await fetch('/api/search?q=' + encodeURIComponent(v.lineage_name || v.name));
         const d = await r.json();
         hits = d.lineage || [];
       } catch (e) { /* popup still opens */ }
+      if (mine !== lastPinClick) return;  // a newer click superseded this popup
       const el = document.createElement('div');
       el.className = 'mappop';
       const chefs = new Set(hits.map(h => h.person).filter(Boolean));
@@ -89,12 +100,15 @@
         res.textContent = 'Book on ' + label;
         links.appendChild(res);
       }
-      if (hits.length) {
+      // The trace control is offered for every restaurant, not only the
+      // lineaged ones: with no cited moves it opens the venue's own card
+      // (name, star, verified booking) instead.
+      {
         const tr = document.createElement('a');
         tr.href = '/explorer?q=' + encodeURIComponent(v.lineage_name || v.name);
         tr.className = 'trace';
-        tr.textContent = 'Trace lineage';
-        tr.onclick = ev => { ev.preventDefault(); window.pick(v.lineage_name || v.name); };
+        tr.textContent = hits.length ? 'Trace lineage' : 'Open its card';
+        tr.onclick = ev => { ev.preventDefault(); if (window.pick) window.pick(v.lineage_name || v.name); };
         links.appendChild(tr);
       }
       new mapboxgl.Popup({ offset: 14, maxWidth: '300px' })

@@ -1376,6 +1376,53 @@ def pedigree(edges):
     return {"score": min(100, score),
             "moves": len(edges), "sources": len(urls), "tiers": tiers}
 
+# ── a venue with no cited lineage still has a card ──
+def _physical_key(name):
+    """The formatting-only fold the profile matches on, plus the one
+    lineage-safe article rule: 'The Fly Trap' and 'Fly Trap' are one
+    room (the map pin's lineage_name drops the article the city file
+    keeps), so the article strips — but a city suffix stays ('A16' and
+    'A16 Oakland' remain two rooms; stripping the article never merges
+    them)."""
+    s = re.sub(r"^the\s+", "", (name or "").strip(), flags=re.I)
+    return _booking_key(s)
+
+
+def _venue_profile(q):
+    """The map's own knowledge of a venue, served without the index:
+    the bundled city/booking files know its name, its Michelin star and
+    its verified booking pages. Clicking a restaurant must never leave
+    the rail empty — no lineage means no cited moves to show, not no
+    restaurant.
+
+    Matched by the _physical_key fold — formatting plus the leading
+    article, deliberately NOT venue_key: the lineage alias table merges
+    branches into one kitchen ("A16 Oakland" -> A16), which is right
+    for lineage and wrong for a card that carries a reservation link —
+    the reader would be handed the San Francisco room's booking page
+    for an Oakland query. A branch the fold can't match gets no card,
+    the honest empty state.
+    """
+    try:
+        key = _physical_key(q)
+    except Exception:
+        return None
+    if not key:
+        return None
+    for v in venues_geo():
+        if _physical_key(v.get("name") or "") == key:
+            out = {"name": v.get("name") or q,
+                   "michelin": bool(v.get("michelin"))}
+            if v.get("website"):
+                out["website"] = v["website"]
+            # the same verified links the map pin shows, by the same
+            # exact-name rule — no match, no button
+            if v.get("booking"):
+                out["booking"] = v["booking"]
+            return out
+    return None
+
+
 # ── ES query layer ──
 def lineage(es, query, size=25, role=None, era=None, hood=None):
     """All edges matching a venue or person, split into inbound/outbound by the UI.
@@ -1768,29 +1815,49 @@ def _search(es, q1):
     hood = hood if hood in _HOOD_VOCAB else None
     if not q:
         return {"query": "", "resolved": False, "lineage": [], "identity": [], "pedigree": None}
-    lin = lineage(es, q, size=size, role=role, era=era, hood=hood)
-    cl = identity(lin)
-    # targeted completion: fragmented records (name variants, same-chef
-    # candidates) get their full edge set pulled by exact name, then the whole
-    # set is re-clustered, so a bridge the hybrid ranking missed can reconnect
-    # components honestly (shared venue or shared article).
-    need = sorted({n for c in cl if c["homonym"] or c["possible"]
-                   for n in [c["name"], *c["aliases"]]})
-    if need:
-        have = {_edge_key(e) for e in lin}
-        extra = [e for e in fetch_person_edges(es, need) if _edge_key(e) not in have]
-        if extra:
-            # facet gates apply to completion edges too: a row fetched ungated
-            # must not surface in a dossier the chips claim is filtered.
-            extra = [e for e in extra
-                     if (not role or e.get("role_bucket") == role)
-                     and (not era or e.get("era_bucket") == era)
-                     and (not hood or hood in (e.get("venue_hoods") or []))]
-            lin = dedupe(lin + extra)
-    out = assemble_dossier(q, lin, role=role, era=era, hood=hood, es=es)
+    # the whole index-reading sequence — the hybrid search, the targeted
+    # completion, and the facet probes inside assemble_dossier — sits behind
+    # one outage boundary: any failure serves the venue's bundled card with
+    # the index-unreachable note, never a 500 that leaves the rail empty.
+    # Precedent: /api/numbers serves live:null the same way.
+    try:
+        lin = lineage(es, q, size=size, role=role, era=era, hood=hood)
+        cl = identity(lin)
+        # targeted completion: fragmented records (name variants, same-chef
+        # candidates) get their full edge set pulled by exact name, then the whole
+        # set is re-clustered, so a bridge the hybrid ranking missed can reconnect
+        # components honestly (shared venue or shared article).
+        need = sorted({n for c in cl if c["homonym"] or c["possible"]
+                       for n in [c["name"], *c["aliases"]]})
+        if need:
+            have = {_edge_key(e) for e in lin}
+            extra = [e for e in fetch_person_edges(es, need) if _edge_key(e) not in have]
+            if extra:
+                # facet gates apply to completion edges too: a row fetched ungated
+                # must not surface in a dossier the chips claim is filtered.
+                extra = [e for e in extra
+                         if (not role or e.get("role_bucket") == role)
+                         and (not era or e.get("era_bucket") == era)
+                         and (not hood or hood in (e.get("venue_hoods") or []))]
+                lin = dedupe(lin + extra)
+        out = assemble_dossier(q, lin, role=role, era=era, hood=hood, es=es)
+    except Exception:
+        traceback.print_exc()
+        out = {"query": q, "resolved": False, "lineage": [], "identity": [],
+               "pedigree": None, "index_unreachable": True}
+        prof = _venue_profile(q)
+        if prof:
+            out["venue"] = prof
+        return out
     booking = dossier_booking(q) if out.get("resolved") else None
     if booking:
         out["booking"] = booking
+    if not out.get("resolved"):
+        # no cited lineage is not no restaurant: the venue's own card —
+        # star, website, verified booking — comes from the bundled files
+        prof = _venue_profile(q)
+        if prof:
+            out["venue"] = prof
     return out
 
 
@@ -2024,7 +2091,14 @@ def dispatch(path, query_string="", ip="", body_bytes=None, client=make_client):
             fresh, body = _numbers(client)
             cache = _NUMBERS_CACHE_CONTROL if fresh else "no-store"
             return _json_response(200, body, {"Cache-Control": cache})
-        es = client()
+        # a client that cannot even be built (missing ELASTIC_ENDPOINT or
+        # API key) must not 500 the search: _search serves the venue's
+        # bundled card on es=None the same way it does on an unreachable
+        # index. Other index endpoints still fail as before.
+        try:
+            es = client()
+        except Exception:
+            es = None
         if endpoint == "search":
             body = _search(es, q1)
         elif endpoint == "suggest":
