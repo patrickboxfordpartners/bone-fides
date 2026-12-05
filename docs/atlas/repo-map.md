@@ -52,14 +52,11 @@ bone-fides/
 | `.md` | 19 |
 | `(no ext: .gitignore)` | 2 |
 | `.js` | 2 |
-| `.log` | 2 |
 | `.txt` | 2 |
 | `(no ext: Makefile)` | 1 |
 | `.example` | 1 |
 | `.png` | 1 |
 | `.sh` | 1 |
-| `.sqlite-shm` | 1 |
-| `.sqlite-wal` | 1 |
 | `.yml` | 1 |
 
 

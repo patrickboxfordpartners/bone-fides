@@ -8,6 +8,10 @@
 ## Changes by Category
 
 ### Other
+- The share cards print the short domain, and every tag follows
+- Remove the recovery runtime files from tracking (ignore rules alone didn't) (#55)
+- Untrack the live run's runtime files (#54)
+- Rebuild the graph from the local corpus, not the dead ES cluster (#53)
 - Parallel recovery: --workers N with locked budget and WAL store (#52)
 - Fix recovery runner against mistralai 3.x and count billed-but-unparseable calls (#51)
 - Budget-capped corpus recovery runner (#50)
@@ -24,7 +28,3 @@
 - 10 (tests): the attribution locks follow the scheme-gated image render
 - 10: the facet coverage notes are measured, not remembered
 - 8: a server-active role chip now tells assistive tech it is pressed
-- 7, 9: the explorer renders links through the one shared gate
-- 6: a mentor named null leaves the timeline, and the pipeline stops writing it
-- 5: publication dates are captured in principle and empty in fact
-- 4: the sources story matches the measured mix, and the score's divisor is named
