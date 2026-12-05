@@ -4,7 +4,7 @@
 #
 #   ui/*.html                      -> public/, the only static output (so no
 #                                     source file in this dir is ever served)
-#   src/{dossier,es_query,local_index,roles,venue_aliases,graph}.py
+#   src/{dossier,es_query,local_index,tips_store,roles,venue_aliases,graph}.py
 #                                  -> api/_lib/, the code api/search.py imports
 #   ui/{map.js,*.json data}        -> api/_lib/, the files dossier.data_path() reads
 #                                     (edges.json is the lineage corpus the
@@ -29,8 +29,8 @@ cp ../ui/explorer.html ../ui/landing.html ../ui/method.html ../ui/tree.html ../u
 rm -rf api/_lib
 mkdir -p api/_lib
 touch api/_lib/__init__.py
-cp ../src/dossier.py ../src/es_query.py ../src/local_index.py ../src/roles.py \
-   ../src/venue_aliases.py ../src/graph.py api/_lib/
+cp ../src/dossier.py ../src/es_query.py ../src/local_index.py ../src/tips_store.py \
+   ../src/roles.py ../src/venue_aliases.py ../src/graph.py api/_lib/
 cp ../ui/map.js ../ui/city_venues.json ../ui/venues_geo.json ../ui/score_sample.json \
    ../ui/venue_aliases.json ../ui/venue_booking.json ../ui/dossier_booking.json \
    ../ui/gate_stamp.json ../ui/graph.json ../ui/tree_cards.json ../ui/edges.json api/_lib/
