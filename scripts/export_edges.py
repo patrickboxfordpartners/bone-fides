@@ -112,14 +112,39 @@ def build_docs(graph, source_images, maps):
     return docs
 
 
-def main():
+def _richness(doc):
+    """Which of two same-identity rows to keep: the one carrying more
+    citable detail (a date, a year, a mentor, an image)."""
+    return sum(bool(doc.get(f)) for f in
+               ("date", "year", "mentor", "source_image", "role", "confidence"))
+
+
+def dedupe_docs(docs):
+    """Collapse rows with the same move identity (dossier._edge_key) to one.
+
+    The ES era had no unique key: re-ingesting an article could land the
+    same move twice, sometimes with divergent fields (different mentor,
+    different date). The store blocks new duplicates; the export collapses
+    the historical ones, keeping the richest row per identity."""
+    best = {}
+    order = []
+    for d in docs:
+        k = dossier._edge_key(d)
+        if k not in best:
+            best[k] = d
+            order.append(k)
+        elif _richness(d) > _richness(best[k]):
+            best[k] = d
+    return [best[k] for k in order]
+
+
+def main(force=False):
     # Two sources, in order: the local write store (crawl/corpus.sqlite, the
     # landing spot for any future ingest) if it exists, else today's rebuild
     # from the committed graph (the only surviving copy from the ES era).
     from src import corpus_store
     if corpus_store.exists():
         docs = corpus_store.all_docs()
-        passing = sum(1 for d in docs if dossier.citation_reason(d))
         provenance = "crawl/corpus.sqlite"
         built_at = None
     else:
@@ -131,16 +156,32 @@ def main():
         except FileNotFoundError:
             source_images = {}
         docs = build_docs(graph, source_images, load_hood_maps())
-        passing = sum(1 for d in docs if dossier.citation_reason(d))
         provenance = "ui/graph.json"
         built_at = graph.get("built_at")
+    raw = len(docs)
+    docs = dedupe_docs(docs)
+    passing = sum(1 for d in docs if dossier.citation_reason(d))
+    # A half-populated store (an ingest or recovery mid-run) must never
+    # shrink the served corpus: refuse to write fewer moves than the file
+    # already holds, unless --force says this shrink is intentional.
+    if os.path.exists(OUT):
+        try:
+            with open(OUT) as f:
+                have = len(json.load(f).get("docs") or [])
+        except Exception:
+            have = 0
+        if docs and len(docs) < have and not force:
+            raise SystemExit(
+                f"refusing to write {len(docs)} edges over {have} — the "
+                f"corpus source looks incomplete. Use --force to override.")
     with open(OUT, "w") as f:
         json.dump({"v": 1, "built_from": provenance,
                    "graph_built_at": built_at,
                    "docs": docs}, f, ensure_ascii=False, separators=(",", ":"))
-    print(f"wrote {len(docs)} edges to {os.path.relpath(OUT, ROOT)}; "
+    print(f"wrote {len(docs)} edges to {os.path.relpath(OUT, ROOT)} "
+          f"({raw - len(docs)} duplicate identities collapsed); "
           f"{passing} pass the citation gate")
 
 
 if __name__ == "__main__":
-    main()
+    main(force="--force" in sys.argv[1:])

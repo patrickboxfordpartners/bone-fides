@@ -77,6 +77,32 @@ def test_export_prefers_the_store_when_present(store, tmp_path):
     assert len(data["docs"]) == 2  # the store is exported whole; the gate is per-display
 
 
+def test_export_collapses_duplicate_identities_keeping_the_richest(store, tmp_path):
+    lean = _doc(evidence="He moved.")
+    rich = dict(_doc(evidence="He moved."), date="2014", year=2014,
+                mentor="Thomas Keller", source_image="https://img/x.jpg")
+    store.ingest_docs([lean])          # store blocks the duplicate on insert
+    store.ingest_docs([rich])          # same identity -> skipped
+    # feed the duplicate pair through the export directly (historical shape)
+    from scripts.export_edges import dedupe_docs
+    out = dedupe_docs([lean, rich])
+    assert len(out) == 1
+    assert out[0]["mentor"] == "Thomas Keller"
+
+
+def test_export_refuses_to_shrink_the_served_corpus(store, tmp_path, monkeypatch):
+    out = tmp_path / "edges.json"
+    out.write_text(json.dumps({"v": 1, "docs": [_doc(), _doc(tv="Zuni"),
+                                                _doc(tv="Nopa")]}))
+    monkeypatch.setattr(export_edges, "OUT", str(out))
+    store.ingest_docs([_doc()])
+    with pytest.raises(SystemExit):
+        export_edges.main()
+    # --force is the explicit override
+    export_edges.main(force=True)
+    assert len(json.load(open(out))["docs"]) == 1
+
+
 def test_store_file_round_trips_across_connections(store):
     store.ingest_docs([_doc()])
     conn = sqlite3.connect(os.environ["CORPUS_DB"])
