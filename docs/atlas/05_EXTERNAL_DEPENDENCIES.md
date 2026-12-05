@@ -4,14 +4,16 @@ There is no root package manifest. The venv is `.venv` (Python 3.14) and
 `vercel-app/requirements.txt` is stdlib-only — the Vercel bundle must
 never depend on packages it can't import.
 
-## Elasticsearch (serverless)
+## Elasticsearch (expired — no longer a runtime dependency)
 
-Hybrid search: RRF over a fuzzy `match` and a `sparse_vector` retriever
-(rank_constant 20). `semantic` is semantic_text with
-`.openai-text-embedding-3-small` — embeddings are computed server-side
-at index time (hence the bulk retry behavior). This ES version rejects
-sparse_vector nested in bool — the reason facets run as post_filter.
-Details in `03_CRITICAL_FLOWS.md` and `04_STATE_SOURCES_OF_TRUTH.md`.
+The serverless trial cluster expired in December 2026. The web read path
+no longer touches it: `src/local_index.py` answers the same requests from
+the committed `ui/edges.json`, so production has no search vendor at all.
+`find_edges` still sends its RRF request (fuzzy `match` + `sparse_vector`,
+rank_constant 20); the local index drops the `sparse_vector` leg (no
+embedding model) and ranks by BM25 with Elasticsearch AUTO fuzziness. The
+offline ingest/tips/stamp scripts still import the ES client and need a
+cluster to run. Details in `04_STATE_SOURCES_OF_TRUTH.md`.
 
 ## Mistral
 

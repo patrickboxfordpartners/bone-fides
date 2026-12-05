@@ -22,11 +22,13 @@ timeout, so ingests are slow-but-safe. Read side: `python -m src.cli ask`.
 
 `resolve_query` gates relevance (MAX_QUERY_LEN 120; collectives and junk
 queries don't resolve as whole tokens). Resolved queries hit
-`src/es.py:find_edges` — RRF over a fuzzy match and a sparse_vector
-retriever, rank_constant 20, window size max(50, size). Facets
-(`role` / `era` / `hood`) apply as a post_filter over that RRF window
-(single facet = bare term; multiple = bool AND) — this ES version rejects
-sparse_vector nested in bool, which is WHY facets are post_filter.
+`src/es_query.py:find_edges`, which builds an RRF request (fuzzy match +
+sparse_vector, rank_constant 20, window max(50, size)). Since the ES
+cluster expired, `src/local_index.py` answers it from `ui/edges.json`: the
+sparse_vector leg contributes nothing, so ranking is BM25 over
+person/venue/evidence with AUTO fuzziness. Facets (`role` / `era` /
+`hood`) apply as a post_filter over that window (single facet = bare term;
+multiple = bool AND).
 Only citation-verified edges render. The response assembles dossier +
 stats/coverage/pedigree; `/api/suggest` powers typeahead.
 
@@ -47,7 +49,9 @@ the same facet gates (an earlier bug pulled ungated edges in).
 
 `POST /api/tip` (singular). Honeypot filled = accepted, never stored.
 `allow_request` bucket "tips", 5/hour/IP. Size caps on every field. Doc
-goes to ES index `bone-fides-tips` with status "open". Triage is manual:
+went to ES index `bone-fides-tips` with status "open". **Currently broken:**
+that cluster expired and the local index is read-only, so a valid tip
+returns 500. Tips need a new store before this flow works again. Triage is manual:
 `scripts/review_tips.py` lists open tips and marks resolved/rejected/ingested.
 No auto-ingest ever — the inbox exists to protect the citation gate.
 

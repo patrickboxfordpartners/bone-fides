@@ -46,9 +46,9 @@ bone-fides/
 
 | Extension | Count |
 |-----------|-------|
-| `.py` | 80 |
+| `.py` | 83 |
 | `.html` | 27 |
-| `.json` | 22 |
+| `.json` | 23 |
 | `.md` | 19 |
 | `(no ext: .gitignore)` | 2 |
 | `.js` | 2 |
@@ -64,12 +64,13 @@ bone-fides/
 
 | Task | Start Here |
 |------|-----------|
-| Hybrid search / ES query behavior | `src/es.py` (`find_edges`) — NOT `src/search.py`, which is the web-search provider chain |
+| Search / query behavior (read path) | `src/es_query.py` (`find_edges` builds the request) answered by `src/local_index.py` from `ui/edges.json` — NOT `src/search.py`, which is the web-search provider chain |
+| Rebuild the served corpus | `scripts/export_edges.py` turns `ui/graph.json` into `ui/edges.json`; every row must still pass `citation_reason` (locked by `tests/test_local_index.py`) |
 | Venue closure detection | `src/search.py` + `src/brightdata.py` (SERP parsing) + `ui/venue_sites.json`; workstream lives on branch `fix/closure-detection` |
 | Add or change a facet (role/era/hood) | `src/roles.py` / `src/eras.py` / `src/hoods.py`, then `src/dossier.py` exposes them — both servers dispatch through it |
 | Venue identity / aliasing | `src/venue_aliases.py` + `ui/venue_aliases.json` (human rulings override formatting folds) |
 | Ingest new sources | `READING-LIST.md` (3-column table) then `python -m src.cli ingest` (`src/cli.py`, `src/pipeline.py`) |
-| Tips triage (corrections inbox) | `scripts/review_tips.py`; tips live in ES index `bone-fides-tips`, never auto-ingested |
+| Tips triage (corrections inbox) | `scripts/review_tips.py`; tips were stored in ES index `bone-fides-tips`, never auto-ingested — that cluster is gone and `POST /api/tip` currently 500s (no storage) |
 | UI changes (explorer/landing/method) | `ui/*.html` per `DESIGN.md`; `vercel-app/build.sh` assembles the deploy dir from ui/ at build time |
 | Venue photo discovery / attribution | `src/venue_images.py` + `scripts/backfill_images.py` (official sites only, license-clean); publish via `scripts/publish_venue_images.py` |
 | Corpus backfill / re-stamping | `scripts/stamp_role_buckets.py`, `scripts/stamp_era_hoods.py`, `scripts/stamp_score_sample.py` |
@@ -83,7 +84,8 @@ bone-fides/
 |-----------|-----------------|
 | `src/dossier.py` <-> the two adapters | One shared core: `ui/server.py` and `vercel-app/api/search.py` both dispatch to it; `tests/test_shared_core.py` fails if either adapter grows a copied dossier function |
 | `vercel-app/api/` layout | The production handler is `vercel-app/api/search.py`; root-level `vercel-app/*.py` globs miss it |
-| Facet `post_filter` over the RRF window | This ES version rejects `sparse_vector` inside bool; a `size=0` window collects nothing for `post_filter` to gate — probes need a real, deep window |
+| `src/local_index.py` request shapes | It implements only the Elasticsearch request shapes `src/dossier.py` / `src/es_query.py` send and raises `UnsupportedQuery` on anything else; a new query shape in dossier needs a matching case here, or the read path fails loudly |
+| Facet `post_filter` over the retrieval window | Facets gate the ranked window after retrieval; a `size=0` window collects nothing for `post_filter` to gate — probes need a real, deep window |
 | The dirty working tree | Untracked `ui/venue-images/*` photo cache (gitignored) plus possible uncommitted `crawl/venue_images.json` edits — deliberate, do not clean or revert |
 | The citation gate | `citation_supported` + `evidence_in_article`; tips are NEVER auto-ingested — weakening the gate is the one product-integrity sin |
 | `published_at` ES mapping | keyword, not date (inconsistent publisher formats would silently drop under a date type); mapping repairs restricted to a 4-field allowlist in `ensure_index` |

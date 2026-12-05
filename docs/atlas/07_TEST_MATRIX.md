@@ -1,6 +1,6 @@
 # Test Matrix
 
-21 files, 429 tests, all hermetic (no network, no real credentials;
+34 files, 596 tests, all hermetic (no network, no real credentials;
 env var NAMES may appear, values never).
 
 ## Running
@@ -34,6 +34,7 @@ credentials.
 | test_role_bucket.py | 9 | Role vocabulary vs BOTH twins (parametrized fixture) |
 | test_venue_sites.py | 7 | Registry invariants (norm keys, closed/sited exclusivity) |
 | test_es.py | 7 | Doc/settings construction, index-time stamps, semantic declared, role filter is post_filter |
+| test_local_index.py | 17 | The file-backed index: every query shape dossier/es_query send, response shapes, AUTO fuzziness, composite paging, build.sh ships local_index.py + edges.json, and every committed corpus row passes the citation gate |
 | test_tips.py | 7 | accept_tip: honeypot accepted-never-stored, caps, unknown type rejected |
 | test_extract.py | 6 | Extraction gates |
 | test_identity_gate.py | 5 | Collectives flagged and don't resolve |
@@ -55,6 +56,7 @@ credentials.
 |-------------|------------------|
 | Either server's request handling | test_shared_core, test_dossier, test_method_page, test_review_ee1e |
 | A facet vocabulary (roles/eras/hoods) | that vocabulary's tests, test_role_bucket, and the parametrized twin tests |
+| The served corpus (ui/edges.json) or local_index query shapes | test_local_index FIRST — it locks the request/response contract |
 | Venue identity / aliasing | test_identity_gate (collectives), norm-folding cases in test_venue_images, hood precedence in test_eras_hoods |
 | The citation or probe gates | test_review_3330654 FIRST — it locks current behavior |
 | Photo discovery | test_venue_images (105 tests — the largest file) |

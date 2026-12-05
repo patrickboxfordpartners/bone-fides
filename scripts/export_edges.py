@@ -1,0 +1,134 @@
+"""Rebuild the lineage corpus from the committed graph into ui/edges.json.
+
+Why this exists: the Elasticsearch trial cluster that held bone-fides-edges
+expired (its hostname is NXDOMAIN), and ui/graph.json is the only surviving
+copy of the cited moves. This script turns every graph move row back into a
+flat, citation-bearing edge document shaped like src/es.py:build_edge_doc's
+output, so src/local_index.py can serve the same /api/* contract from a
+committed file instead of a hosted cluster.
+
+What a graph row keeps (src/graph_build.py, "pass 4"):
+  [person_slug, from_kitchen_idx, to_kitchen_idx, role, year, outlet_tier,
+   source_url, evidence, mentor, confidence, action, quote_score,
+   citation_reason]
+
+What it does not keep, and how this script answers each gap honestly:
+  - the raw venue spelling: kitchens carry [key, display, slug, stars,
+    other_spellings]; we pick the spelling the move's own quote uses, so
+    the citation gate re-reads the same words it read at build time, and
+    fall back to the display name;
+  - the raw `date` string: gone. `year` survives on dated moves, so `date`
+    carries that year and era_bucket is recomputed from it. Moves dated only
+    in prose ("the 1970s") lose their date rather than gain a guessed one;
+  - venue_hoods / role_bucket: recomputed with the same functions the
+    indexer used (src.hoods, src.roles);
+  - source_image: rejoined from crawl/source_images.json by URL;
+  - published_at: the graph recorded 0 such dates, so it stays null.
+
+Moves the graph dropped (failed the citation gate, unnamed person or
+kitchen, same-brand relocations) were never displayed and are not
+recreated. Run from the repo root:
+
+    .venv/bin/python -m scripts.export_edges
+"""
+import json
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+
+from src import dossier  # noqa: E402
+from src.eras import era_bucket  # noqa: E402
+from src.hoods import hood_for, load_hood_maps  # noqa: E402
+from src.roles import role_bucket  # noqa: E402
+from src.venue_aliases import identity as venue_identity  # noqa: E402
+
+GRAPH = os.path.join(ROOT, "ui", "graph.json")
+SOURCE_IMAGES = os.path.join(ROOT, "crawl", "source_images.json")
+OUT = os.path.join(ROOT, "ui", "edges.json")
+
+
+def _spelling(kitchen, evidence):
+    """The kitchen spelling this move's quote uses, else its display name."""
+    if kitchen is None:
+        return None
+    display, others = kitchen[1], kitchen[4] or []
+    words = dossier._quote_words(evidence)
+    for name in [display, *others]:
+        if dossier._words_name_venue(words, (name,)):
+            return name
+    return display
+
+
+def _hoods(from_venue, to_venue, maps):
+    out = []
+    for v in (from_venue, to_venue):
+        if not v:
+            continue
+        h = hood_for(v, maps)
+        if h and h not in out:
+            out.append(h)
+    return out
+
+
+def build_docs(graph, source_images, maps):
+    people = {slug: name for slug, name, *_ in graph["people"]}
+    kitchens = graph["kitchens"]
+    docs = []
+    for row in graph["moves"]:
+        (p, fi, ti, role, year, tier, url, evidence, mentor, confidence,
+         action, _quote_score, _reason) = row
+        person = people[p]
+        fv = _spelling(kitchens[fi], evidence) if fi >= 0 else None
+        tv = _spelling(kitchens[ti], evidence) if ti >= 0 else None
+        venue_bits = [v for v in (fv, tv) if v]
+        docs.append({
+            "person": person,
+            "person_text": person,
+            "from_venue": fv,
+            "to_venue": tv,
+            "from_venue_key": venue_identity(fv),
+            "to_venue_key": venue_identity(tv),
+            "venue_text": " ".join(venue_bits) if venue_bits else (role or ""),
+            "role": role or None,
+            "role_bucket": role_bucket(role),
+            "era_bucket": era_bucket(str(year)) if year else None,
+            "year": year,
+            "venue_hoods": _hoods(fv, tv, maps),
+            "action": action or None,
+            "mentor": mentor,
+            # the raw date text is gone; its citable year is what survived,
+            # and it is what era_bucket/year were derived from in the first
+            # place. Undated moves stay undated.
+            "date": str(year) if year else None,
+            "evidence": evidence,
+            "confidence": confidence,
+            "source_url": url,
+            "source": tier if tier != "other" else None,
+            "source_image": source_images.get(url),
+            "published_at": None,
+        })
+    return docs
+
+
+def main():
+    with open(GRAPH) as f:
+        graph = json.load(f)
+    try:
+        with open(SOURCE_IMAGES) as f:
+            source_images = json.load(f)
+    except FileNotFoundError:
+        source_images = {}
+    docs = build_docs(graph, source_images, load_hood_maps())
+    passing = sum(1 for d in docs if dossier.citation_reason(d))
+    with open(OUT, "w") as f:
+        json.dump({"v": 1, "built_from": "ui/graph.json",
+                   "graph_built_at": graph.get("built_at"),
+                   "docs": docs}, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"wrote {len(docs)} edges to {os.path.relpath(OUT, ROOT)}; "
+          f"{passing} pass the citation gate as rebuilt")
+
+
+if __name__ == "__main__":
+    main()
