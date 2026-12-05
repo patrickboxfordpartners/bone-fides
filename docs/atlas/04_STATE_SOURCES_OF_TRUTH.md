@@ -67,6 +67,13 @@ Edge mapping notes (still the shape of every `ui/edges.json` row):
 
 ## Scrape-run state (NOT product state)
 
+- `crawl/corpus.sqlite` — **the local corpus write store** (`src/corpus_store.py`,
+  gitignored). Every ingest lands here: `edges` holds all extracted docs
+  (gate-failing moves included — they are raw material for a future gate
+  widening) keyed idempotently by `dossier._edge_key`; `sources` is the
+  resume ledger, so a long run skips URLs already extracted.
+  `scripts/export_edges.py` derives `ui/edges.json` from it. The request
+  path never reads SQLite — Vercel serves the committed file.
 - `crawl/chron_urls.json` (~3.5MB) — planned Chronicle URLs (from
   plan_chron)
 - `crawl/seen_urls.json` (~760KB) — the processed-URLs ledger

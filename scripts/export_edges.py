@@ -113,21 +113,33 @@ def build_docs(graph, source_images, maps):
 
 
 def main():
-    with open(GRAPH) as f:
-        graph = json.load(f)
-    try:
-        with open(SOURCE_IMAGES) as f:
-            source_images = json.load(f)
-    except FileNotFoundError:
-        source_images = {}
-    docs = build_docs(graph, source_images, load_hood_maps())
-    passing = sum(1 for d in docs if dossier.citation_reason(d))
+    # Two sources, in order: the local write store (crawl/corpus.sqlite, the
+    # landing spot for any future ingest) if it exists, else today's rebuild
+    # from the committed graph (the only surviving copy from the ES era).
+    from src import corpus_store
+    if corpus_store.exists():
+        docs = corpus_store.all_docs()
+        passing = sum(1 for d in docs if dossier.citation_reason(d))
+        provenance = "crawl/corpus.sqlite"
+        built_at = None
+    else:
+        with open(GRAPH) as f:
+            graph = json.load(f)
+        try:
+            with open(SOURCE_IMAGES) as f:
+                source_images = json.load(f)
+        except FileNotFoundError:
+            source_images = {}
+        docs = build_docs(graph, source_images, load_hood_maps())
+        passing = sum(1 for d in docs if dossier.citation_reason(d))
+        provenance = "ui/graph.json"
+        built_at = graph.get("built_at")
     with open(OUT, "w") as f:
-        json.dump({"v": 1, "built_from": "ui/graph.json",
-                   "graph_built_at": graph.get("built_at"),
+        json.dump({"v": 1, "built_from": provenance,
+                   "graph_built_at": built_at,
                    "docs": docs}, f, ensure_ascii=False, separators=(",", ":"))
     print(f"wrote {len(docs)} edges to {os.path.relpath(OUT, ROOT)}; "
-          f"{passing} pass the citation gate as rebuilt")
+          f"{passing} pass the citation gate")
 
 
 if __name__ == "__main__":

@@ -23,6 +23,11 @@ has already bitten this repo once.
 
 ## The local index (was Elasticsearch)
 
+- Ingest writes `crawl/corpus.sqlite` (`src/corpus_store.py`), never ES.
+  Extraction is paid work: the store is the durable copy, and its
+  `sources` ledger makes re-runs resume. Export it to `ui/edges.json`
+  (`scripts/export_edges.py`) — the served file is the product artifact,
+  the SQLite file is scrape state (gitignored).
 - The ES cluster expired; `src/local_index.py` serves `ui/edges.json`. It
   implements ONLY the request shapes dossier/es_query send and raises
   `UnsupportedQuery` on anything else — add a case there (with a test in
