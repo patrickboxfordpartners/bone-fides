@@ -8,6 +8,8 @@
 ## Changes by Category
 
 ### Other
+- The crawler rewrite anchors its match to the whole user agent
+- A card for every kitchen in the ledger, and a share that opens the dossier
 - The ledger named a mentor "null"; the guard cleared the count, not the field
 - The share card pointed at a dead host: og:image follows production
 - Five findings from the review of #37, fixed
@@ -26,5 +28,3 @@
 - The map is a function of the commit, not of the machine that drew it
 - A changelog cannot contain the commit that carries it, so the drift gate checks the repo map only
 - Regenerate the atlas so the record matches the repo it describes
-- A malformed row drops out of the record instead of breaking the load
-- The gauges go on the record before anything else moves

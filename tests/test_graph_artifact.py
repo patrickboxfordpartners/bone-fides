@@ -95,6 +95,16 @@ def test_the_tree_cards_map_matches_the_ledger():
     assert m.get("v") == 1
     cards = m.get("cards") or {}
     assert cards, "the share-card map is empty"
+    # the fingerprint of the drawn tree: a renamed or restarred descendant
+    # changes no root figure, so the committed map must carry the tree's
+    # own fingerprint or the kept card would show a label the graph no
+    # longer has
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "render_tree_cards_artifact",
+        os.path.join(os.path.dirname(_HERE), "scripts", "render_tree_cards.py"))
+    rtc = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rtc)
     for row in led["kitchens"]:
         slug = row["kitchen"]["slug"]
         c = cards.get(slug)
@@ -103,6 +113,10 @@ def test_the_tree_cards_map_matches_the_ledger():
         assert c["reach"] == row["reach"], slug
         assert c["starred"] == row["starred"], slug
         assert c.get("url") is None or c["url"].startswith("http"), slug
+        t = graph.tree(g, slug, depth=3, direction="down", booking=None)
+        assert c.get("tree") == rtc.tree_fingerprint(t), \
+            "%s: the card's fingerprint is stale — re-run " \
+            "scripts/render_tree_cards.py" % slug
 
 
 def test_the_summary_equals_a_recount_from_the_rows():

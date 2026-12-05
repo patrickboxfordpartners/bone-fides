@@ -14,9 +14,12 @@ makes the card again"):
   deployed API serves — never the live index — so a card cannot state a
   figure the site does not.
 - The map keeps a kitchen's URL only while its name, reach and starred
-  count are unchanged. A kitchen whose figures changed keeps no card
-  until this script runs again, and the endpoint falls back to the
-  brand card, which carries no figure at all.
+  count AND the fingerprint of its drawn tree (descendant names and
+  stars, plus the template version) are unchanged. A kitchen whose card
+  changed keeps no card until this script runs again, and the endpoint
+  falls back to the brand card, which carries no figure at all. A
+  failed or skipped upload leaves the kitchen in the map with a null
+  URL — the same brand-card fallback, never a missing entry.
 - Card URLs are versioned by the graph's built_at, so a re-render is a
   new URL and no long-cached copy can stay stale.
 
@@ -29,6 +32,7 @@ publishing (urls stay null).
                                                    [--limit N] [--no-upload]
 """
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -165,8 +169,8 @@ body{margin:0;background:var(--bg);font-family:'Fraunces',Georgia,serif;font-wei
 .wordmark{font-size:26px;font-weight:560;letter-spacing:.01em;color:#efe6d3;display:inline-flex;align-items:baseline;gap:7px;line-height:1}
 .wordmark em{color:var(--accent);font-style:italic;font-weight:500}
 .card .txt{position:absolute;left:64px;top:56px;width:560px}
-.card h1{font-size:58px;line-height:1.04;font-weight:380;letter-spacing:-.015em;margin-top:92px;color:#efe6d3;text-wrap:balance}
-.card .claim{font-size:23px;line-height:1.45;color:var(--dim);font-weight:350;margin-top:26px;width:520px}
+.card h1{font-size:54px;line-height:1.05;font-weight:380;letter-spacing:-.012em;margin-top:62px;color:#efe6d3;text-wrap:balance}
+.card .claim{font-size:23px;line-height:1.45;color:var(--dim);font-weight:350;margin-top:22px;width:520px}
 .card .claim b{color:var(--accent);font-weight:480;font-variant-numeric:tabular-nums}
 .card .claim b.s{color:var(--stargold)}
 .card .kick2{position:absolute;left:64px;top:126px;font-size:13px}
@@ -193,6 +197,7 @@ body{margin:0;background:var(--bg);font-family:'Fraunces',Georgia,serif;font-wei
 </svg>
 <div class="txt">
     <span class="wordmark">Bone <em>Fides</em></span>
+    <h1>%(name)s</h1>
     <p class="claim">%(claim)s</p>
   </div>
   <p class="kicker kick2">Family tree &middot; San Francisco</p>
@@ -221,13 +226,39 @@ def claim(summary):
 
 def card_page(t):
     """The card's HTML: name and figures from the tree payload, the drawing
-    beside them. Nothing typed."""
+    beside them, the kitchen's name set large on the card itself — a share
+    must say whose tree it is. Nothing typed."""
     return CARD_HTML % {
         "name": _esc(t["root"]["name"]),
         "svg": ring_svg(t),
         "claim": claim(t["summary"]),
         "site": SITE,
     }
+
+
+# Bumped whenever the card template or the drawing changes, so kept cards
+# re-render instead of serving the old design forever.
+TEMPLATE_VERSION = "2"
+
+
+def tree_fingerprint(t):
+    """A hash of exactly what the card draws: the kitchen's name and the
+    claim's figures, plus every drawn node's name and stars, recursively.
+    The drawing prints descendant names — renaming a starred descendant or
+    changing a star rating must re-render the card even when the root's
+    own figures hold. Bookings and citations never appear on the card, so
+    they must not churn the fingerprint."""
+    def node(n):
+        return [n.get("name"), min(n.get("stars") or 0, 3),
+                [node(c) for c in (n.get("children") or [])]]
+    s = t.get("summary") or {}
+    # the tree payload keeps its first generation at t["children"], beside
+    # the root — hashing the root alone would miss every drawn label
+    body = json.dumps([node(t.get("root") or {}),
+                       [node(c) for c in (t.get("children") or [])]],
+                      sort_keys=True, ensure_ascii=False)
+    body += "|%s|%s|%s" % (s.get("reach"), s.get("starred"), TEMPLATE_VERSION)
+    return hashlib.sha256(body.encode("utf-8")).hexdigest()[:16]
 
 
 def render_png(html_path, png_path):
@@ -256,24 +287,22 @@ def read_map():
     return {"v": 1, "built_at": None, "cards": {}}
 
 
-def card_plan(ledger_rows, old_cards, force_all=False):
-    """Split the ledger into (todo, keep): a kitchen keeps its existing
-    card only while name, reach and starred count are all unchanged and it
-    has a URL — those three figures are everything the card states, so an
-    unchanged kitchen's card cannot have gone false."""
+def card_plan(entries, old_cards, force_all=False):
+    """Split the ledger into (todo, keep). A kitchen keeps its existing
+    card only while every figure the claim states (name, reach, starred)
+    AND the fingerprint of the drawn tree are unchanged and it has a URL —
+    the fingerprint covers what the drawing shows, so a renamed descendant
+    or a changed star rating re-renders even when the root figures hold."""
     todo, keep = [], {}
-    for row in ledger_rows:
-        slug = row["kitchen"]["slug"]
-        figs = {"name": row["kitchen"]["name"],
-                "reach": row["reach"], "starred": row["starred"]}
+    for slug, figs, fp in entries:
         prev = old_cards.get(slug)
         fresh = (prev and not force_all
                  and all(prev.get(k) == v for k, v in figs.items())
-                 and prev.get("url"))
+                 and prev.get("tree") == fp and prev.get("url"))
         if fresh:
             keep[slug] = dict(prev)
         else:
-            todo.append((slug, figs))
+            todo.append((slug, figs, fp))
     return todo, keep
 
 
@@ -294,13 +323,24 @@ def main(argv=None):
     led = graph.ledger(g)
     rows = led["kitchens"]
     old = read_map()
-    todo, keep = card_plan(rows, old.get("cards") or {}, force_all=a.all)
+    entries = []
+    for row in rows:
+        t = graph.tree(g, row["kitchen"]["slug"], depth=3,
+                       direction="down", booking=None)
+        entries.append((row["kitchen"]["slug"],
+                        {"name": row["kitchen"]["name"],
+                         "reach": row["reach"], "starred": row["starred"]},
+                        tree_fingerprint(t) if t else None))
+    todo, keep = card_plan(entries, old.get("cards") or {}, force_all=a.all)
     if a.only:
-        todo = [(s, f) for s, f in todo if s == a.only]
-        keep = {s: v for s, v in keep.items() if s == a.only}
-        if not todo:
-            print("no ledger kitchen %r to render" % a.only)
+        # force the named kitchen to render even if its card looks fresh;
+        # every other kitchen's entry in the map is covered below
+        named = [(s, f, fp) for s, f, fp in entries if s == a.only]
+        if not named:
+            print("no ledger kitchen %r" % a.only)
             return 1
+        keep = {s: v for s, v in keep.items() if s != a.only}
+        todo = named
     if a.limit:
         todo = todo[:a.limit]
 
@@ -312,28 +352,39 @@ def main(argv=None):
         token = blob.resolve_token()
         store_id = os.environ.get("BLOB_STORE_ID", blob.DEFAULT_STORE_ID)
 
+    # EVERY ledger kitchen enters the map now, with its current figures
+    # and no URL — whatever --only or --limit did to the render queue. A
+    # failed, skipped or out-of-scope upload must leave the promised
+    # brand-card fallback, never a missing entry (which would fail the
+    # committed-map test). keep and made overwrite these nulls below.
+    pending = {slug: dict(figs, tree=fp, url=None) for slug, figs, fp in entries}
     made, failed = {}, []
     tmp_ctx = tempfile.TemporaryDirectory(prefix="bf-cards-")
     tmp = a.out or tmp_ctx.name
     if a.out:
         os.makedirs(tmp, exist_ok=True)
     try:
-        for n, (slug, figs) in enumerate(todo, 1):
+        for n, (slug, figs, fp) in enumerate(todo, 1):
             try:
                 t = graph.tree(g, slug, depth=3, direction="down", booking=None)
                 if t is None:
                     raise RuntimeError("unresolved")
-                html = os.path.join(tmp, slug + ".html")
+                html_path = os.path.join(tmp, slug + ".html")
                 png = os.path.join(tmp, slug + ".png")
-                with open(html, "w", encoding="utf-8") as f:
-                    f.write(card_page(t))
-                render_png(html, png)
+                page = card_page(t)
+                with open(html_path, "w", encoding="utf-8") as f:
+                    f.write(page)
+                render_png(html_path, png)
+                # the URL versions the card's CONTENT: a same-day rebuild
+                # with changed figures must not reuse a cached URL, and a
+                # template change must not serve last week's design
+                digest = hashlib.sha256(page.encode("utf-8")).hexdigest()[:16]
                 url = None
                 if not a.no_upload:
                     url = blob.upload(token, store_id,
                                       "%s/%s-%s.png" % (CARD_PREFIX, slug,
-                                                        built_at), png)
-                made[slug] = dict(figs, url=url)
+                                                        digest), png)
+                made[slug] = dict(figs, tree=fp, url=url)
                 print("  [%d/%d] %s -> %s" % (n, len(todo), slug,
                                              url or "(local only)"))
             except Exception as exc:  # a failed card must not fail the map
@@ -342,7 +393,11 @@ def main(argv=None):
     finally:
         tmp_ctx.cleanup()
 
+    # pending first (every kitchen, null url), then keep (a fresh card's
+    # URL wins), then made (this run's uploads): the map is complete by
+    # construction, whatever the render queue did
     cards = {}
+    cards.update(pending)
     cards.update(keep)
     cards.update(made)
     out = {"v": 1, "built_at": built_at,
