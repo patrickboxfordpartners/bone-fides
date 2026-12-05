@@ -11,8 +11,9 @@ Blocks and their markers:
   footer    between <!-- bf:footer --> and <!-- /bf:footer -->
   chrome-js between <!-- bf:chrome-js --> and <!-- /bf:chrome-js -->
 
-A page syncs the blocks listed for it in PAGES. The landing page takes the
-header only; its footer is part of the landing rebuild (plan section 12).
+A page syncs the blocks listed for it in PAGES. The landing page took the
+header only until its step-five rebuild; it now carries the shared footer
+like every other page (plan sections 7 and 12).
 
 Run from the repo root:  .venv/bin/python scripts/sync_chrome.py
 """
@@ -25,7 +26,7 @@ CHROME = os.path.join(BASE, "ui", "_chrome.html")
 
 # page file -> (own route, blocks it carries)
 PAGES = {
-    "landing.html": ("/", ["chrome", "header", "chrome-js"]),
+    "landing.html": ("/", ["chrome", "header", "footer", "chrome-js"]),
     "explorer.html": ("/explorer", ["chrome", "header", "footer", "chrome-js"]),
     "tree.html": ("/tree", ["chrome", "header", "footer", "chrome-js"]),
     "connect.html": ("/connect", ["chrome", "header", "footer", "chrome-js"]),

@@ -112,11 +112,17 @@ def test_method_page_coverage_reads_come_from_the_coverage_object():
 
 
 def test_method_page_explains_kitchen_names_are_not_restaurants():
-    """The venue count folds normalized names but does not resolve aliases.
-    That caveat must stay on the page — it is the honest reading of the number."""
+    """The venue count folds normalized names, and a hand-ruled identity table
+    (ui/venue_aliases.json) joins the spellings it has reached. Both halves must
+    stay on the page: the table exists (the old 'no identity table' sentence was
+    false), and spellings no ruling has reached still count separately."""
     html = open(_METHOD_HTML).read().lower()
     assert "distinct normalized names" in html or "normalized names" in html, (
         "method.html dropped the normalized-names caveat")
+    assert "identity table" in html and "venue_aliases" in html, (
+        "method.html no longer says the corpus has a hand-ruled identity table")
+    assert "no venue identity table" not in html, (
+        "method.html still says the corpus has no identity table, which is false")
     assert "tartine" in html, (
         "method.html dropped the concrete alias example that makes the caveat "
         "understandable")

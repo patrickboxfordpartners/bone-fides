@@ -76,3 +76,27 @@ sizes are fluid via clamp; small labels fixed.
 Editorial, evidentiary, restrained. Emphasis = italic Fraunces in terracotta,
 not size jumps. Numbers are claims — always tabular, always traceable to a
 source link.
+
+## Flagship chrome and views
+
+Seven pages share one chrome (`ui/_chrome.html`, synced into every page by
+`scripts/sync_chrome.py`, locked by `tests/test_chrome.py`): a 60px header
+with the wordmark and six nav links — the current page's link carries
+`aria-current` and the terracotta rule on the header hairline — a shared
+footer, and a Menu button below 760px that folds the nav. Without JavaScript
+the button stays hidden and the links stay visible.
+
+- **The outline row** (the tree page, the landing hero, specimen lists): one
+  indentation level per cited move. The branch rule is a 1px `--dim` hairline
+  (5.8:1 on `--bg`); `--faint` sits below 3:1 and never carries a branch.
+  Star marks are text glyphs in `--stargold` with an `aria-label` — colour
+  alone never carries them. A kitchen name opens its dossier; "tree ↗"
+  grows the tree from that node.
+- **The line** (the connect page, the landing Connect plate): an ordered
+  list. A station is a kitchen; between two stations a hop card — the
+  person, their role, the quoted sentence, the source badge, and an arrow
+  showing which way the person moved. The spine and the hop dots use
+  `--accent`.
+- **Figure slots**: every figure on the flagship pages is a `data-fig` slot
+  that shows an em dash until its payload arrives. No page types a figure;
+  tabular numerals wherever a number lands.

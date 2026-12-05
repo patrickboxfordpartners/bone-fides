@@ -9,19 +9,13 @@ SFGate). Mistral extracts person/venue moves from each article, a citation gate
 keeps only moves the quoted text actually states, and Elasticsearch serves
 hybrid (fuzzy keyword + semantic) search over the result.
 
-> **Status (Nov 2026):** the Elastic Cloud project the app pointed at no longer
-> exists, so `/api/search`, `/api/stats` and `/api/method` return 500 on the
-> live site. The pages, `/api/venues` and `/api/map.js` still work. To restore
-> search, point `ELASTIC_ENDPOINT` / `ELASTIC_API_KEY` at a new index and
-> rebuild the corpus with the pipeline below.
-
 ## Layout
 
 | Path | What it is |
 |---|---|
 | `src/` | The library. `dossier.py` is all query/dossier logic for the web API; `es_query.py` the ES client and search; `es.py` index mapping and doc building; `extract.py`, `fetch.py`, `pipeline.py` the extraction pipeline; `venue_images.py`, `hoods.py`, `eras.py`, `roles.py`, `venue_aliases.py` corpus enrichment. |
 | `scripts/` | Command-line entry points: corpus planning and growth, backfills, tip triage, image publishing. Run from the repo root. |
-| `ui/` | The front end (`landing.html`, `explorer.html`, `method.html`, `map.js`), its data files, and `server.py`, the local demo server. |
+| `ui/` | The front end — seven single-file pages (`landing.html`, `explorer.html`, `tree.html`, `connect.html`, `ledger.html`, `numbers.html`, `method.html`), the shared renderers (`lineage.js`), the committed data the pages read (`graph.json`, `gate_stamp.json`), and `server.py`, the local demo server. |
 | `vercel-app/` | The Vercel deployment. `api/search.py` is the one Python function; `build.sh` assembles everything else from `ui/` and `src/` at deploy time. |
 | `crawl/` | Crawl plans and caches the scripts read and write (URL lists, seen URLs, image records). |
 | `tests/` | pytest suite. |
@@ -48,6 +42,9 @@ cp .env.example .env          # ELASTIC_ENDPOINT, ELASTIC_API_KEY, MISTRAL_API_K
 .venv/bin/python scripts/plan_corpus.py            # Eater SF URL plan -> crawl/eater_urls.json
 .venv/bin/python scripts/grow_corpus.py            # discover, extract and index more articles
 .venv/bin/python scripts/plan_chron.py && .venv/bin/python scripts/grow_chron.py   # same for the Chronicle
+.venv/bin/python scripts/build_graph.py            # rebuild ui/graph.json (the tree/connect/ledger views); --check verifies it is current
+.venv/bin/python scripts/stamp_score_sample.py     # re-measure the lineage-score sample
+.venv/bin/python scripts/measure_gate.py --stamp   # re-measure gate precision into ui/gate_stamp.json; --check verifies
 .venv/bin/python -m src.cli ask "Betelnut"         # query from the shell
 ```
 
