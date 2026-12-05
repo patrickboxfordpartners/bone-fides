@@ -5,8 +5,10 @@ All query logic lives in src/dossier.py, shared with the local server
 because the function bundle does not contain src/. In a repo checkout without
 that copy (tests, local imports) the source module is used directly.
 
-Credentials come from env vars (ELASTIC_ENDPOINT, ELASTIC_API_KEY,
-MAPBOX_TOKEN): never printed, never committed.
+Credentials come from env vars (MAPBOX_TOKEN is the only one the request
+path still needs): never printed, never committed. The lineage corpus is
+served from api/_lib/edges.json by src/local_index.py — the hosted
+Elasticsearch cluster expired and is no longer a runtime dependency.
 """
 import os
 import sys

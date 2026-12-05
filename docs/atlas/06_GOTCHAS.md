@@ -21,11 +21,20 @@ has already bitten this repo once.
 - Adapters may diverge only in plumbing (routing, static serving,
   environment). Anything else belongs in `src/dossier.py`.
 
-## Elasticsearch
+## The local index (was Elasticsearch)
 
-- Facets are a post_filter over the RRF window because this ES version
-  rejects sparse_vector nested in bool. A size=0 window collects NOTHING
-  for post_filter to gate — probes need a real, deep window.
+- The ES cluster expired; `src/local_index.py` serves `ui/edges.json`. It
+  implements ONLY the request shapes dossier/es_query send and raises
+  `UnsupportedQuery` on anything else — add a case there (with a test in
+  `tests/test_local_index.py`) whenever dossier grows a new query shape.
+- `dossier.make_client` is the local index; `src/es.py:make_client` is
+  still the real ES factory for offline scripts. Don't repoint
+  `es_query.make_client` — `src/es.py` re-exports it to the writers.
+- Every `ui/edges.json` row must pass `citation_reason`. If you rebuild it
+  (`scripts/export_edges.py`), the export picks the venue spelling each
+  quote uses so the gate reads the same words it read at build time.
+- Facets are a post_filter over the ranked window. A size=0 window collects
+  NOTHING for post_filter to gate — probes need a real, deep window.
 - When the gates empty the retrieval window, resolution fails first, so
   the unresolved path probes the UNGATED record to tell "facet emptied a
   real dossier" apart from "not in the record."

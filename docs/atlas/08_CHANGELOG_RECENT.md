@@ -8,6 +8,7 @@
 ## Changes by Category
 
 ### Other
+- The atlas recounts the tree after the audit landed
 - The latest click owns the rail; an article is not a branch
 - The card never borrows another room; a pin click always reaches the rail
 - A restaurant click never leaves the rail empty; the search survives its index
@@ -27,4 +28,3 @@
 - The ledger named a mentor "null"; the guard cleared the count, not the field
 - The share card pointed at a dead host: og:image follows production
 - Five findings from the review of #37, fixed
-- The constellation becomes the record: a fraction of the tree, named

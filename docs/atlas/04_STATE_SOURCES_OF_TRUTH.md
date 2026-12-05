@@ -1,13 +1,37 @@
 # State & Sources of Truth
 
-## Elasticsearch (the only product state)
+## The served corpus: `ui/edges.json` (the only product state)
+
+The hosted Elasticsearch trial cluster that held `bone-fides-edges` expired
+in December 2026 (its hostname is NXDOMAIN). The corpus was accumulated
+once and is read-only at request time, so it now ships as a committed file:
+
+- `ui/edges.json` (~3.8MB) — 4,838 cited moves, ES-doc-shaped (same fields
+  as `src/es.py:build_edge_doc`). Rebuilt from `ui/graph.json` by
+  `scripts/export_edges.py`; every row passes `citation_reason`
+  (locked by `tests/test_local_index.py`).
+- `src/local_index.py` serves it through the same `search()` / `count()`
+  interface `src/dossier.py` already called; `dossier.make_client` is that
+  local index. build.sh ships both into the Vercel bundle.
+- What the rebuild could not recover: the 4,474 moves that never passed the
+  display gate (never shown), the raw `date` text (`date` now carries the
+  surviving `year`; prose-only dates are gone, not guessed), and semantic
+  search (no embedding model locally; ranking is BM25 + fuzzy keyword).
+- `ui/graph.json` was built from ES; with ES gone, a future corpus update
+  needs a new ingest target before graph.json can be rebuilt.
+
+## Elasticsearch (historical — the cluster is gone)
 
 | Index | Role |
 |-------|------|
-| `bone-fides-edges` | The canonical corpus — 9,312 docs |
-| `bone-fides-tips` | Corrections inbox (open/resolved/rejected/ingested) |
+| `bone-fides-edges` | Was the canonical corpus — 9,312 docs; now `ui/edges.json` |
+| `bone-fides-tips` | Was the corrections inbox; tips currently have no storage |
 
-Edge mapping notes:
+The offline writers (`src/cli.py` ingest, `scripts/review_tips.py`,
+`scripts/build_graph.py`, the stamp scripts) still target ES through
+`src/es.py:make_client()` and fail without a cluster.
+
+Edge mapping notes (still the shape of every `ui/edges.json` row):
 
 - Facet and join fields are `keyword` (`role_bucket`, `era_bucket`,
   `venue_hoods`, `from_venue_key`, `to_venue_key`, `published_at`, ...);
@@ -21,7 +45,8 @@ Edge mapping notes:
 - `ensure_index` mapping repairs are allowlisted to four fields:
   `published_at`, `year`, `from_venue_key`, `to_venue_key`. Extend the
   allowlist deliberately.
-- Project scripts access the index through `src/es.py:make_client()`.
+- Offline scripts access ES through `src/es.py:make_client()`; the web
+  read path uses `dossier.make_client` (the local index).
 
 ## Curated human files (committed, hand-maintained)
 

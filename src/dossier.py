@@ -4,9 +4,15 @@ ui/server.py (local demo) and vercel-app/api/search.py (deployed function) are
 thin HTTP adapters around dispatch(). They used to be hand-kept copies of this
 module; now there is one implementation and nothing to keep in parity.
 
-Stdlib plus the elasticsearch client only. build.sh copies this file, its
-sibling imports, and the data files it reads into vercel-app/api/_lib/, so
-imports between them must stay relative.
+Stdlib only at request time. build.sh copies this file, its sibling imports,
+and the data files it reads into vercel-app/api/_lib/, so imports between them
+must stay relative.
+
+The read path is served by src/local_index.py from the committed
+ui/edges.json: the hosted Elasticsearch cluster expired and the corpus is
+read-only at request time. make_client below is that local index; the
+offline writers (ingest, tips review) still import the Elasticsearch factory
+from src.es.
 """
 import datetime
 import json
@@ -17,7 +23,8 @@ import traceback
 import unicodedata
 from urllib.parse import parse_qs, quote
 
-from .es_query import INDEX, TIPS_INDEX, ensure_tips_index, find_edges, make_client  # noqa: F401
+from .es_query import INDEX, TIPS_INDEX, ensure_tips_index, find_edges  # noqa: F401
+from .local_index import make_local_client as make_client  # noqa: F401
 from .roles import role_bucket
 from .venue_aliases import identity as _venue_identity, identity_words as _venue_identity_words
 from . import graph as _graph_mod
