@@ -52,7 +52,11 @@ def edge_key(doc):
 def connect(path=None):
     path = path or os.environ.get("CORPUS_DB") or DEFAULT_PATH
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    conn = sqlite3.connect(path)
+    conn = sqlite3.connect(path, timeout=10)
+    # Parallel recovery workers write concurrently; WAL + busy_timeout keep
+    # them from tripping over each other's transactions.
+    conn.execute("PRAGMA journal_mode=WAL")
+    conn.execute("PRAGMA busy_timeout=10000")
     conn.executescript(_SCHEMA)
     return conn
 
