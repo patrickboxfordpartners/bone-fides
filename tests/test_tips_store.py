@@ -52,6 +52,7 @@ class FakeNet:
 def oidc_env(monkeypatch):
     monkeypatch.setenv("VERCEL_OIDC_TOKEN", "oidc-jwt")
     monkeypatch.delenv("TIPS_BLOB_TOKEN", raising=False)
+    monkeypatch.delenv("VENUE_IMAGES_READ_WRITE_TOKEN", raising=False)
     monkeypatch.delenv("TIPS_BLOB_STORE_ID", raising=False)
 
 
@@ -88,9 +89,18 @@ def test_classic_token_skips_the_exchange(oidc_env, monkeypatch):
     assert net.put_calls()[0].get_header("Authorization") == "Bearer vercel_blob_rw_x"
 
 
+def test_injected_store_token_is_used_as_bearer_without_exchange(oidc_env, monkeypatch):
+    # The connected store injects this var; modern Blob tokens go as-is.
+    monkeypatch.setenv("VENUE_IMAGES_READ_WRITE_TOKEN", "eyJ2IjoidjIiIn0")
+    net = FakeNet()
+    tips_store.store_tip(_doc(), urlopen=net)
+    assert [c for c in net.calls if c.full_url == tips_store.OIDC_EXCHANGE] == []
+    assert net.put_calls()[0].get_header("Authorization") == "Bearer eyJ2IjoidjIiIn0"
+
+
 def test_missing_credentials_is_an_honest_error(monkeypatch):
-    monkeypatch.delenv("VERCEL_OIDC_TOKEN", raising=False)
-    monkeypatch.delenv("TIPS_BLOB_TOKEN", raising=False)
+    for var in ("VERCEL_OIDC_TOKEN", "TIPS_BLOB_TOKEN", "VENUE_IMAGES_READ_WRITE_TOKEN"):
+        monkeypatch.delenv(var, raising=False)
     with pytest.raises(tips_store.TipStoreError):
         tips_store.store_tip(_doc())
 

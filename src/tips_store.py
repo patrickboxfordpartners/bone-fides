@@ -39,17 +39,25 @@ def _store_id():
 
 
 def _token(urlopen):
-    """A Blob upload credential.
+    """A Blob upload credential, in precedence order:
 
-    A classic vercel_blob_rw_... token wins when present (local runs);
-    otherwise exchange the platform's VERCEL_OIDC_TOKEN, which is how every
-    Vercel function authenticates with a connected store."""
+    1. TIPS_BLOB_TOKEN — an explicit classic token (local runs, overrides).
+    2. VENUE_IMAGES_READ_WRITE_TOKEN — injected by the connected store; modern
+       Blob tokens travel as `Bearer` as-is.
+    3. A VERCEL_OIDC_TOKEN exchange at oidc.vercel.com/~token (audience
+       "blob") — the @vercel/oidc contract, when the platform exposes OIDC.
+    """
     classic = os.environ.get("TIPS_BLOB_TOKEN", "")
     if classic.startswith("vercel_blob_rw_"):
         return classic
+    store_token = os.environ.get("VENUE_IMAGES_READ_WRITE_TOKEN", "")
+    if store_token:
+        return store_token
     oidc = os.environ.get("VERCEL_OIDC_TOKEN", "")
     if not oidc:
-        raise TipStoreError("no Blob credential: VERCEL_OIDC_TOKEN is not set")
+        raise TipStoreError("no Blob credential: TIPS_BLOB_TOKEN, "
+                            "VENUE_IMAGES_READ_WRITE_TOKEN and "
+                            "VERCEL_OIDC_TOKEN are all unset")
     req = urllib.request.Request(
         OIDC_EXCHANGE,
         data=json.dumps({"token": oidc, "aud": "blob"}).encode(),
