@@ -106,8 +106,11 @@ def parse_extraction(raw, article_text=None):
         out.append(row)
     return out
 
-def extract_edges(client, article_text, model="mistral-large-latest"):
-    """Call Mistral chat with structured output; returns validated edge list."""
+def extract_edges(client, article_text, model="mistral-large-latest", with_usage=False):
+    """Call Mistral chat with structured output; returns validated edge list.
+
+    with_usage=True also returns the API's usage counts (prompt/completion
+    tokens) so a paid run can enforce a spend cap from actuals."""
     resp = client.chat.complete(
         model=model,
         messages=[
@@ -116,4 +119,9 @@ def extract_edges(client, article_text, model="mistral-large-latest"):
         ],
         response_format={"type": "json_schema", "json_schema": {"name": "edges", "schema": SCHEMA, "strict": True}},
     )
-    return parse_extraction(json.loads(resp.choices[0].message.content), article_text=article_text)
+    edges = parse_extraction(json.loads(resp.choices[0].message.content), article_text=article_text)
+    if not with_usage:
+        return edges
+    usage = getattr(resp, "usage", None)
+    return edges, {"prompt_tokens": getattr(usage, "prompt_tokens", 0) or 0,
+                   "completion_tokens": getattr(usage, "completion_tokens", 0) or 0}

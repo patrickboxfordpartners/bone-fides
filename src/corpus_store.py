@@ -92,6 +92,21 @@ def ingest_docs(docs, conn=None, source_url=None):
     return inserted, skipped
 
 
+def mark_source(url, edge_count, conn=None):
+    """Record a URL as extracted (even when it yielded no moves), so a
+    resume never pays for it again."""
+    own = conn is None
+    conn = conn or connect()
+    try:
+        conn.execute(
+            "INSERT OR REPLACE INTO sources(url, fetched_at, edge_count) "
+            "VALUES (?,?,?)", (url, datetime.now(timezone.utc).isoformat(), edge_count))
+        conn.commit()
+    finally:
+        if own:
+            conn.close()
+
+
 def done_urls(conn=None):
     """URLs already extracted — the resume ledger for a future run."""
     own = conn is None
