@@ -1,12 +1,15 @@
 """Build ui/graph.json, the committed graph file the showpiece views read.
 
-Reads every move from Elasticsearch (search_after pages of 5,000 — two
-requests today), runs src.graph_build.build() and writes the file through a
-temporary rename so a failed run cannot leave a half-written graph behind.
+Reads every move from the local corpus store (crawl/corpus.sqlite, written
+by ingest via src/corpus_store.py) — or, when no store exists, from the
+committed ui/edges.json — runs src.graph_build.build() and writes the file
+through a temporary rename so a failed run cannot leave a half-written
+graph behind. The ES cluster this once read from expired; it is no longer
+a dependency.
 
 The file is COMMITTED and ships in the function bundle, so a deploy never
-depends on Elasticsearch and the local demo and the deploy show the same
-graph. Re-run after each corpus update (after the gate, if it changed):
+depends on a live corpus service and the local demo and the deploy show the
+same graph. Re-run after each corpus update (after the gate, if it changed):
 
     .venv/bin/python scripts/build_graph.py
 
@@ -30,23 +33,18 @@ from src.cli import load_env  # noqa: E402
 load_env(os.path.join(BASE, ".env"))
 
 OUT = os.path.join(BASE, "ui", "graph.json")
-INDEX = "bone-fides-edges"
+EDGES_JSON = os.path.join(BASE, "ui", "edges.json")
 
 
 def load_edges():
-    from src.es import make_client
-    es = make_client()
-    out, after = [], None
-    while True:
-        body = {"size": 5000, "query": {"match_all": {}}, "sort": [{"_doc": "asc"}]}
-        if after is not None:
-            body["search_after"] = after
-        page = es.search(index=INDEX, body=body)["hits"]["hits"]
-        if not page:
-            break
-        out.extend(h["_source"] for h in page)
-        after = page[-1]["sort"]
-    return out
+    """The corpus, in precedence order: local write store, then the
+    committed served corpus."""
+    from src import corpus_store
+    if corpus_store.exists():
+        return corpus_store.all_docs()
+    with open(EDGES_JSON, encoding="utf-8") as f:
+        data = json.load(f)
+    return data["docs"] if isinstance(data, dict) else data
 
 
 def build_graph(edges):
@@ -107,12 +105,14 @@ def main(argv=None):
                    help="after writing the graph, refresh the per-tree share "
                         "cards: render changed kitchens with headless Chrome, "
                         "upload to the Blob store, rewrite ui/tree_cards.json")
-    p.add_argument("--edges", help="cached edges file instead of Elasticsearch")
+    p.add_argument("--edges", help="cached edges file instead of the local corpus store")
     a = p.parse_args(argv)
 
     if a.edges:
         with open(a.edges, encoding="utf-8") as f:
             edges = json.load(f)
+        if isinstance(edges, dict):  # ui/edges.json wraps docs
+            edges = edges.get("docs") or []
     else:
         edges = load_edges()
     print(f"loaded {len(edges)} moves")

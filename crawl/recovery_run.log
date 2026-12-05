@@ -1,5 +1,4 @@
-9256 urls, 4 already extracted, 9252 to go; cap $45.00 with mistral-large-latest
-  25 articles, 0 new edges, $0.069 spent (~$0.0028/article), 0 failures, 228s elapsed
-  50 articles, 0 new edges, $0.118 spent (~$0.0024/article), 0 failures, 406s elapsed
-  75 articles, 1 new edges, $0.184 spent (~$0.0024/article), 0 failures, 638s elapsed
-  100 articles, 2 new edges, $0.260 spent (~$0.0026/article), 0 failures, 922s elapsed
+9256 urls, 126 already extracted, 9130 to go; cap $45.00 with mistral-large-latest, 4 worker(s)
+  25 articles, 2 new edges, $0.096 spent (~$0.0038/article), 0 failures, 91s elapsed
+  50 articles, 2 new edges, $0.170 spent (~$0.0034/article), 0 failures, 153s elapsed
+  75 articles, 4 new edges, $0.278 spent (~$0.0037/article), 0 failures, 244s elapsed

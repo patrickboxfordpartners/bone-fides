@@ -8,6 +8,10 @@
 ## Changes by Category
 
 ### Other
+- Parallel recovery: --workers N with locked budget and WAL store (#52)
+- Fix recovery runner against mistralai 3.x and count billed-but-unparseable calls (#51)
+- Budget-capped corpus recovery runner (#50)
+- Local corpus write store: crawl/corpus.sqlite instead of ES (#49)
 - Blob boolean headers are "1"/"0", not "true"/"false" (#48)
 - Use the store-injected Blob token when the platform exposes no OIDC token
 - Store reader tips in Vercel Blob after the ES tips index died (#47)
@@ -24,7 +28,3 @@
 - 6: a mentor named null leaves the timeline, and the pipeline stops writing it
 - 5: publication dates are captured in principle and empty in fact
 - 4: the sources story matches the measured mix, and the score's divisor is named
-- 2: the precision disclosure states all three figures
-- 1: the funnel says what the graph actually draws
-- The card says whose tree it is; the map cannot lie about what it drew
-- The crawler rewrite anchors its match to the whole user agent
