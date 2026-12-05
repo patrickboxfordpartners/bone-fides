@@ -1473,7 +1473,7 @@ function render(q, edges, ms, ped, identity, roleFilter, serverFilter, graph){
   // chip re-runs the query without the role param (a refetch — the server
   // filtered the ES query itself, so the unfiltered rows aren't in hand)
   const rolebar = buckets.length > (anySv ? 0 : 1) || anySv || roleFilter ? `<div class="rolebar" role="group" aria-label="Filter chefs by role">` +
-    buckets.map(b => `<button type="button" class="rchip${roleFilter === b || (!roleFilter && svRole && b === svRole) ? ' on' : ''}" data-rolefilter="${esc(b)}" aria-pressed="${roleFilter === b}">${esc(BUCKET_LABEL[b] || b)}<b>${counts[b]}</b></button>`).join('') +
+    buckets.map(b => `<button type="button" class="rchip${roleFilter === b || (!roleFilter && svRole && b === svRole) ? ' on' : ''}" data-rolefilter="${esc(b)}" aria-pressed="${roleFilter === b || (!roleFilter && svRole === b)}">${esc(BUCKET_LABEL[b] || b)}<b>${counts[b]}</b></button>`).join('') +
     (roleFilter || anySv ? `<button type="button" class="rchip" data-rolefilter="" aria-pressed="false">all</button>` : '') +
     `</div>` : '';
 
