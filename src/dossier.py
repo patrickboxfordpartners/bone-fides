@@ -23,8 +23,9 @@ import traceback
 import unicodedata
 from urllib.parse import parse_qs, quote
 
-from .es_query import INDEX, TIPS_INDEX, ensure_tips_index, find_edges  # noqa: F401
+from .es_query import INDEX, find_edges  # noqa: F401
 from .local_index import make_local_client as make_client  # noqa: F401
+from . import tips_store
 from .roles import role_bucket
 from .venue_aliases import identity as _venue_identity, identity_words as _venue_identity_words
 from . import graph as _graph_mod
@@ -1904,8 +1905,10 @@ def _booking_key(name):
 def _tip(es, ip, body_bytes):
     """Reader-submitted correction or source tip -> tips inbox.
 
-    Queue, not corpus: nothing here enters the lineage index without the
-    citation gate and a human triage pass (scripts/review_tips.py)."""
+    Queue, not corpus: nothing here enters the lineage corpus without the
+    citation gate and a human triage pass (scripts/review_tips.py).
+    Storage is Vercel Blob (src/tips_store.py) — the old ES index is gone
+    and the function filesystem is read-only."""
     if not body_bytes or len(body_bytes) > 4096:
         return _json_response(400, {"error": "invalid body"})
     try:
@@ -1916,8 +1919,11 @@ def _tip(es, ip, body_bytes):
     if not ok:
         return _json_response(400, {"error": doc_or_err})
     if doc_or_err is not None:  # None = honeypot: accepted silently, never stored
-        ensure_tips_index(es)
-        es.index(index=TIPS_INDEX, document=doc_or_err, refresh=False)
+        try:
+            tips_store.store_tip(doc_or_err)
+        except Exception:
+            traceback.print_exc()
+            return _json_response(503, {"error": "the tip couldn't be saved right now — please try again later"})
     return _json_response(200, {"ok": True})
 
 

@@ -483,7 +483,7 @@ def generate_repo_map() -> str:
 | Add or change a facet (role/era/hood) | `src/roles.py` / `src/eras.py` / `src/hoods.py`, then `src/dossier.py` exposes them — both servers dispatch through it |
 | Venue identity / aliasing | `src/venue_aliases.py` + `ui/venue_aliases.json` (human rulings override formatting folds) |
 | Ingest new sources | `READING-LIST.md` (3-column table) then `python -m src.cli ingest` (`src/cli.py`, `src/pipeline.py`) |
-| Tips triage (corrections inbox) | `scripts/review_tips.py`; tips were stored in ES index `bone-fides-tips`, never auto-ingested — that cluster is gone and `POST /api/tip` currently 500s (no storage) |
+| Tips triage (corrections inbox) | `scripts/review_tips.py` reads/marks `tips/` blobs in the venue-images Vercel Blob store; the function writes them via `src/tips_store.py`. Never auto-ingested |
 | UI changes (explorer/landing/method) | `ui/*.html` per `DESIGN.md`; `vercel-app/build.sh` assembles the deploy dir from ui/ at build time |
 | Venue photo discovery / attribution | `src/venue_images.py` + `scripts/backfill_images.py` (official sites only, license-clean); publish via `scripts/publish_venue_images.py` |
 | Corpus backfill / re-stamping | `scripts/stamp_role_buckets.py`, `scripts/stamp_era_hoods.py`, `scripts/stamp_score_sample.py` |

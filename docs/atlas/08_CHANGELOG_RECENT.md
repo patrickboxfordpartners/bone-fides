@@ -8,6 +8,7 @@
 ## Changes by Category
 
 ### Other
+- Serve the lineage corpus from a committed file after the ES trial expired (#46)
 - The atlas recounts the tree after the audit landed
 - The latest click owns the rail; an article is not a branch
 - The card never borrows another room; a pin click always reaches the rail
@@ -27,4 +28,3 @@
 - A card for every kitchen in the ledger, and a share that opens the dossier
 - The ledger named a mentor "null"; the guard cleared the count, not the field
 - The share card pointed at a dead host: og:image follows production
-- Five findings from the review of #37, fixed

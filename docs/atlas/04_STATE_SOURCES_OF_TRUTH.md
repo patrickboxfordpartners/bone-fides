@@ -25,7 +25,7 @@ once and is read-only at request time, so it now ships as a committed file:
 | Index | Role |
 |-------|------|
 | `bone-fides-edges` | Was the canonical corpus — 9,312 docs; now `ui/edges.json` |
-| `bone-fides-tips` | Was the corrections inbox; tips currently have no storage |
+| `bone-fides-tips` | Was the corrections inbox; replaced by `tips/` JSON blobs in the Vercel Blob store (`src/tips_store.py`) |
 
 The offline writers (`src/cli.py` ingest, `scripts/review_tips.py`,
 `scripts/build_graph.py`, the stamp scripts) still target ES through
