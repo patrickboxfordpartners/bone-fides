@@ -8,6 +8,7 @@
 ## Changes by Category
 
 ### Other
+- A wide family is a long outline, not a chart
 - A record of rankings, and a report of the record, join the site
 - A dry run counts photos without asking anyone for a passport
 - The publisher's own lockstep test moves with its new signature
@@ -27,4 +28,3 @@
 - Citation gate: widen the display gate with a labelled-sample proof (96.5%) (#25)
 - Bank the flagship plan and mockups (docs only) (#24)
 - Touch layout: clear the 'View as tree' rows and the Instagram badge (#23)
-- Explorer UX: lead with the dossier, book from it, keep to the palette (#22)

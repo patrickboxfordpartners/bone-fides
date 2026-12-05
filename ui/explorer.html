@@ -53,7 +53,7 @@
 /* /bf:chrome */
   :root {
     --bg:#171310; --bg2:#1f1a15; --ink:#efe6d3; --dim:#9b8f7c; --faint:rgba(239,230,211,.14);
-    --accent:#d08152; --gold:#c2a05a; --stargold:#efd9a0; --ok:#8fb996; --bad:#d9776b;
+    --accent:#d08152; --gold:#c2a05a; --stargold:#efd9a0; --ok:#8fb996; --bad:#d9776b; --dotsep:#54493a;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { -webkit-font-smoothing: antialiased; }
@@ -78,14 +78,14 @@
   .seg { display: none; }
 
   /* ── Rail head ────────────────────────────── */
-  .railmeta { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 12px;
+  .railmeta { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 18px;
               border-bottom: 1px solid var(--faint); font-size: 10.5px; color: var(--dim);
               letter-spacing: .2em; text-transform: uppercase; }
   .railmeta .stats b { color: var(--gold); font-weight: 600; }
   h1 { font-size: 42px; line-height: 1; font-weight: 380; letter-spacing: -.01em; margin: 22px 0 10px; }
   h1.vh, .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   h1 em { color: var(--accent); font-style: italic; font-weight: 500; }
-  .tagline { font-size: 15px; color: var(--dim); line-height: 1.5; font-weight: 350; }
+  .tagline { font-size: 15px; color: var(--dim); line-height: 1.5; font-weight: 350; margin: 14px 0 26px; }
   .tagline b { color: var(--ink); font-weight: 480; }
   /* After a trace the introduction has done its job: fold it away so the
      dossier starts near the top instead of below the fold. */
@@ -96,7 +96,7 @@
   body.has-dossier .roster { margin-top: 22px; }
 
   /* ── Search ───────────────────────────────── */
-  .searchbar { display: flex; gap: 12px; margin: 26px 0 0; position: relative; }
+  .searchbar { display: flex; gap: 12px; margin: 0; position: relative; }
   input#q { flex: 1; font: 350 19px/1 'Fraunces', Georgia, serif; padding: 13px 2px;
             border: 0; border-bottom: 1px solid var(--faint); background: transparent; color: var(--ink); }
   input#q::placeholder { color: #7d7361; font-style: italic; }
@@ -116,12 +116,12 @@
               display: flex; align-items: center; }
   .sugg div + div { border-top: 1px solid var(--faint); }
   .sugg div:hover, .sugg div[aria-selected="true"] { background: rgba(208,129,82,.14); color: var(--accent); }
-  .chips { display: flex; gap: 4px 16px; flex-wrap: wrap; margin: 16px 0 30px; align-items: baseline; }
+  .chips { display: flex; gap: 4px 16px; flex-wrap: wrap; margin: 18px 0 34px; align-items: baseline; }
   .chips .lbl { font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--dim); margin-right: 4px; }
   .chip { font: 400 14.5px 'Fraunces', Georgia, serif; border: 0; background: none; cursor: pointer; color: var(--dim);
           padding: 0; border-bottom: 1px solid transparent; }
   .chip:hover { color: var(--accent); border-bottom-color: var(--accent); }
-  #chips .chip:not(:last-of-type)::after { content: '·'; color: #54493a; margin-left: 16px; }
+  #chips .chip:not(:last-of-type)::after { content: '·'; color: var(--dotsep); margin-left: 16px; }
   /* ── watchlist: "My kitchens" tray + the dossier bookmark star ── */
   .watchtray { margin: -22px 0 30px; }
   .watchtray .chip { color: var(--accent); }
@@ -142,7 +142,7 @@
   .copybtn.done { color: var(--ok); border-color: var(--ok); }
 
   /* ── Michelin roster: the starred kitchens, browsable without the map ── */
-  .roster { margin: 0 0 30px; border-top: 1px solid var(--faint); }
+  .roster { margin: 0 0 34px; border-top: 1px solid var(--faint); }
   .rosterhead { display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
                 width: 100%; padding: 12px 0; background: none; border: 0; cursor: pointer;
                 color: var(--dim); font: 400 10.5px 'Fraunces', Georgia, serif;
@@ -307,9 +307,6 @@
   @media (max-width: 900px) {
     .stagehint { white-space: normal; text-align: center; line-height: 1.5; text-overflow: clip; }
   }
-  .railfoot { margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--faint);
-              color: var(--dim); font-size: 12px; line-height: 1.6; font-weight: 350; }
-  .railfoot b { color: var(--ink); font-weight: 550; }
 
   /* ── corrections: a quiet door, not a banner ── */
   .flaglink { background: none; border: 0; padding: 2px 0; color: var(--dim); font: italic 350 12.5px 'Fraunces', Georgia, serif;
@@ -429,7 +426,7 @@
     :root { --bg: #fff; --bg2: #fff; --ink: #1a1613; --dim: #5c554d; --faint: #d8d2c8;
             --accent: #a05a2c; --gold: #8a6d1f; --ok: #2e6b3f; --bad: #9c3325; --stargold: #8a6d1f; }
     body { background: #fff; color: var(--ink); overflow: visible; }
-    .stage, .searchbar, .roster, .chips, .watchtray, .railmeta, .railfoot,
+    .stage, .searchbar, .roster, .chips, .watchtray, .railmeta,
     .legend, .rolebar, .facetbar, .viewtoggle, .flagrow, .flaglink, .watchbtn, .copybtn, .bookrow,
     .sugg, .seg, .mapcontrols { display: none !important; }
     .app { display: block; height: auto; }
@@ -545,10 +542,6 @@
 
     <div id="card" class="card" aria-live="polite" aria-busy="false">
       <div class="empty" id="idle-copy">Search one kitchen.</div>
-    </div>
-
-    <div class="railfoot">
-      Every move is extracted from cited food journalism and every edge links to its source.
     </div>
   </aside>
 
@@ -747,12 +740,6 @@ document.getElementById('dateline').textContent =
 fetch('/api/stats').then(r=>r.json()).then(d => {
   document.getElementById('stats').innerHTML =
     `<b>${d.edges}</b> moves · <b>${d.people}</b> chefs · <b>${d.venues}</b> kitchens · <b>${d.sources}</b> sources`;
-  const idle = document.getElementById('idle-copy');
-  if(idle && CARD.dataset.mode !== 'result'){
-    const moves = Number(d.edges).toLocaleString('en-US');
-    const chefs = Number(d.people).toLocaleString('en-US');
-    idle.textContent = `The graph holds ${moves} cited chef moves across ${chefs} chefs. Search one kitchen.`;
-  }
 }).catch(()=>{});
 
 // ── mobile view switch (List | Map) ──
