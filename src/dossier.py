@@ -1093,14 +1093,34 @@ _HOOD_VOCAB = {
 }
 # coverage notes travel with every facet-filtered payload (the corpus's dates
 # and SF-placeable venues are partial; the filter must say so).
-# NOTE: these strings describe the RAW field coverage — dates are present on
-# ~15.6% of edges, neighborhood stamps on ~41% — but the era filter itself
-# runs on era_bucket, which only 12.5% of edges carry (a date that yields no
-# citable year gets no bucket). The era note therefore overstates what the
-# filter can see by ~3 points. Tighten both strings to the filter's real
-# reach when the methodology page lands.
-_ERA_COVERAGE = "dates on 15% of cited moves"
-_HOOD_COVERAGE = "neighborhoods on 43% of cited moves"
+# Fallbacks only: the era/hood facet notes are derived live from the
+# method() coverage (the same figures /api/numbers serves), so they drift
+# with the corpus instead of going stale. The era note describes the raw
+# date field — the filter itself runs on era_bucket, which a date that
+# yields no citable year never gets.
+_ERA_COVERAGE = "dates on 16% of cited moves"
+_HOOD_COVERAGE = "neighborhoods on 41% of cited moves"
+
+
+def _coverage_notes(es):
+    """The era/hood facet disclosure strings, measured not asserted: the
+    share of cited moves carrying a date and a neighborhood, from the
+    same cached coverage /api/method and /api/numbers report. A
+    coverage read that fails (degraded index, restricted test client)
+    falls back to the static strings — the note is a disclosure, never
+    a reason to fail the dossier."""
+    try:
+        cov = (method(es) or {}).get("coverage") or {}
+    except Exception:
+        cov = {}
+    n = cov.get("edges") or 0
+    if not n:
+        return _ERA_COVERAGE, _HOOD_COVERAGE
+    era = "dates on %d%% of cited moves" % round(
+        100 * (cov.get("date") or 0) / n)
+    hood = "neighborhoods on %d%% of cited moves" % round(
+        100 * (cov.get("venue_hoods") or 0) / n)
+    return era, hood
 
 
 def _same_loose(a, b):
@@ -1185,12 +1205,13 @@ def assemble_dossier(q, lin, role=None, era=None, hood=None, es=None):
                        "pedigree": None, "facet_empty": True}
                 if role:
                     out["role_filter"] = role
+                era_note, hood_note = _coverage_notes(es)
                 if era:
                     out["era_filter"] = era
-                    out["era_coverage"] = _ERA_COVERAGE
+                    out["era_coverage"] = era_note
                 if hood:
                     out["hood_filter"] = hood
-                    out["hood_coverage"] = _HOOD_COVERAGE
+                    out["hood_coverage"] = hood_note
                 return out
         return {"query": q, "resolved": False, "lineage": [], "identity": [], "pedigree": None}
     scoped = []
@@ -1228,12 +1249,13 @@ def assemble_dossier(q, lin, role=None, era=None, hood=None, es=None):
                    or None if es else None}
             if role:
                 out["role_filter"] = role
+            era_note, hood_note = _coverage_notes(es)
             if era:
                 out["era_filter"] = era
-                out["era_coverage"] = _ERA_COVERAGE
+                out["era_coverage"] = era_note
             if hood:
                 out["hood_filter"] = hood
-                out["hood_coverage"] = _HOOD_COVERAGE
+                out["hood_coverage"] = hood_note
             return out
         return {"query": q, "resolved": False, "lineage": [], "identity": [], "pedigree": None}
     cl2 = identity(scoped) if scoped else []

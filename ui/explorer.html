@@ -817,8 +817,6 @@ let serverRole = null;
 // facet coverage notes (roadmap 4.4) — travel from the server too, but these
 // constants keep the chips self-explanatory even when render() is called
 // with kept data
-const ERA_COVERAGE = 'dates on 15% of cited moves';
-const HOOD_COVERAGE = 'neighborhoods on 43% of cited moves';
 let serverEra = null;
 let serverHood = null;
 let lastRunQ = null;
@@ -935,7 +933,8 @@ async function run(opts){
     scrollResultIntoView();
     return;
   }
-  lastDossier = { q, lineage: d.lineage, ms: performance.now() - t0, ped: d.pedigree, identity: d.identity, graph: d.graph || null };
+  lastDossier = { q, lineage: d.lineage, ms: performance.now() - t0, ped: d.pedigree, identity: d.identity, graph: d.graph || null,
+                  eraCov: d.era_coverage || null, hoodCov: d.hood_coverage || null };
   dossierBooking = d.booking || null;
   render(q, d.lineage, performance.now() - t0, d.pedigree, d.identity, null,
          { role: d.role_filter || null, era: d.era_filter || null, hood: d.hood_filter || null,
@@ -986,7 +985,7 @@ document.addEventListener('click', e => {
     const d = lastDossier;
     render(d.q, d.lineage, d.ms, d.ped, d.identity, b,
            { role: null, era: serverEra, hood: serverHood,
-             eraCoverage: ERA_COVERAGE, hoodCoverage: HOOD_COVERAGE },
+             eraCoverage: d.eraCov, hoodCoverage: d.hoodCov },
            d.graph || null);
     return;
   }
@@ -1480,12 +1479,13 @@ function render(q, edges, ms, ped, identity, roleFilter, serverFilter, graph){
   // era/hood facet disclosure (roadmap 4.4): active server filters render as
   // removable chips with their honest coverage note — the corpus's dates and
   // SF-placeable venues are partial, and the dossier must say so or it lies
-  // by omission. Coverage percentages come from the server payload (they
-  // drift as the corpus grows); the constants are only a fallback.
+  // by omission. The coverage note travels with each payload (the server
+  // derives it from the measured coverage, so it drifts with the corpus
+  // instead of going stale); a payload without a note shows none.
   const facetBits = [];
   if(svRole) facetBits.push({ k: 'role', label: 'role: ' + (BUCKET_LABEL[svRole] || svRole), note: '' });
-  if(svEra) facetBits.push({ k: 'era', label: 'era: ' + svEra, note: (serverFilter && serverFilter.eraCoverage) || ERA_COVERAGE });
-  if(svHood) facetBits.push({ k: 'hood', label: 'hood: ' + svHood, note: (serverFilter && serverFilter.hoodCoverage) || HOOD_COVERAGE });
+  if(svEra) facetBits.push({ k: 'era', label: 'era: ' + svEra, note: (serverFilter && serverFilter.eraCoverage) || '' });
+  if(svHood) facetBits.push({ k: 'hood', label: 'hood: ' + svHood, note: (serverFilter && serverFilter.hoodCoverage) || '' });
   // coverage notes render as a visible hint line beside the chips, not just
   // chip title text — touch users have no hover, and an era-filtered dossier
   // must disclose "dates on 15% of cited moves" without a pointer.
