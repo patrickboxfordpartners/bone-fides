@@ -335,12 +335,13 @@
   .forpress a { display: inline-flex; min-height: 44px; align-items: center; }
 
   /* ── The ring emblem: the share card's drawing, alive on the page ──
-     Decorative only: aria-hidden, no names, no figures, no interaction.
-     It draws in once when the section first enters the viewport; without
-     JavaScript it rests in its final state, and reduced motion skips
-     straight there too. */
-  .ringmark { position: absolute; right: 0; top: 50%; transform: translateY(-50%);
-              width: min(280px, 26vw); height: auto; }
+     Built from the live tree payload: every dot a real kitchen at its
+     real generation, every line a cited move. The outline remains the
+     reading interface; this is the summary, drawn small. It draws in
+     once when the section first enters the viewport, then wheels very
+     slowly — paused on hover or focus, stilled by reduced motion. */
+  .ringwrap { position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 320px; }
+  .ringmark { display: block; width: 100%; height: auto; }
   .ringmark .rg { fill: none; stroke: var(--faint); }
   .ringmark .re { fill: none; stroke: var(--dim); stroke-width: 1; stroke-linecap: round; }
   .ringmark .re.s { stroke: var(--gold); }
@@ -348,14 +349,23 @@
   .ringmark .rc { fill: var(--accent); }
   .ringmark .dt { fill: var(--accent); }
   .ringmark .dt.g { fill: var(--stargold); }
+  .ringmark .hit { fill: transparent; pointer-events: all; }
+  .ringmark a { cursor: pointer; }
+  .ringcap { margin-top: 12px; min-height: 21px; text-align: center; font-size: 13px;
+             font-style: italic; color: var(--dim); line-height: 1.5; }
+  .ringcap b { color: var(--ink); font-weight: 480; font-style: normal; }
   @keyframes bf-ring-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
   @keyframes bf-ring-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes bf-ring-spin { to { transform: rotate(360deg); } }
   .closecta.seen .ringmark .rg { stroke-dasharray: 1; stroke-dashoffset: 1;
     animation: bf-ring-draw .8s ease-out forwards; }
   .closecta.seen .ringmark .re { stroke-dasharray: 1; stroke-dashoffset: 1;
     animation: bf-ring-draw .6s ease-out forwards; }
   .closecta.seen .ringmark .rd, .closecta.seen .ringmark .rc,
   .closecta.seen .ringmark .dt { opacity: 0; animation: bf-ring-in .35s ease-out forwards; }
+  .spin { transform-box: view-box; transform-origin: 190px 190px; }
+  .closecta.seen .spin { animation: bf-ring-spin 240s linear infinite; }
+  .ringwrap:hover .spin, .ringwrap:focus-within .spin { animation-play-state: paused; }
 
   /* ── Wide → narrow ───────────────────────── */
   @media (max-width: 899px) {
@@ -369,8 +379,8 @@
     .ltree .kd { white-space: normal; display: block; padding-left: 0; }
     .barcell .bar { display: none; }
     .barcell { justify-content: flex-end; }
-    .ringmark { position: static; transform: none; width: 150px; display: block;
-                margin: 0 auto 34px; }
+    .ringwrap { position: static; transform: none; width: 200px; margin: 0 auto 34px; }
+    .ringcap { display: none; }
   }
   @media (max-width: 640px) {
     .stats { grid-template-columns: repeat(2, 1fr); }
@@ -386,6 +396,7 @@
     .closecta.seen .ringmark .rg, .closecta.seen .ringmark .re { stroke-dashoffset: 0; }
     .closecta.seen .ringmark .rd, .closecta.seen .ringmark .rc,
     .closecta.seen .ringmark .dt { opacity: 1; }
+    .closecta.seen .spin { animation: none; }
   }
 </style>
 </head>
@@ -575,74 +586,10 @@
 
   <!-- ── Closing CTA ────────────────────────── -->
   <section class="wrap closecta">
-    <svg class="ringmark" viewBox="0 0 280 280" width="280" height="280" aria-hidden="true" focusable="false">
-    <circle class="rg" cx="140" cy="140" r="42" pathLength="1" style="animation-delay:0s"/>
-    <circle class="rg" cx="140" cy="140" r="84" pathLength="1" style="animation-delay:.18s"/>
-    <circle class="rg" cx="140" cy="140" r="126" pathLength="1" style="animation-delay:.36s"/>
-    <circle class="rd" cx="140" cy="140" r="10" style="animation-delay:.25s"/>
-    <circle class="rc" cx="140" cy="140" r="4" style="animation-delay:.25s"/>
-    <path class="re" pathLength="1" d="M140.0,140.0 L182.0,140.0" style="animation-delay:.4s"/>
-    <path class="re" pathLength="1" d="M140.0,140.0 L109.0,168.4" style="animation-delay:.44s"/>
-    <path class="re" pathLength="1" d="M140.0,140.0 L143.7,98.2" style="animation-delay:.48s"/>
-    <path class="re" pathLength="1" d="M140.0,140.0 L165.6,173.3" style="animation-delay:.52s"/>
-    <path class="re" pathLength="1" d="M140.0,140.0 L98.6,132.7" style="animation-delay:.56s"/>
-    <path class="re" pathLength="1" d="M140.0,140.0 L175.4,117.4" style="animation-delay:.6s"/>
-    <path class="re s" pathLength="1" d="M182.0,140.0 L221.9,158.8" style="animation-delay:.55s"/>
-    <path class="re s" pathLength="1" d="M182.0,140.0 L205.6,192.4" style="animation-delay:.6s"/>
-    <path class="re s" pathLength="1" d="M182.0,140.0 L176.4,215.7" style="animation-delay:.65s"/>
-    <path class="re" pathLength="1" d="M165.6,173.3 L74.3,192.3" style="animation-delay:.6s"/>
-    <path class="re" pathLength="1" d="M165.6,173.3 L58.1,158.6" style="animation-delay:.65s"/>
-    <path class="re" pathLength="1" d="M165.6,173.3 L58.1,121.2" style="animation-delay:.7s"/>
-    <path class="re s" pathLength="1" d="M205.6,192.4 L243.6,211.7" style="animation-delay:.75s"/>
-    <path class="re s" pathLength="1" d="M205.6,192.4 L139.8,266.0" style="animation-delay:.81s"/>
-    <path class="re s" pathLength="1" d="M205.6,192.4 L36.2,211.4" style="animation-delay:.87s"/>
-    <circle class="dt" cx="182.0" cy="140.0" r="3" style="animation-delay:.55s"/>
-    <circle class="dt" cx="109.0" cy="168.4" r="3" style="animation-delay:.6s"/>
-    <circle class="dt" cx="143.7" cy="98.2" r="3" style="animation-delay:.65s"/>
-    <circle class="dt" cx="165.6" cy="173.3" r="3" style="animation-delay:.7s"/>
-    <circle class="dt" cx="98.6" cy="132.7" r="3" style="animation-delay:.75s"/>
-    <circle class="dt" cx="175.4" cy="117.4" r="3" style="animation-delay:.8s"/>
-    <circle class="dt" cx="221.9" cy="158.8" r="2.4" style="animation-delay:.85s"/>
-    <circle class="dt" cx="205.6" cy="192.4" r="2.4" style="animation-delay:.89s"/>
-    <circle class="dt" cx="176.4" cy="215.7" r="2.4" style="animation-delay:.92s"/>
-    <circle class="dt" cx="139.9" cy="224.0" r="2.4" style="animation-delay:.96s"/>
-    <circle class="dt" cx="103.5" cy="215.7" r="2.4" style="animation-delay:.99s"/>
-    <circle class="dt" cx="74.3" cy="192.3" r="2.4" style="animation-delay:1.03s"/>
-    <circle class="dt" cx="58.1" cy="158.6" r="2.4" style="animation-delay:1.06s"/>
-    <circle class="dt" cx="58.1" cy="121.2" r="2.4" style="animation-delay:1.1s"/>
-    <circle class="dt" cx="74.4" cy="87.6" r="2.4" style="animation-delay:1.13s"/>
-    <circle class="dt" cx="103.6" cy="64.3" r="2.4" style="animation-delay:1.17s"/>
-    <circle class="dt" cx="140.1" cy="56.0" r="2.4" style="animation-delay:1.2s"/>
-    <circle class="dt" cx="176.5" cy="64.3" r="2.4" style="animation-delay:1.23s"/>
-    <circle class="dt" cx="205.7" cy="87.7" r="2.4" style="animation-delay:1.27s"/>
-    <circle class="dt" cx="221.9" cy="121.4" r="2.4" style="animation-delay:1.3s"/>
-    <circle class="dt" cx="265.1" cy="155.4" r="2.2" style="animation-delay:1.34s"/>
-    <circle class="dt" cx="257.8" cy="184.8" r="2.2" style="animation-delay:1.37s"/>
-    <circle class="dt g" cx="243.6" cy="211.7" r="2.2" style="animation-delay:1.4s"/>
-    <circle class="dt" cx="223.4" cy="234.4" r="2.2" style="animation-delay:1.43s"/>
-    <circle class="dt" cx="198.4" cy="251.6" r="2.2" style="animation-delay:1.46s"/>
-    <circle class="dt" cx="170.0" cy="262.4" r="2.2" style="animation-delay:1.49s"/>
-    <circle class="dt" cx="139.8" cy="266.0" r="2.2" style="animation-delay:1.52s"/>
-    <circle class="dt g" cx="109.7" cy="262.3" r="2.2" style="animation-delay:1.55s"/>
-    <circle class="dt" cx="81.3" cy="251.5" r="2.2" style="animation-delay:1.58s"/>
-    <circle class="dt" cx="56.3" cy="234.2" r="2.2" style="animation-delay:1.61s"/>
-    <circle class="dt" cx="36.2" cy="211.4" r="2.2" style="animation-delay:1.64s"/>
-    <circle class="dt" cx="22.1" cy="184.5" r="2.2" style="animation-delay:1.67s"/>
-    <circle class="dt g" cx="14.9" cy="155.0" r="2.2" style="animation-delay:1.7s"/>
-    <circle class="dt" cx="14.9" cy="124.6" r="2.2" style="animation-delay:1.73s"/>
-    <circle class="dt" cx="22.2" cy="95.2" r="2.2" style="animation-delay:1.76s"/>
-    <circle class="dt" cx="36.4" cy="68.3" r="2.2" style="animation-delay:1.79s"/>
-    <circle class="dt" cx="56.6" cy="45.6" r="2.2" style="animation-delay:1.82s"/>
-    <circle class="dt g" cx="81.6" cy="28.4" r="2.2" style="animation-delay:1.85s"/>
-    <circle class="dt" cx="110.0" cy="17.6" r="2.2" style="animation-delay:1.88s"/>
-    <circle class="dt" cx="140.2" cy="14.0" r="2.2" style="animation-delay:1.91s"/>
-    <circle class="dt" cx="170.3" cy="17.7" r="2.2" style="animation-delay:1.94s"/>
-    <circle class="dt" cx="198.7" cy="28.5" r="2.2" style="animation-delay:1.97s"/>
-    <circle class="dt g" cx="223.7" cy="45.8" r="2.2" style="animation-delay:2s"/>
-    <circle class="dt" cx="243.8" cy="68.6" r="2.2" style="animation-delay:2.03s"/>
-    <circle class="dt" cx="257.9" cy="95.5" r="2.2" style="animation-delay:2.06s"/>
-    <circle class="dt" cx="265.1" cy="125.0" r="2.2" style="animation-delay:2.09s"/>
-    </svg>
+        <div class="ringwrap">
+      <svg class="ringmark" viewBox="0 0 380 380" role="group" aria-label="One family tree, drawn small"></svg>
+      <p class="ringcap" id="ringcap">One family tree, drawn small · hover a dot</p>
+    </div>
     <h2>Pick a kitchen. <em>Follow the line.</em></h2>
     <p class="sub">Start with a restaurant you love, a chef you follow, or a kitchen that closed.</p>
     <form class="searchbar" role="search" action="/explorer">
@@ -849,6 +796,174 @@ window.addEventListener('DOMContentLoaded', function () {
       ol.appendChild(li3);
     }
     renderBranchCard(d.root, d.children, d.summary);
+    buildRing(d);
+  }
+
+  /* ── The closecta emblem: a fraction of the featured tree, drawn small ──
+     Ring one is complete — every kitchen one cited move out. Beyond it,
+     only the widest branches are drawn, and the caption says so with the
+     real counts. Every dot that IS drawn is a real kitchen at its real
+     generation and every line is one of its cited moves; a hover names it.
+     The full outline remains the reading interface, one click away. */
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function svgEl(tag, attrs) {
+    var e = document.createElementNS(SVGNS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+  function buildRing(d) {
+    var svg = document.querySelector('.ringmark');
+    var cap = $('ringcap');
+    if (!svg || !d.resolved) return;
+    svg.setAttribute('aria-label', 'A fraction of the ' + d.root.name +
+      ' family tree, drawn small');
+    svg.innerHTML = '';
+    var CX = 190, CY = 190, RADII = [54, 102, 148];
+    var spin = svgEl('g', { 'class': 'spin' });
+    svg.appendChild(spin);
+    RADII.forEach(function (r, i) {
+      var c = svgEl('circle', { 'class': 'rg', cx: CX, cy: CY, r: r, pathLength: 1 });
+      c.style.animationDelay = (i * 0.18) + 's';
+      spin.appendChild(c);
+    });
+
+    function size(n) {
+      var s = 1;
+      (n.children || []).forEach(function (c) { s += size(c); });
+      return s;
+    }
+    var total = d.children.reduce(function (a, c) { return a + size(c); }, 0) || 1;
+    var nodes = {}, ei = 0, di = 0, nDots = 0;
+
+    function edge(p, q, gold) {
+      var mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2;
+      var bx = CX + (mx - CX) * 1.1, by = CY + (my - CY) * 1.1;
+      var e = svgEl('path', { 'class': 're' + (gold ? ' s' : ''), pathLength: 1,
+        d: 'M' + p[0].toFixed(1) + ',' + p[1].toFixed(1) +
+           ' Q' + bx.toFixed(1) + ',' + by.toFixed(1) +
+           ' ' + q[0].toFixed(1) + ',' + q[1].toFixed(1) });
+      e.style.animationDelay = Math.min(0.45 + ei * 0.008, 1.3).toFixed(2) + 's';
+      ei++;
+      spin.appendChild(e);
+    }
+    function dot(p, r, node, focusable) {
+      var a = document.createElementNS(SVGNS, 'a');
+      a.setAttribute('href', dossierHref(node.name));
+      a.setAttribute('data-n', node.name);
+      if (focusable) {
+        a.setAttribute('aria-label', node.name +
+          (node.stars ? ', ' + L.starsLabel(node.stars) : '') +
+          ((node.via && node.via[0]) ? ', via ' + node.via[0].person : ''));
+      } else {
+        a.setAttribute('tabindex', '-1');
+        a.setAttribute('aria-hidden', 'true');
+      }
+      var dt = svgEl('circle', { 'class': 'dt' + (node.stars ? ' g' : ''),
+        cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: r });
+      dt.style.animationDelay = Math.min(0.8 + di * 0.012, 1.8).toFixed(2) + 's';
+      a.appendChild(dt);
+      a.appendChild(svgEl('circle', { 'class': 'hit',
+        cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: r * 3 }));
+      nodes[node.name] = node;
+      di++; nDots++;
+      spin.appendChild(a);
+    }
+    function angleAt(theta, gen) {
+      return [CX + RADII[gen] * Math.cos(theta), CY + RADII[gen] * Math.sin(theta)];
+    }
+
+    /* a branch's share of the circle is its subtree's share, so the
+       widest branches own the widest lanes and nothing overlaps */
+    var acc = 0;
+    var seats = d.children.map(function (c) {
+      var span = 2 * Math.PI * size(c) / total;
+      var s = { start: acc, span: span, theta: acc + span / 2 };
+      acc += span;
+      return s;
+    });
+    function widest(list, n) {
+      return list.slice().sort(function (a, b) { return (b.below || 0) - (a.below || 0); })
+        .slice(0, n);
+    }
+    var wide1 = widest(d.children, 3);
+    var wide2 = [];
+    wide1.forEach(function (b) { wide2 = wide2.concat(b.children || []); });
+    var wide3 = widest(wide2, 3);
+
+    d.children.forEach(function (c1, i) {
+      var p1 = angleAt(seats[i].theta, 0);
+      edge([CX, CY], p1, c1.stars > 0);
+      dot(p1, 3.2, c1, true);
+      if (wide1.indexOf(c1) < 0) return;
+      var kids = c1.children || [];
+      var tot = kids.reduce(function (a, k) { return a + size(k); }, 0) || 1;
+      var kacc = seats[i].start + seats[i].span * 0.06;
+      var kspan = seats[i].span * 0.88;
+      kids.forEach(function (k) {
+        var span = kspan * size(k) / tot;
+        var ks = kacc; kacc += span;
+        var p2 = angleAt(ks + span / 2, 1);
+        edge(p1, p2, k.stars > 0);
+        dot(p2, 2.6, k, false);
+        if (wide3.indexOf(k) < 0) return;
+        var g = k.children || [];
+        var gtot = g.reduce(function (a, x) { return a + size(x); }, 0) || 1;
+        var gacc = ks + span * 0.08;
+        var gspan = span * 0.84;
+        g.forEach(function (x) {
+          var xs = gspan * size(x) / gtot;
+          var p3 = angleAt(gacc + xs / 2, 2);
+          gacc += xs;
+          edge(p2, p3, x.stars > 0);
+          dot(p3, 2, x, false);
+        });
+      });
+    });
+
+    /* the root: hover names it, click opens its dossier */
+    var ra = document.createElementNS(SVGNS, 'a');
+    ra.setAttribute('href', dossierHref(d.root.name));
+    ra.setAttribute('tabindex', '-1');
+    ra.setAttribute('aria-hidden', 'true');
+    ra.setAttribute('data-n', d.root.name);
+    nodes[d.root.name] = d.root;
+    var rd = svgEl('circle', { 'class': 'rd', cx: CX, cy: CY, r: 9 });
+    var rc = svgEl('circle', { 'class': 'rc', cx: CX, cy: CY, r: 3.4 });
+    rd.style.animationDelay = rc.style.animationDelay = '.25s';
+    ra.appendChild(rd); ra.appendChild(rc);
+    ra.appendChild(svgEl('circle', { 'class': 'hit', cx: CX, cy: CY, r: 15 }));
+    spin.appendChild(ra);
+
+    /* the caption is the tooltip: one line beneath the ring that says
+       either the fraction drawn or the kitchen under the pointer */
+    function defaultCap() {
+      if (!cap) return;
+      cap.innerHTML = '<b>' + fmt(nDots) + '</b> of <b>' + fmt(d.summary.reach - 1) +
+        '</b> kitchens in the ' + L.esc(d.root.name) +
+        ' tree, drawn small · hover a dot';
+    }
+    function say(node) {
+      if (!cap) return;
+      if (!node) { defaultCap(); return; }
+      cap.innerHTML = '<b>' + L.esc(node.name) + '</b>' +
+        (node.stars ? ' <span class="st" aria-hidden="true">' +
+          L.starsTxt(Math.min(node.stars, 3)) + '</span>' : '') +
+        ((node.via && node.via[0]) ? ' · via ' + L.esc(node.via[0].person) : '');
+    }
+    spin.addEventListener('mouseover', function (ev) {
+      var a = ev.target.closest ? ev.target.closest('a[data-n]') : null;
+      if (a) say(nodes[a.getAttribute('data-n')]);
+    });
+    spin.addEventListener('mouseout', function (ev) {
+      var rt = ev.relatedTarget;
+      if (!rt || !rt.closest || !rt.closest('a[data-n]')) say(null);
+    });
+    spin.addEventListener('focusin', function (ev) {
+      var a = ev.target.closest ? ev.target.closest('a[data-n]') : null;
+      if (a) say(nodes[a.getAttribute('data-n')]);
+    });
+    spin.addEventListener('focusout', function () { say(null); });
+    defaultCap();
   }
 
   function heroFail() {
