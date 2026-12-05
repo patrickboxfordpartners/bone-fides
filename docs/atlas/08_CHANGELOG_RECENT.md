@@ -8,6 +8,7 @@
 ## Changes by Category
 
 ### Other
+- A record of rankings, and a report of the record, join the site
 - A dry run counts photos without asking anyone for a passport
 - The publisher's own lockstep test moves with its new signature
 - The publisher earns its own credentials instead of borrowing a dead token
@@ -27,4 +28,3 @@
 - Bank the flagship plan and mockups (docs only) (#24)
 - Touch layout: clear the 'View as tree' rows and the Instagram badge (#23)
 - Explorer UX: lead with the dossier, book from it, keep to the palette (#22)
-- Booking cities: collapse whitespace before reading the city
