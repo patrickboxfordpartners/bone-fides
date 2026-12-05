@@ -52,7 +52,7 @@ def test_the_card_prints_where_its_lineage_lives():
     """A share card floats free of its link — screenshots get saved and
     reposted — so it must carry the site on its face."""
     html = render_tree_cards.card_page(_tree(4, 1))
-    assert "bone-fides-pat-mitchells-projects.vercel.app" in html
+    assert "bone-fides.vercel.app" in html
 
 
 def test_the_fingerprint_covers_what_the_drawing_shows():

@@ -144,5 +144,5 @@ def test_every_page_carries_the_share_tags(page):
     html = _page(page)
     assert 'property="og:title"' in html, page
     assert 'property="og:description"' in html, page
-    assert 'content="https://bone-fides-pat-mitchells-projects.vercel.app/og.png"' in html, page
+    assert 'content="https://bone-fides.vercel.app/og.png"' in html, page
     assert '<meta name="twitter:card" content="summary_large_image">' in html, page

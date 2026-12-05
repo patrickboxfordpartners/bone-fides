@@ -77,7 +77,7 @@ def test_tree_card_serves_share_html_without_the_index():
         expected = (cards.get(slug) or {}).get("url") or dossier._BRAND_CARD
         assert 'og:image" content="%s"' % expected in html, (path, query)
         # the canonical URL is the page the crawler fetched
-        assert 'og:url" content="https://bone-fides-pat-mitchells-projects.vercel.app%s?%s"' \
+        assert 'og:url" content="https://bone-fides.vercel.app%s?%s"' \
             % (path, query) in html, path
         # the dossier is the primary destination on the page itself
         assert ">Open the dossier</a>" in html, path

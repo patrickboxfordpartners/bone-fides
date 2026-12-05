@@ -65,8 +65,8 @@ def _graph():
 # the last render carries url null and the tree-card endpoint falls back to
 # the brand card, which states no figure at all.
 _TREE_CARDS_FILE = {"path": None, "map": None}
-_BRAND_CARD = "https://bone-fides-pat-mitchells-projects.vercel.app/og.png"
-_SITE = "https://bone-fides-pat-mitchells-projects.vercel.app"
+_BRAND_CARD = "https://bone-fides.vercel.app/og.png"
+_SITE = "https://bone-fides.vercel.app"
 
 
 def _tree_cards():
