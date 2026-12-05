@@ -53,7 +53,7 @@ import publish_venue_images as blob  # noqa: E402
 GRAPH = os.path.join(BASE, "ui", "graph.json")
 OUT = os.path.join(BASE, "ui", "tree_cards.json")
 CARD_PREFIX = "tree-cards"
-SITE = "https://bone-fides-pat-mitchells-projects.vercel.app"
+SITE = "https://bone-fides.vercel.app"
 BRAND_CARD = SITE + "/og.png"
 
 CHROME = os.environ.get("CHROME_BIN") or "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
