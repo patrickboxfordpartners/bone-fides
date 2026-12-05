@@ -13,3 +13,5 @@ crawl/gate_review/
 # scrape-run state: the local corpus write store (ui/edges.json is the
 # committed product artifact derived from it)
 crawl/corpus.sqlite
+crawl/corpus.sqlite-wal
+crawl/corpus.sqlite-shm
