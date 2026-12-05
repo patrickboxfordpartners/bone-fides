@@ -1,0 +1,5 @@
+9256 urls, 0 already extracted, 9256 to go; cap $1.00 with mistral-large-latest
+limit reached
+done: 4 articles fetched, 0 new edges, 0 failures; $0.0107 spent of $1.00
+store holds 0 edges (0 pass the display gate)
+next: python scripts/export_edges.py

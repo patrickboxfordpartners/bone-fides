@@ -70,7 +70,7 @@ def main(argv=None):
     from mistralai.client.sdk import Mistral
     from src import corpus_store
     from src.es import build_edge_doc
-    from src.extract import extract_edges
+    from src.extract import call_mistral, parse_extraction
     from src.fetch import fetch_text
 
     with open(a.urls_file) as f:
@@ -86,7 +86,7 @@ def main(argv=None):
     spent = fetched = extracted = failed = 0
     started = time.time()
     for i, url in enumerate(todo):
-        if a.limit and fetched >= a.limit:
+        if a.limit and fetched + failed >= a.limit:
             print("limit reached")
             break
         if spent >= a.budget_usd:
@@ -101,13 +101,24 @@ def main(argv=None):
             print(f"fetch failed: {url} ({type(err).__name__})")
             continue
         try:
-            edges, usage = extract_edges(client, text, model=a.model, with_usage=True)
+            content, usage = call_mistral(client, text, model=a.model)
         except Exception as err:
             failed += 1
-            print(f"extract failed: {url} ({type(err).__name__}: {err})")
+            print(f"call failed: {url} ({type(err).__name__}: {err})")
             continue
+        # The call is billed whether or not its reply parses, so account
+        # for it BEFORE touching the content.
         spent += cost_usd(a.model, usage["prompt_tokens"], usage["completion_tokens"],
                           a.price_in, a.price_out)
+        try:
+            edges = parse_extraction(json.loads(content), article_text=text)
+        except Exception as err:
+            # Deterministic parse failure: re-paying for it on a later run
+            # would waste money, so ledger it as extracted-with-zero.
+            failed += 1
+            corpus_store.mark_source(url, 0)
+            print(f"parse failed (ledgered, 0 edges): {url} ({type(err).__name__})")
+            continue
         fetched += 1
         docs = []
         for e in edges:
