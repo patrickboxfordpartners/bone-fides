@@ -90,15 +90,16 @@ def test_export_collapses_duplicate_identities_keeping_the_richest(store, tmp_pa
     assert out[0]["mentor"] == "Thomas Keller"
 
 
-def test_export_refuses_to_shrink_the_served_corpus(store, tmp_path, monkeypatch):
+def test_export_unions_with_the_served_corpus_by_default(store, tmp_path, monkeypatch):
     out = tmp_path / "edges.json"
     out.write_text(json.dumps({"v": 1, "docs": [_doc(), _doc(tv="Zuni"),
                                                 _doc(tv="Nopa")]}))
     monkeypatch.setattr(export_edges, "OUT", str(out))
     store.ingest_docs([_doc()])
-    with pytest.raises(SystemExit):
-        export_edges.main()
-    # --force is the explicit override
+    # a partial source can only grow the served corpus — union, not replace
+    export_edges.main()
+    assert len(json.load(open(out))["docs"]) == 3
+    # --force is the deliberate-shrink override
     export_edges.main(force=True)
     assert len(json.load(open(out))["docs"]) == 1
 

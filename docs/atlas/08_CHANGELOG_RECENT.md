@@ -7,7 +7,11 @@
 
 ## Changes by Category
 
+### Documentation
+- Docs: the local corpus in CLAUDE.md/README, plus the recovery runbook (#58)
+
 ### Other
+- Retire the last ES remnants; maintenance tools read the local corpus (#57)
 - Collapse duplicate move identities in the served corpus (#56)
 - Regenerate the atlas changelog after the rebase
 - The share cards print the short domain, and every tag follows
@@ -26,5 +30,3 @@
 - The latest click owns the rail; an article is not a branch
 - The card never borrows another room; a pin click always reaches the rail
 - A restaurant click never leaves the rail empty; the search survives its index
-- 10 (fix): the facet-empty branch referenced the retired coverage constants
-- 10 (tests): the attribution locks follow the scheme-gated image render

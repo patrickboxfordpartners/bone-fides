@@ -171,6 +171,21 @@ def main(force=False):
     raw = len(docs)
     docs = dedupe_docs(docs)
     passing = sum(1 for d in docs if dossier.citation_reason(d))
+    # History is additive: a recovery pass may re-extract only part of the
+    # archive and yield fewer rows than the served corpus already holds.
+    # Union the fresh source with the existing served file by move
+    # identity (richest row wins), so a partial or divergent re-run can
+    # only ever grow the corpus. --force is for deliberate shrinks only.
+    if not force and os.path.exists(OUT):
+        try:
+            with open(OUT) as f:
+                previous = json.load(f).get("docs") or []
+        except Exception:
+            previous = []
+        if previous:
+            docs = dedupe_docs(previous + docs)
+            passing = sum(1 for d in docs if dossier.citation_reason(d))
+
     # A half-populated store (an ingest or recovery mid-run) must never
     # shrink the served corpus: refuse to write fewer moves than the file
     # already holds, unless --force says this shrink is intentional.

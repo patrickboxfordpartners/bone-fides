@@ -10,8 +10,9 @@ bone-fides/
 ├── crawl/
 ├── docs/  # In-repo docs, including this atlas
 │   ├── atlas/
-│   └── flagship/
-│       └── mockups/
+│   ├── flagship/
+│   │   └── mockups/
+│   └── runbooks/
 ├── scripts/  # Dev tooling (atlas generator)
 │   └── atlas/
 ├── src/  # Shared library: ES client, Mistral extraction, venue identity, facets
@@ -49,7 +50,7 @@ bone-fides/
 | `.py` | 90 |
 | `.html` | 27 |
 | `.json` | 23 |
-| `.md` | 19 |
+| `.md` | 20 |
 | `(no ext: .gitignore)` | 2 |
 | `.js` | 2 |
 | `.txt` | 2 |

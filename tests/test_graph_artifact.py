@@ -122,7 +122,11 @@ def test_the_tree_cards_map_matches_the_ledger():
 def test_the_summary_equals_a_recount_from_the_rows():
     raw = _raw()
     s = raw["summary"]
-    assert s["source_moves"] == 9312
+    # moves kept plus the drop reasons that remove a row must account for
+    # the source moves. same_brand is excluded on purpose: those rows stay
+    # in moves, the rule only declines the hop.
+    row_drops = {k: v for k, v in s["dropped"].items() if k != "same_brand"}
+    assert s["source_moves"] == s["moves_kept"] + sum(row_drops.values())
     assert s["moves_kept"] == len(raw["moves"])
     hop_pairs = list(raw["hop_index"].items())
     assert s["hops"] == sum(len(v) for v in raw["hop_index"].values())

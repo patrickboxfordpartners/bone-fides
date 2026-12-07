@@ -37,14 +37,32 @@ EDGES_JSON = os.path.join(BASE, "ui", "edges.json")
 
 
 def load_edges():
-    """The corpus, in precedence order: local write store, then the
-    committed served corpus."""
-    from src import corpus_store
-    if corpus_store.exists():
-        return corpus_store.all_docs()
-    with open(EDGES_JSON, encoding="utf-8") as f:
-        data = json.load(f)
-    return data["docs"] if isinstance(data, dict) else data
+    """The corpus: the local write store UNIONED with the committed served
+    corpus, by move identity (store rows win — they are fresher).
+
+    A partial recovery pass re-extracts only part of the archive; reading
+    the store alone would shrink the graph to that fraction. The served
+    corpus already contains the historical moves, so the union is the full
+    record."""
+    from src import corpus_store, dossier
+    served = []
+    has_store = corpus_store.exists()
+    if not os.path.exists(EDGES_JSON) and not has_store:
+        raise FileNotFoundError(
+            f"no corpus source: neither {EDGES_JSON} nor crawl/corpus.sqlite exists")
+    if os.path.exists(EDGES_JSON):
+        with open(EDGES_JSON, encoding="utf-8") as f:
+            data = json.load(f)
+        served = data["docs"] if isinstance(data, dict) else data
+    stored = corpus_store.all_docs() if has_store else []
+    best = {}
+    order = []
+    for d in served + stored:  # stored last: fresher rows overwrite
+        k = dossier._edge_key(d)
+        if k not in best:
+            order.append(k)
+        best[k] = d
+    return [best[k] for k in order]
 
 
 def build_graph(edges):

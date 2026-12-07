@@ -7,13 +7,6 @@
   ]
  },
  {
-  "base_key": "1300onfillmore",
-  "same_node": true,
-  "spellings": [
-   "1300 on Fillmore (SFO outpost)"
-  ]
- },
- {
   "base_key": "1600marketst",
   "same_node": true,
   "spellings": [
@@ -25,13 +18,6 @@
   "same_node": true,
   "spellings": [
    "2223 Market Street (unnamed)"
-  ]
- },
- {
-  "base_key": "231ellsworth",
-  "same_node": true,
-  "spellings": [
-   "231 Ellsworth (San Mateo)"
   ]
  },
  {
@@ -54,6 +40,13 @@
   "same_node": true,
   "spellings": [
    "455 Market St. (Momo Noodle stand-alone restaurant)"
+  ]
+ },
+ {
+  "base_key": "528555washingtonstreet",
+  "same_node": true,
+  "spellings": [
+   "528-555 Washington Street (former Chiaroscuro)"
   ]
  },
  {
@@ -95,6 +88,15 @@
   ]
  },
  {
+  "base_key": "alta",
+  "same_node": false,
+  "spellings": [
+   "Alta (Mid-Market)",
+   "Alta (Yotel, 1095 Market Street)",
+   "Alta (bare name)"
+  ]
+ },
+ {
   "base_key": "amantes",
   "same_node": true,
   "spellings": [
@@ -106,6 +108,21 @@
   "same_node": true,
   "spellings": [
    "Andina (201 Franklin Street)"
+  ]
+ },
+ {
+  "base_key": "antidote",
+  "same_node": false,
+  "spellings": [
+   "Antidote (Sausalito)",
+   "Antidote (bare name)"
+  ]
+ },
+ {
+  "base_key": "aqua",
+  "same_node": true,
+  "spellings": [
+   "Aqua (252 California St.)"
   ]
  },
  {
@@ -130,11 +147,18 @@
   ]
  },
  {
+  "base_key": "artwater",
+  "same_node": true,
+  "spellings": [
+   "Art + Water (Pier 29)"
+  ]
+ },
+ {
   "base_key": "asianbox",
   "same_node": false,
   "spellings": [
    "Asian Box (Mountain View)",
-   "Asian Box (Palo Alto)"
+   "Asian Box (bare name)"
   ]
  },
  {
@@ -149,7 +173,7 @@
   "same_node": false,
   "spellings": [
    "Avery (Edinburgh)",
-   "Avery (San Francisco)"
+   "Avery (bare name)"
   ]
  },
  {
@@ -158,8 +182,7 @@
   "spellings": [
    "Babu Ji (Australia)",
    "Babu Ji (New York City)",
-   "Babu Ji (New York)",
-   "Babu Ji (San Francisco)"
+   "Babu Ji (New York)"
   ]
  },
  {
@@ -179,14 +202,6 @@
   ]
  },
  {
-  "base_key": "baragricole",
-  "same_node": true,
-  "spellings": [
-   "Bar Agricole (1540 Mission St.)",
-   "Bar Agricole (355 11th St.)"
-  ]
- },
- {
   "base_key": "baronsmeatpoultry",
   "same_node": true,
   "spellings": [
@@ -202,34 +217,10 @@
   ]
  },
  {
-  "base_key": "battery",
-  "same_node": true,
-  "spellings": [
-   "The Battery (717B)"
-  ]
- },
- {
   "base_key": "baywolfspace",
   "same_node": true,
   "spellings": [
    "Bay Wolf space (unnamed)"
-  ]
- },
- {
-  "base_key": "bearvsbull",
-  "same_node": true,
-  "spellings": [
-   "Bear Vs Bull (New Mission Alamo Drafthouse)"
-  ]
- },
- {
-  "base_key": "beitrima",
-  "same_node": true,
-  "spellings": [
-   "Beit Rima (Cole Valley location)",
-   "Beit Rima (Cole Valley)",
-   "Beit Rima (Daly City location)",
-   "Beit Rima (Daly City)"
   ]
  },
  {
@@ -240,17 +231,10 @@
   ]
  },
  {
-  "base_key": "bestia",
+  "base_key": "bierhaus",
   "same_node": true,
   "spellings": [
-   "Bestia (Los Angeles)"
-  ]
- },
- {
-  "base_key": "betelnut",
-  "same_node": true,
-  "spellings": [
-   "Betelnut Pejiu Wu (San Francisco)"
+   "Bierhaus (Mountain View)"
   ]
  },
  {
@@ -261,6 +245,13 @@
   ]
  },
  {
+  "base_key": "bistecca",
+  "same_node": true,
+  "spellings": [
+   "Bistecca (Scottsdale)"
+  ]
+ },
+ {
   "base_key": "bittersweetcafe",
   "same_node": true,
   "spellings": [
@@ -268,32 +259,11 @@
   ]
  },
  {
-  "base_key": "bluebarngourmet",
-  "same_node": true,
-  "spellings": [
-   "Blue Barn Gourmet (2105 Chestnut St.)"
-  ]
- },
- {
   "base_key": "bobsdonuts",
-  "same_node": true,
-  "spellings": [
-   "Bob’s Donuts (601 Baker Street)"
-  ]
- },
- {
-  "base_key": "bonitataqueriayrotisserie",
-  "same_node": true,
-  "spellings": [
-   "Bonita Taqueria y Rotisserie (Castro location)"
-  ]
- },
- {
-  "base_key": "bouchon",
   "same_node": false,
   "spellings": [
-   "Bouchon (Beverly Hills)",
-   "Bouchon (Yountville)"
+   "Bob's Donuts (601 Baker Street)",
+   "Bob's Donuts (Polk Street)"
   ]
  },
  {
@@ -322,6 +292,13 @@
   ]
  },
  {
+  "base_key": "brezzacucina",
+  "same_node": true,
+  "spellings": [
+   "Brezza Cucina (Ponce City Market)"
+  ]
+ },
+ {
   "base_key": "brownsugarkitchencounter",
   "same_node": true,
   "spellings": [
@@ -333,16 +310,8 @@
   "same_node": false,
   "spellings": [
    "Burger Bar (Macy's Union Square, 6th Floor)",
-   "Burger Bar (St. Louis location)"
-  ]
- },
- {
-  "base_key": "burgermeister",
-  "same_node": true,
-  "spellings": [
-   "Burgermeister (Cole Valley location)",
-   "Burgermeister (Cole Valley)",
-   "Burgermeister (Daly City)"
+   "Burger Bar (St. Louis location)",
+   "Burger Bar (bare name)"
   ]
  },
  {
@@ -350,13 +319,6 @@
   "same_node": true,
   "spellings": [
    "Caesar's Palace (Las Vegas)"
-  ]
- },
- {
-  "base_key": "cafeandre",
-  "same_node": true,
-  "spellings": [
-   "Cafe Andre (Hotel Rex)"
   ]
  },
  {
@@ -368,24 +330,17 @@
  },
  {
   "base_key": "cafebarcelona",
-  "same_node": true,
+  "same_node": false,
   "spellings": [
-   "Cafe Barcelona (Miami)"
+   "Cafe Barcelona (Miami)",
+   "Cafe Barcelona (bare name)"
   ]
  },
  {
-  "base_key": "cafeohlone",
+  "base_key": "cantinettapierospace",
   "same_node": true,
   "spellings": [
-   "Cafe Ohlone (Phoebe A. Hearst Museum of Anthropology courtyard)",
-   "Cafe Ohlone (Phoebe A. Hearst Museum of Anthropology)"
-  ]
- },
- {
-  "base_key": "californios",
-  "same_node": true,
-  "spellings": [
-   "Californios (Mission District and SoMa locations)"
+   "Cantinetta Piero space (unnamed Napa Valley pizzeria)"
   ]
  },
  {
@@ -394,13 +349,6 @@
   "spellings": [
    "Casa Borinqueña (6211 Shattuck Avenue, Oakland)",
    "Casa Borinqueña (catering business)"
-  ]
- },
- {
-  "base_key": "catahoularestaurantsaloon",
-  "same_node": true,
-  "spellings": [
-   "Catahoula Restaurant & Saloon (Calistoga)"
   ]
  },
  {
@@ -415,14 +363,7 @@
   "same_node": false,
   "spellings": [
    "Che Fico (Menlo Park)",
-   "Che Fico (San Francisco)"
-  ]
- },
- {
-  "base_key": "cheficopizzeria",
-  "same_node": true,
-  "spellings": [
-   "Che Fico Pizzeria (Thrive City)"
+   "Che Fico (bare name)"
   ]
  },
  {
@@ -430,20 +371,6 @@
   "same_node": true,
   "spellings": [
    "Chef Smelly’s (pop-up at a downtown Oakland nightclub)"
-  ]
- },
- {
-  "base_key": "chefsmellyspopup",
-  "same_node": true,
-  "spellings": [
-   "Chef Smelly’s pop-up (at a downtown Oakland nightclub)"
-  ]
- },
- {
-  "base_key": "chezpapa",
-  "same_node": true,
-  "spellings": [
-   "Chez Papa (Potrero Hill)"
   ]
  },
  {
@@ -465,35 +392,6 @@
   "same_node": true,
   "spellings": [
    "Choy (Nashville)"
-  ]
- },
- {
-  "base_key": "chuckstakeaway",
-  "same_node": true,
-  "spellings": [
-   "Chuck’s Takeaway (Valencia Street, San Francisco)"
-  ]
- },
- {
-  "base_key": "coddamn",
-  "same_node": true,
-  "spellings": [
-   "Cod Damn (pop-up)"
-  ]
- },
- {
-  "base_key": "commanderspalace",
-  "same_node": true,
-  "spellings": [
-   "Commander's Palace (Las Vegas)"
-  ]
- },
- {
-  "base_key": "craft",
-  "same_node": true,
-  "spellings": [
-   "Craft (Los Angeles)",
-   "Craft (New York)"
   ]
  },
  {
@@ -527,24 +425,10 @@
   ]
  },
  {
-  "base_key": "customburger",
+  "base_key": "curryupnowrestaurant",
   "same_node": true,
   "spellings": [
-   "Custom Burger (Seventh and Mission streets)"
-  ]
- },
- {
-  "base_key": "dabba",
-  "same_node": true,
-  "spellings": [
-   "Dabba (R.T.B. Fillmore Pop Up)"
-  ]
- },
- {
-  "base_key": "daffodil",
-  "same_node": true,
-  "spellings": [
-   "Daffodil (formerly Vignette at the Orchard Hotel)"
+   "Curry Up Now restaurant (San Mateo)"
   ]
  },
  {
@@ -556,10 +440,18 @@
   ]
  },
  {
-  "base_key": "danielpattersonville",
+  "base_key": "danielandlebernardin",
   "same_node": true,
   "spellings": [
-   "Daniel Pattersonville (Haven, Plum)"
+   "Daniel and Le Bernardin (NYC)"
+  ]
+ },
+ {
+  "base_key": "danielpattersonville",
+  "same_node": false,
+  "spellings": [
+   "Daniel Pattersonville (Haven, Plum)",
+   "Daniel Pattersonville (bare name)"
   ]
  },
  {
@@ -574,24 +466,8 @@
   "base_key": "delfinapizzeria",
   "same_node": false,
   "spellings": [
-   "Delfina Pizzeria (18th Street and California Street)",
-   "Delfina Pizzeria (adjacent pizzeria)"
-  ]
- },
- {
-  "base_key": "deliboard",
-  "same_node": true,
-  "spellings": [
-   "Deli Board (1058 Folsom St.)",
-   "Deli Board (original location)"
-  ]
- },
- {
-  "base_key": "delpopolo",
-  "same_node": true,
-  "spellings": [
-   "Del Popolo (brick-and-mortar)",
-   "Del Popolo (truck)"
+   "Delfina Pizzeria (adjacent pizzeria)",
+   "Delfina Pizzeria (bare name)"
   ]
  },
  {
@@ -607,6 +483,7 @@
   "same_node": false,
   "spellings": [
    "DOSA (Fillmore)",
+   "DOSA (Valencia Street)",
    "DOSA (Valencia and Fillmore locations)",
    "DOSA (Valencia)",
    "DOSA (bare name)"
@@ -620,13 +497,6 @@
   ]
  },
  {
-  "base_key": "dragoneye",
-  "same_node": true,
-  "spellings": [
-   "DragonEye (101 California St.)"
-  ]
- },
- {
   "base_key": "elevenmadisonpark",
   "same_node": false,
   "spellings": [
@@ -635,26 +505,11 @@
   ]
  },
  {
-  "base_key": "elhuaracheloco",
-  "same_node": true,
+  "base_key": "estuary",
+  "same_node": false,
   "spellings": [
-   "El Huarache Loco (food truck and farmers markets)"
-  ]
- },
- {
-  "base_key": "elizas",
-  "same_node": true,
-  "spellings": [
-   "Eliza's (18th Street, Potrero Hill location)",
-   "Eliza's (Oak Street location)",
-   "Eliza's (Potrero Hill location)"
-  ]
- },
- {
-  "base_key": "emporiorulli",
-  "same_node": true,
-  "spellings": [
-   "Emporio Rulli (Marina district)"
+   "Estuary (Washington, D.C.)",
+   "Estuary (bare name)"
   ]
  },
  {
@@ -662,15 +517,6 @@
   "same_node": true,
   "spellings": [
    "Fairmont Plaza (Manhattan)"
-  ]
- },
- {
-  "base_key": "farmerbrown",
-  "same_node": true,
-  "spellings": [
-   "Farmerbrown (SFO outpost)",
-   "Farmerbrown (San Francisco International Airport)",
-   "Farmerbrown (Tenderloin)"
   ]
  },
  {
@@ -693,28 +539,6 @@
   "spellings": [
    "Ferry Building (Mastrelli's Delicatessen)",
    "Ferry Building (Slanted Door)"
-  ]
- },
- {
-  "base_key": "fiorella",
-  "same_node": true,
-  "spellings": [
-   "Fiorella (Clement and Polk Streets locations)",
-   "Fiorella (Inner Sunset location)"
-  ]
- },
- {
-  "base_key": "five",
-  "same_node": true,
-  "spellings": [
-   "Five (Hotel Shattuck Plaza)"
-  ]
- },
- {
-  "base_key": "flora",
-  "same_node": true,
-  "spellings": [
-   "Flora (reopening under new concept)"
   ]
  },
  {
@@ -748,13 +572,6 @@
   ]
  },
  {
-  "base_key": "frenchlaundry",
-  "same_node": true,
-  "spellings": [
-   "French Laundry (Yountville)"
-  ]
- },
- {
   "base_key": "frenchlaundryandgrill23",
   "same_node": true,
   "spellings": [
@@ -763,23 +580,18 @@
  },
  {
   "base_key": "frogandthepeach",
-  "same_node": true,
+  "same_node": false,
   "spellings": [
-   "The Frog and the Peach (space)"
+   "The Frog and the Peach (Mill Valley)",
+   "The Frog and the Peach (bare name)"
   ]
  },
  {
   "base_key": "futurebarsgroup",
-  "same_node": true,
+  "same_node": false,
   "spellings": [
-   "Future Bars group (Bourbon and Branch, Zombie Village)"
-  ]
- },
- {
-  "base_key": "gaetanos",
-  "same_node": true,
-  "spellings": [
-   "Gaetano’s (at 1257 Taylor Street)"
+   "Future Bars group (Bourbon and Branch, Zombie Village)",
+   "Future Bars group (bare name)"
   ]
  },
  {
@@ -792,9 +604,10 @@
  },
  {
   "base_key": "gordonbiersch",
-  "same_node": true,
+  "same_node": false,
   "spellings": [
-   "Gordon Biersch (San Jose)"
+   "Gordon Biersch (San Jose)",
+   "Gordon Biersch (bare name)"
   ]
  },
  {
@@ -806,18 +619,11 @@
   ]
  },
  {
-  "base_key": "hadeem",
-  "same_node": true,
-  "spellings": [
-   "Hadeem (pop-up)"
-  ]
- },
- {
   "base_key": "hakkasan",
   "same_node": false,
   "spellings": [
    "Hakkasan (SF location)",
-   "Hakkasan (bare name)"
+   "Hakkasan (San Francisco)"
   ]
  },
  {
@@ -828,18 +634,17 @@
   ]
  },
  {
-  "base_key": "herebefore",
+  "base_key": "hunkydorybrooklynandbuddy",
   "same_node": true,
   "spellings": [
-   "Here Before (pop-up)"
+   "Hunky Dory (Brooklyn) and Buddy (San Francisco)"
   ]
  },
  {
-  "base_key": "home",
+  "base_key": "ifratelli",
   "same_node": true,
   "spellings": [
-   "Home (2100 Market St.)",
-   "Home (2100 Market St., at Church)"
+   "I Fratelli (Russian Hill)"
   ]
  },
  {
@@ -859,9 +664,10 @@
  },
  {
   "base_key": "ilunabasquespace",
-  "same_node": true,
+  "same_node": false,
   "spellings": [
-   "Iluna Basque space (Campaluna Kitchen & Bar)"
+   "Iluna Basque space (Campaluna Kitchen & Bar)",
+   "Iluna Basque space (bare name)"
   ]
  },
  {
@@ -872,24 +678,19 @@
   ]
  },
  {
-  "base_key": "innmarin",
-  "same_node": true,
+  "base_key": "inkwell",
+  "same_node": false,
   "spellings": [
-   "Inn Marin (formerly Alvarado Garden Inn)"
-  ]
- },
- {
-  "base_key": "internationalsmoke",
-  "same_node": true,
-  "spellings": [
-   "International Smoke (San Francisco)"
+   "Ink Well (Los Angeles)",
+   "Ink Well (bare name)"
   ]
  },
  {
   "base_key": "ivanramen",
-  "same_node": true,
+  "same_node": false,
   "spellings": [
-   "Ivan Ramen (New York)"
+   "Ivan Ramen (New York)",
+   "Ivan Ramen (bare name)"
   ]
  },
  {
@@ -910,15 +711,31 @@
   "base_key": "joelrobuchon",
   "same_node": true,
   "spellings": [
-   "Joel Robuchon (Las Vegas)",
    "Joël Robuchon (Las Vegas)"
   ]
  },
  {
-  "base_key": "johnnyloves",
-  "same_node": true,
+  "base_key": "johnfrank",
+  "same_node": false,
   "spellings": [
-   "Johnny Love's (all locations)"
+   "JohnFrank (Castro)",
+   "JohnFrank (bare name)"
+  ]
+ },
+ {
+  "base_key": "johnnygarlics",
+  "same_node": false,
+  "spellings": [
+   "Johnny Garlic's (Sacramento)",
+   "Johnny Garlic's (bare name)"
+  ]
+ },
+ {
+  "base_key": "johnnyloves",
+  "same_node": false,
+  "spellings": [
+   "Johnny Love's (all locations)",
+   "Johnny Love's (bare name)"
   ]
  },
  {
@@ -930,17 +747,10 @@
   ]
  },
  {
-  "base_key": "jules",
-  "same_node": true,
-  "spellings": [
-   "Jules (pop-up)",
-   "Jules (restaurant)"
-  ]
- },
- {
   "base_key": "kanda",
-  "same_node": true,
+  "same_node": false,
   "spellings": [
+   "Kanda (bare name)",
    "Kanda (eponymous restaurant in Japan)"
   ]
  },
@@ -949,13 +759,6 @@
   "same_node": true,
   "spellings": [
    "Kimpton Group's Hotel Californian (unnamed Asian-focused restaurant)"
-  ]
- },
- {
-  "base_key": "kinkhao",
-  "same_node": true,
-  "spellings": [
-   "Kin Khao (Dogpatch location)"
   ]
  },
  {
@@ -977,8 +780,8 @@
   "base_key": "lacondesa",
   "same_node": false,
   "spellings": [
-   "La Condesa (Austin)",
-   "La Condesa (Napa Valley)"
+   "La Condesa (Napa Valley)",
+   "La Condesa (bare name)"
   ]
  },
  {
@@ -1003,13 +806,6 @@
   "spellings": [
    "La Mar (Lima)",
    "La Mar (San Francisco)"
-  ]
- },
- {
-  "base_key": "lamarcebicheriaperuana",
-  "same_node": true,
-  "spellings": [
-   "La Mar Cebicheria Peruana (San Francisco)"
   ]
  },
  {
@@ -1042,43 +838,12 @@
   ]
  },
  {
-  "base_key": "lecolonial",
-  "same_node": true,
-  "spellings": [
-   "Le Colonial (Los Angeles)",
-   "Le Colonial (San Francisco)"
-  ]
- },
- {
-  "base_key": "ledixsept",
-  "same_node": true,
-  "spellings": [
-   "Le Dix-Sept (Potrero Hill)",
-   "Le Dix-Sept (commercial kitchen in the Dogpatch)"
-  ]
- },
- {
   "base_key": "ledixseptpatisserie",
   "same_node": false,
   "spellings": [
-   "Le Dix-Sept Patisserie (3376 18th Street, Mission District)",
-   "Le Dix-Sept Patisserie (Mission)",
    "Le Dix-Sept Patisserie (Potrero Hill)",
+   "Le Dix-Sept Patisserie (bare name)",
    "Le Dix-Sept Patisserie (original location)"
-  ]
- },
- {
-  "base_key": "lemaraisbakery",
-  "same_node": true,
-  "spellings": [
-   "Le Marais Bakery (Ghirardelli Square pop-up)"
-  ]
- },
- {
-  "base_key": "levisplaza",
-  "same_node": true,
-  "spellings": [
-   "Levi’s Plaza (pop-up)"
   ]
  },
  {
@@ -1086,13 +851,14 @@
   "same_node": true,
   "spellings": [
    "Little Joe's (2550 Van Ness)",
-   "Little Joe's (Eddy Street near Market)"
+   "Little Joe's (Eddy Street, near Market)"
   ]
  },
  {
   "base_key": "livefire",
-  "same_node": true,
+  "same_node": false,
   "spellings": [
+   "LiveFire (San Francisco)",
    "LiveFire (Yountville)"
   ]
  },
@@ -1137,27 +903,22 @@
  },
  {
   "base_key": "magpie",
-  "same_node": true,
+  "same_node": false,
   "spellings": [
-   "Magpie (Sacramento)"
+   "Magpie (Sacramento)",
+   "Magpie (bare name)"
   ]
  },
  {
   "base_key": "mandarin",
   "same_node": false,
   "spellings": [
+   "The Mandarin (Beverly Hills)",
+   "The Mandarin (Polk Street)",
    "The Mandarin (bare name)",
    "the Mandarin (Beverly Hills)",
    "the Mandarin (Ghirardelli Square)",
    "the Mandarin (Polk Street)"
-  ]
- },
- {
-  "base_key": "manosnouveau",
-  "same_node": true,
-  "spellings": [
-   "Manos Nouveau (Castro location, former Pica Pica Maize Kitchen)",
-   "Manos Nouveau (Mission location)"
   ]
  },
  {
@@ -1166,7 +927,7 @@
   "spellings": [
    "Manresa Bread (Campbell location)",
    "Manresa Bread (Los Gatos and Los Altos locations)",
-   "Manresa Bread (bare name)"
+   "ManresaBread (bare name)"
   ]
  },
  {
@@ -1187,8 +948,8 @@
   "base_key": "marlabakery",
   "same_node": false,
   "spellings": [
-   "Marla Bakery (San Francisco)",
-   "Marla Bakery (Santa Rosa)"
+   "Marla Bakery (Santa Rosa)",
+   "Marla Bakery (bare name)"
   ]
  },
  {
@@ -1226,13 +987,6 @@
   ]
  },
  {
-  "base_key": "michaelwarring",
-  "same_node": true,
-  "spellings": [
-   "Michael Warring (restaurant)"
-  ]
- },
- {
   "base_key": "michelinstarredrestaurantsinparis",
   "same_node": true,
   "spellings": [
@@ -1244,13 +998,6 @@
   "same_node": true,
   "spellings": [
    "Middle Eastern restaurant (unnamed)"
-  ]
- },
- {
-  "base_key": "millvalleylocation",
-  "same_node": true,
-  "spellings": [
-   "Mill Valley location (242 Redwood Highway Frontage Road)"
   ]
  },
  {
@@ -1270,9 +1017,10 @@
  },
  {
   "base_key": "montereybayaquarium",
-  "same_node": true,
+  "same_node": false,
   "spellings": [
-   "Monterey Bay Aquarium (Portola)"
+   "Monterey Bay Aquarium (Portola)",
+   "Monterey Bay Aquarium (bare name)"
   ]
  },
  {
@@ -1282,21 +1030,6 @@
    "M.Y. China (Graton Resort & Casino)",
    "M.Y. China (Westfield San Francisco Centre)",
    "MY China (bare name)"
-  ]
- },
- {
-  "base_key": "mygoodpie",
-  "same_node": true,
-  "spellings": [
-   "My Good Pie (300 De Haro, Potrero Hill)"
-  ]
- },
- {
-  "base_key": "nabe",
-  "same_node": true,
-  "spellings": [
-   "Nabe (Inner Sunset)",
-   "Nabe (Marina)"
   ]
  },
  {
@@ -1312,6 +1045,13 @@
   "spellings": [
    "Napa Valley Grille (Yountville space)",
    "Napa Valley Grille (bare name)"
+  ]
+ },
+ {
+  "base_key": "napavalleyovens",
+  "same_node": true,
+  "spellings": [
+   "Napa Valley Ovens (renamed Schat's Bakkerij)"
   ]
  },
  {
@@ -1337,25 +1077,21 @@
   ]
  },
  {
-  "base_key": "nico",
-  "same_node": true,
-  "spellings": [
-   "Nico (Jackson Square)"
-  ]
- },
- {
   "base_key": "nobu",
   "same_node": false,
   "spellings": [
    "Nobu (Palo Alto and Las Vegas locations)",
-   "Nobu (Palo Alto)"
+   "Nobu (Palo Alto)",
+   "Nobu (bare name)"
   ]
  },
  {
   "base_key": "nocode",
-  "same_node": true,
+  "same_node": false,
   "spellings": [
-   "No Code (Tokyo and Taipei)"
+   "No Code (Taipei)",
+   "No Code (Tokyo and Taipei)",
+   "No Code (Tokyo)"
   ]
  },
  {
@@ -1366,10 +1102,10 @@
   ]
  },
  {
-  "base_key": "obyclaudeletohic",
+  "base_key": "oldpro",
   "same_node": true,
   "spellings": [
-   "O’ by Claude Le Tohic (ONE65)"
+   "The Old Pro (downtown Palo Alto)"
   ]
  },
  {
@@ -1382,20 +1118,6 @@
   ]
  },
  {
-  "base_key": "omakase",
-  "same_node": true,
-  "spellings": [
-   "Omakase (San Francisco)"
-  ]
- },
- {
-  "base_key": "onosnax",
-  "same_node": true,
-  "spellings": [
-   "Ono Snax (pop-up)"
-  ]
- },
- {
   "base_key": "orpheumtheatrerestaurant",
   "same_node": true,
   "spellings": [
@@ -1404,25 +1126,19 @@
  },
  {
   "base_key": "oxbowpublicmarket",
-  "same_node": true,
+  "same_node": false,
   "spellings": [
+   "Oxbow Public Market (bare name)",
    "Oxbow Public Market (space formerly occupied by Oxbow Wine and Cheese Merchant)"
-  ]
- },
- {
-  "base_key": "pabuandramenmarket",
-  "same_node": true,
-  "spellings": [
-   "Pabu and Ramen Market (FiDi, San Francisco)"
   ]
  },
  {
   "base_key": "pacificcatch",
   "same_node": false,
   "spellings": [
-   "Pacific Catch (1200 Ninth Ave.)",
    "Pacific Catch (Marin branch)",
-   "Pacific Catch (Ninth Ave. location)"
+   "Pacific Catch (Ninth Ave. location)",
+   "Pacific Catch (bare name)"
   ]
  },
  {
@@ -1434,10 +1150,10 @@
   ]
  },
  {
-  "base_key": "paragonrestaurantbar",
+  "base_key": "pakwan",
   "same_node": true,
   "spellings": [
-   "Paragon Restaurant & Bar (701 Second St.)"
+   "Pakwan (501 O'Farrell Street)"
   ]
  },
  {
@@ -1446,20 +1162,6 @@
   "spellings": [
    "Penrose (bare name)",
    "Penrose (rebranded as Almond & Oak)"
-  ]
- },
- {
-  "base_key": "peruvianstyleseafoodrestaurant",
-  "same_node": true,
-  "spellings": [
-   "Peruvian-style seafood restaurant (737 Irving St.)"
-  ]
- },
- {
-  "base_key": "petiscos",
-  "same_node": true,
-  "spellings": [
-   "Petiscos (Alum Rock Avenue location)"
   ]
  },
  {
@@ -1477,17 +1179,11 @@
   ]
  },
  {
-  "base_key": "piccino",
-  "same_node": true,
-  "spellings": [
-   "Piccino (Dogpatch)"
-  ]
- },
- {
   "base_key": "pier5",
-  "same_node": true,
+  "same_node": false,
   "spellings": [
-   "Pier 5 (Spanish-inspired restaurant)"
+   "Pier 5 (Spanish-inspired restaurant)",
+   "Pier 5 (bare name)"
   ]
  },
  {
@@ -1506,21 +1202,6 @@
   ]
  },
  {
-  "base_key": "pinoyheritage",
-  "same_node": true,
-  "spellings": [
-   "Pinoy Heritage (pop-up)"
-  ]
- },
- {
-  "base_key": "pixlcatcoffee",
-  "same_node": true,
-  "spellings": [
-   "Pixlcat Coffee (Clement Street location)",
-   "Pixlcat Coffee (Ninth Street location)"
-  ]
- },
- {
   "base_key": "pizzaantica",
   "same_node": false,
   "spellings": [
@@ -1533,10 +1214,8 @@
   "base_key": "pizzeriadelfina",
   "same_node": false,
   "spellings": [
-   "Pizzeria Delfina (2405 California St.)",
-   "Pizzeria Delfina (3611 18th St.)",
    "Pizzeria Delfina (Burlingame)",
-   "Pizzeria Delfina (San Francisco)",
+   "Pizzeria Delfina (bare name)",
    "Pizzeria Delfina (downtown San Francisco)"
   ]
  },
@@ -1557,24 +1236,10 @@
   ]
  },
  {
-  "base_key": "plumpjackcafe",
+  "base_key": "portmanhotel",
   "same_node": false,
   "spellings": [
-   "PlumpJack (Squaw Valley)",
-   "PlumpJack Cafe (San Francisco)"
-  ]
- },
- {
-  "base_key": "pokeworks",
-  "same_node": true,
-  "spellings": [
-   "Pokéworks (SoMa location)"
-  ]
- },
- {
-  "base_key": "portmanhotel",
-  "same_node": true,
-  "spellings": [
+   "Portman Hotel (now Pan Pacific Hotel)",
    "Portman Hotel (now the Pan Pacific Hotel)"
   ]
  },
@@ -1586,20 +1251,10 @@
   ]
  },
  {
-  "base_key": "pratherranch",
-  "same_node": true,
-  "spellings": [
-   "Prather Ranch (Ferry Building)"
-  ]
- },
- {
   "base_key": "quince",
   "same_node": true,
   "spellings": [
-   "Quince (Octavia Street)",
-   "Quince (current location)",
-   "Quince (original location)",
-   "Quince (original location, now occupied by Baker and Banker)"
+   "Quince (original location)"
   ]
  },
  {
@@ -1619,13 +1274,6 @@
   ]
  },
  {
-  "base_key": "rasoi",
-  "same_node": true,
-  "spellings": [
-   "Rasoi (Ferry Building)"
-  ]
- },
- {
   "base_key": "ravintolademo",
   "same_node": true,
   "spellings": [
@@ -1636,30 +1284,10 @@
   "base_key": "reems",
   "same_node": false,
   "spellings": [
+   "Reem's (Fruitvale, Oakland)",
    "Reem's (bare name)",
-   "Reem's (formerly Mission Pie space)"
-  ]
- },
- {
-  "base_key": "reemscalifornia",
-  "same_node": true,
-  "spellings": [
-   "Reem’s California (Sunday farmers markets outside of the Ferry Building)"
-  ]
- },
- {
-  "base_key": "rickeys",
-  "same_node": true,
-  "spellings": [
-   "Rickey's (Inn Marin)"
-  ]
- },
- {
-  "base_key": "ristoranteilcartoccio",
-  "same_node": true,
-  "spellings": [
-   "Ristorante Il Cartoccio (835 Hyde St.)",
-   "Ristorante Il Cartoccio (York Hotel)"
+   "Reem's (formerly Mission Pie space)",
+   "Reem's Mission (former Mission Pie space at 25th and Mission)"
   ]
  },
  {
@@ -1667,23 +1295,8 @@
   "same_node": false,
   "spellings": [
    "Ritz Carlton (Phoenix)",
-   "Ritz Carlton (San Francisco)",
    "Ritz-Carlton (San Francisco)",
    "Ritz-Carlton (bare name)"
-  ]
- },
- {
-  "base_key": "ritzcarltonhotel",
-  "same_node": true,
-  "spellings": [
-   "Ritz-Carlton Hotel (San Francisco)"
-  ]
- },
- {
-  "base_key": "rn74",
-  "same_node": true,
-  "spellings": [
-   "RN74 (restaurant and wine bar in Millennium Tower)"
   ]
  },
  {
@@ -1691,6 +1304,13 @@
   "same_node": true,
   "spellings": [
    "Roastshop (Palo Alto)"
+  ]
+ },
+ {
+  "base_key": "roscoeschickenandwaffles",
+  "same_node": true,
+  "spellings": [
+   "Roscoe's Chicken and Waffles (Northern California)"
   ]
  },
  {
@@ -1706,7 +1326,7 @@
   "base_key": "saison",
   "same_node": false,
   "spellings": [
-   "Saison (178 Townsend, SoMa location)",
+   "Saison (178 Townsend St., San Francisco)",
    "Saison (Folsom Street location)"
   ]
  },
@@ -1767,9 +1387,11 @@
  },
  {
   "base_key": "senorsisig",
-  "same_node": true,
+  "same_node": false,
   "spellings": [
-   "Señor Sisig (food truck business)"
+   "Señor Sisig (Valencia Street)",
+   "Señor Sisig (bare name)",
+   "Señor Sisig (food truck)"
   ]
  },
  {
@@ -1787,13 +1409,6 @@
   ]
  },
  {
-  "base_key": "sevenhills",
-  "same_node": true,
-  "spellings": [
-   "Seven Hills (new location)"
-  ]
- },
- {
   "base_key": "sevenstills",
   "same_node": false,
   "spellings": [
@@ -1805,15 +1420,8 @@
   "base_key": "shawarmaji",
   "same_node": false,
   "spellings": [
-   "Shawarmaji (Oakland)",
-   "Shawarmaji (Santa Clara)"
-  ]
- },
- {
-  "base_key": "silks",
-  "same_node": true,
-  "spellings": [
-   "Silks (Mandarin Oriental Hotel)"
+   "Shawarmaji (Santa Clara)",
+   "Shawarmaji (bare name)"
   ]
  },
  {
@@ -1827,9 +1435,11 @@
   "base_key": "slanteddoor",
   "same_node": false,
   "spellings": [
+   "Slanted Door (584 Valencia St.)",
+   "Slanted Door (Beaune, France)",
    "Slanted Door (Ferry Building Marketplace)",
-   "Slanted Door (Napa)",
-   "Slanted Door (San Francisco)",
+   "Slanted Door (Ferry Building)",
+   "Slanted Door (Mission District, San Francisco)",
    "Slanted Door (Valencia Street)"
   ]
  },
@@ -1865,39 +1475,10 @@
   ]
  },
  {
-  "base_key": "starterbakery",
-  "same_node": true,
-  "spellings": [
-   "Starter Bakery (brick-and-mortar)"
-  ]
- },
- {
-  "base_key": "stepsofrome",
-  "same_node": true,
-  "spellings": [
-   "Steps of Rome (new venture at 362 Columbus)"
-  ]
- },
- {
   "base_key": "stepsofromesnewventure",
   "same_node": true,
   "spellings": [
    "Steps of Rome's new venture (former Cafe Europa)"
-  ]
- },
- {
-  "base_key": "straits",
-  "same_node": true,
-  "spellings": [
-   "Straits (San Francisco Centre)"
-  ]
- },
- {
-  "base_key": "straitscafe",
-  "same_node": true,
-  "spellings": [
-   "Straits Cafe (Palo Alto)",
-   "Straits Cafe (San Francisco)"
   ]
  },
  {
@@ -1912,6 +1493,14 @@
   "same_node": true,
   "spellings": [
    "St. Regis Hotel (unnamed restaurant)"
+  ]
+ },
+ {
+  "base_key": "strfsh",
+  "same_node": false,
+  "spellings": [
+   "STRFSH (Santa Monica)",
+   "STRFSH (bare name)"
   ]
  },
  {
@@ -1934,22 +1523,7 @@
   "same_node": false,
   "spellings": [
    "Tacolicious (Noe Valley)",
-   "Tacolicious (Palo Alto)",
-   "Tacolicious (San Francisco)"
-  ]
- },
- {
-  "base_key": "tanglewood",
-  "same_node": true,
-  "spellings": [
-   "Tanglewood (San Jose)"
-  ]
- },
- {
-  "base_key": "tap",
-  "same_node": true,
-  "spellings": [
-   "Tap(415)"
+   "Tacolicious (bare name)"
   ]
  },
  {
@@ -1977,27 +1551,6 @@
   ]
  },
  {
-  "base_key": "telltalepreserveco",
-  "same_node": true,
-  "spellings": [
-   "Tell Tale Preserve Co. (pop-up at Big Daddy Antiques shop)"
-  ]
- },
- {
-  "base_key": "terrace",
-  "same_node": true,
-  "spellings": [
-   "The Terrace (Ritz Carlton San Francisco)"
-  ]
- },
- {
-  "base_key": "terracerestaurant",
-  "same_node": true,
-  "spellings": [
-   "Terrace Restaurant (Ritz-Carlton, San Francisco)"
-  ]
- },
- {
   "base_key": "thebungalowkitchen",
   "same_node": true,
   "spellings": [
@@ -2012,17 +1565,11 @@
   ]
  },
  {
-  "base_key": "todoeldia",
-  "same_node": true,
-  "spellings": [
-   "Todo el Dia (Noe Valley)"
-  ]
- },
- {
   "base_key": "tomatina",
-  "same_node": true,
+  "same_node": false,
   "spellings": [
-   "Tomatina (St. Helena)"
+   "Tomatina (St. Helena)",
+   "Tomatina (bare name)"
   ]
  },
  {
@@ -2033,18 +1580,18 @@
   ]
  },
  {
-  "base_key": "torrakuramen",
-  "same_node": true,
+  "base_key": "travigne",
+  "same_node": false,
   "spellings": [
-   "Torraku Ramen (1449 Lombard St.)",
-   "Torraku Ramen (300 De Haro, Potrero Hill)",
-   "Torraku Ramen (SoMa StrEat Food Park / District 6, food truck)"
+   "Tra Vigne (St. Helena)",
+   "Tra Vigne (bare name)"
   ]
  },
  {
   "base_key": "trex",
-  "same_node": true,
+  "same_node": false,
   "spellings": [
+   "T-Rex (bare name)",
    "T-Rex (upcoming venue)"
   ]
  },
@@ -2061,15 +1608,16 @@
   "same_node": false,
   "spellings": [
    "Tsuta (San Francisco)",
-   "Tsuta (Tokyo)"
+   "Tsuta (Tokyo)",
+   "Tsuta (bare name)"
   ]
  },
  {
   "base_key": "unapizzanapoletana",
   "same_node": false,
   "spellings": [
-   "Una Pizza Napoletana (East Village)",
    "Una Pizza Napoletana (East Village, New York)",
+   "Una Pizza Napoletana (Manhattan)",
    "Una Pizza Napoletana (New York, 175 Orchard Street)",
    "Una Pizza Napoletana (Point Pleasant Beach, New Jersey)",
    "Una Pizza Napoletana (San Francisco)"
@@ -2094,15 +1642,8 @@
   "base_key": "vengapaella",
   "same_node": false,
   "spellings": [
-   "Venga Paella (catering)",
-   "Venga Paella (restaurant)"
-  ]
- },
- {
-  "base_key": "viaaurelia",
-  "same_node": true,
-  "spellings": [
-   "Via Aurelia (San Francisco)"
+   "Venga Paella (bare name)",
+   "Venga Paella (catering)"
   ]
  },
  {
@@ -2114,10 +1655,10 @@
   ]
  },
  {
-  "base_key": "waxmansandjbird",
+  "base_key": "webesushi",
   "same_node": true,
   "spellings": [
-   "Waxman’s and J. Bird (Ghirardelli Square)"
+   "We Be Sushi (1071 Valencia St.)"
   ]
  },
  {
@@ -2171,33 +1712,11 @@
   ]
  },
  {
-  "base_key": "wursthall",
-  "same_node": true,
-  "spellings": [
-   "Wursthall (San Jose)",
-   "Wursthall (San Mateo)"
-  ]
- },
- {
-  "base_key": "xanadu",
-  "same_node": true,
-  "spellings": [
-   "Xanadu (Berkeley)"
-  ]
- },
- {
-  "base_key": "yabbiescoastalkitchen",
-  "same_node": true,
-  "spellings": [
-   "Yabbies Coastal Kitchen (2237 Polk St.)"
-  ]
- },
- {
   "base_key": "yoshis",
   "same_node": false,
   "spellings": [
-   "Yoshi’s (Oakland and San Francisco locations)",
-   "Yoshi’s (San Francisco)"
+   "Yoshi's (bare name)",
+   "Yoshi’s (Oakland and San Francisco locations)"
   ]
  }
 ]
