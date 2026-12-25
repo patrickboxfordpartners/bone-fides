@@ -24,7 +24,7 @@ fi
 # the output root would win over the "/" -> landing.html rewrite.
 rm -rf public
 mkdir -p public
-cp ../ui/explorer.html ../ui/landing.html ../ui/method.html ../ui/tree.html ../ui/connect.html ../ui/ledger.html ../ui/numbers.html ../ui/lineage.js ../ui/og.png public/
+cp ../ui/explorer.html ../ui/landing.html ../ui/method.html ../ui/tree.html ../ui/connect.html ../ui/ledger.html ../ui/numbers.html ../ui/lineage.js ../ui/og.png ../ui/robots.txt ../ui/sitemap.xml public/
 
 rm -rf api/_lib
 mkdir -p api/_lib

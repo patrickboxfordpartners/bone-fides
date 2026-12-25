@@ -146,3 +146,20 @@ def test_every_page_carries_the_share_tags(page):
     assert 'property="og:description"' in html, page
     assert 'content="https://bonefides.app/og.png"' in html, page
     assert '<meta name="twitter:card" content="summary_large_image">' in html, page
+    url = ("https://bonefides.app/" if page == "landing.html"
+           else "https://bonefides.app/" + page[:-len(".html")])
+    assert f'<meta property="og:url" content="{url}">' in html, page
+    assert f'<link rel="canonical" href="{url}">' in html, page
+
+
+def test_robots_and_sitemap_ship_and_name_the_canonical_host():
+    robots = _page("robots.txt")
+    sitemap = _page("sitemap.xml")
+    assert "Sitemap: https://bonefides.app/sitemap.xml" in robots
+    for loc in ("https://bonefides.app/", "https://bonefides.app/explorer",
+                "https://bonefides.app/tree", "https://bonefides.app/connect",
+                "https://bonefides.app/ledger", "https://bonefides.app/numbers",
+                "https://bonefides.app/method"):
+        assert f"<loc>{loc}</loc>" in sitemap, loc
+    build = open(os.path.join(os.path.dirname(UI), "vercel-app", "build.sh")).read()
+    assert "ui/robots.txt" in build and "ui/sitemap.xml" in build

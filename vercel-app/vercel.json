@@ -19,6 +19,10 @@
       ]
     }
   ],
+  "redirects": [
+    { "source": "/:path*", "has": [{ "type": "host", "value": "bone-fides.vercel.app" }], "destination": "https://bonefides.app/:path*", "permanent": true },
+    { "source": "/:path*", "has": [{ "type": "host", "value": "www.bonefides.app" }], "destination": "https://bonefides.app/:path*", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/api/search", "destination": "/api/search" },
     { "source": "/api/venues", "destination": "/api/search" },
