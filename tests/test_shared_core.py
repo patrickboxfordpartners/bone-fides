@@ -137,6 +137,64 @@ def test_dispatch_decodes_plus_encoded_facets():
     assert calls[0] == {"q": "Finn Town", "hood": "Castro/Upper Market"}
 
 
+def test_security_headers_cover_the_pages():
+    import json
+    cfg = json.load(open(os.path.join(_ROOT, "vercel-app", "vercel.json")))
+    headers = {h["key"]: h["value"] for blk in cfg.get("headers", [])
+               for h in blk.get("headers", [])}
+    for key in ("X-Content-Type-Options", "X-Frame-Options", "Referrer-Policy",
+                "Strict-Transport-Security", "Permissions-Policy",
+                "Content-Security-Policy"):
+        assert key in headers, key
+    csp = headers["Content-Security-Policy"]
+    assert "object-src 'none'" in csp and "frame-ancestors 'self'" in csp
+    assert "https://api.mapbox.com" in csp
+
+
+def test_durable_rate_limit_uses_the_upstash_pipeline(monkeypatch):
+    """With Upstash/Vercel KV REST env set, allow_request counts in the
+    shared store instead of per-instance memory; the REST reply decides."""
+    calls = []
+
+    class Resp:
+        def __init__(self, count):
+            self._count = count
+
+        def read(self):
+            import json
+            return json.dumps([{"result": self._count}, {"result": 1}]).encode()
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def fake_urlopen(req, timeout=None):
+        calls.append(req)
+        return Resp(1 if len(calls) == 1 else 99)
+
+    monkeypatch.setenv("UPSTASH_REDIS_REST_URL", "https://example.upstash.io")
+    monkeypatch.setenv("UPSTASH_REDIS_REST_TOKEN", "tok")
+    monkeypatch.setattr(dossier.urllib.request, "urlopen", fake_urlopen)
+    assert dossier.allow_request("search", "ip-a", 30, 60) is True
+    assert dossier.allow_request("search", "ip-a", 30, 60) is False
+    assert calls and calls[0].full_url.endswith("/pipeline")
+
+
+def test_rate_limit_falls_back_when_the_durable_store_fails(monkeypatch):
+    monkeypatch.setenv("UPSTASH_REDIS_REST_URL", "https://example.upstash.io")
+    monkeypatch.setenv("UPSTASH_REDIS_REST_TOKEN", "tok")
+
+    def boom(req, timeout=None):
+        raise OSError("down")
+
+    monkeypatch.setattr(dossier.urllib.request, "urlopen", boom)
+    assert dossier.allow_request("fallback", "ip-b", 2, 60) is True
+    assert dossier.allow_request("fallback", "ip-b", 2, 60) is True
+    assert dossier.allow_request("fallback", "ip-b", 2, 60) is False
+
+
 def test_rate_limit_answers_429():
     for _ in range(5):
         dossier.dispatch("/api/tip", "", "t3", body_bytes=b'{"website": "bot"}', client=lambda: object())

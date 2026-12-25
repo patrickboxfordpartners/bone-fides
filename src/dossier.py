@@ -15,12 +15,14 @@ offline writers (ingest, tips review) still import the Elasticsearch factory
 from src.es.
 """
 import datetime
+import hashlib
 import json
 import os
 import re
 import time
 import traceback
 import unicodedata
+import urllib.request
 from urllib.parse import parse_qs, quote
 
 from .es_query import INDEX, find_edges  # noqa: F401
@@ -332,18 +334,67 @@ def accept_tip(payload, ip):
         "type": ttype,
         "url": url,
         "note": note,
-        "ip": ip,
+        # the store is public-read: keep a salted, linkable hash for abuse
+        # triage, never the raw submitter IP
+        "ip_hash": _hash_ip(ip),
         "created_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "status": "open",
     }
     return True, doc
 
 
+def _hash_ip(ip):
+    """Salted, truncated hash of a submitter IP: stable enough to correlate
+    repeat tips for abuse triage, useless as an address in a public store.
+    Set TIPS_HASH_SALT in the environment to rotate the salt."""
+    salt = os.environ.get("TIPS_HASH_SALT", "bone-fides-tips")
+    return hashlib.sha256((salt + "\x00" + (ip or "")).encode("utf-8")).hexdigest()[:16]
+
+
 TIER_WEIGHT = {"sfchronicle": 12, "sfgate": 8, "eater": 6}
 
 _BUCKETS = {}
 
+
+def _durable_limit():
+    """Upstash / Vercel KV REST credentials, when the project has them.
+    Both marketplace integrations expose the same two REST values under
+    different names; either pair enables the shared limiter."""
+    url = os.environ.get("UPSTASH_REDIS_REST_URL") or os.environ.get("KV_REST_API_URL")
+    token = (os.environ.get("UPSTASH_REDIS_REST_TOKEN")
+             or os.environ.get("KV_REST_API_TOKEN"))
+    return (url, token) if url and token else (None, None)
+
+
+def _durable_allow(url, token, bucket, key, limit, window, urlopen=None):
+    """Fixed-window counter shared across warm instances via the Upstash
+    REST pipeline: INCR the key, set its expiry on first hit (NX). Returns
+    True when the request is within the limit."""
+    if urlopen is None:
+        urlopen = urllib.request.urlopen
+    redis_key = "bf:rl:%s:%s" % (bucket, key)
+    cmds = [["INCR", redis_key], ["EXPIRE", redis_key, int(window), "NX"]]
+    req = urllib.request.Request(
+        url.rstrip("/") + "/pipeline", data=json.dumps(cmds).encode(),
+        method="POST",
+        headers={"Authorization": "Bearer " + token,
+                 "Content-Type": "application/json"})
+    with urlopen(req, timeout=1.5) as r:
+        data = json.loads(r.read())
+    count = data[0].get("result") if isinstance(data, list) and data else None
+    return isinstance(count, int) and count <= limit
+
+
 def allow_request(bucket, key, limit, window, now=None):
+    if now is None:
+        url, token = _durable_limit()
+        if url:
+            try:
+                return _durable_allow(url, token, bucket, key, limit, window)
+            except Exception:
+                # the limiter must never take the site down: fall back to
+                # the in-process bucket on any network/credential failure
+                traceback.print_exc()
     now = time.time() if now is None else now
     slot = _BUCKETS.setdefault(bucket, {})
     hits = [t for t in slot.get(key, []) if now - t < window]

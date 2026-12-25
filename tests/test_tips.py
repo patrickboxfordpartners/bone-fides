@@ -19,7 +19,10 @@ def test_valid_tip_becomes_a_storable_doc():
     assert doc["type"] == "add a source"
     assert doc["url"] == "https://sf.eater.com/2020/ssal"
     assert doc["note"] == "covers the opening"
-    assert doc["ip"] == "1.2.3.4"
+    # the store is public-read: a salted, linkable hash, never the raw IP
+    assert "ip" not in doc
+    assert doc["ip_hash"] and doc["ip_hash"] != "1.2.3.4"
+    assert doc["ip_hash"] == accept_tip(_good(), "1.2.3.4")[1]["ip_hash"]
     assert doc["status"] == "open"
     assert doc["created_at"]  # timestamped for the triage sort
 

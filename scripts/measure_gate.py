@@ -49,7 +49,12 @@ INDEX = "bone-fides-edges"
 def load_edges(path=None):
     if path:
         with open(path, encoding="utf-8") as f:
-            return json.load(f)
+            data = json.load(f)
+        # ui/edges.json wraps its rows as {"v": 1, "docs": [...]}; accept
+        # both the wrapper and a bare list of edge docs
+        if isinstance(data, dict):
+            return data.get("docs") or []
+        return data
     from src.es import make_client
     es = make_client()
     out, after = [], None

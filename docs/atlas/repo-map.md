@@ -51,13 +51,14 @@ bone-fides/
 | `.html` | 27 |
 | `.json` | 23 |
 | `.md` | 20 |
+| `.txt` | 3 |
 | `(no ext: .gitignore)` | 2 |
 | `.js` | 2 |
-| `.txt` | 2 |
 | `(no ext: Makefile)` | 1 |
 | `.example` | 1 |
 | `.png` | 1 |
 | `.sh` | 1 |
+| `.xml` | 1 |
 | `.yml` | 1 |
 
 

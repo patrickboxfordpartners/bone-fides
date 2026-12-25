@@ -11,9 +11,12 @@ the same exchange @vercel/oidc performs. Locally nothing is stored unless a
 classic vercel_blob_rw_... token is configured (TIPS_BLOB_TOKEN); tests
 inject their own urlopen.
 
-Privacy note: the store is public (it is the venue-images store), so tip
-pathnames carry a random suffix and are never enumerable. The submitter IP
-stays in the doc for abuse triage, exactly as the old index held it.
+Privacy note: by default the store is the venue-images store, which is
+public-read, so tip pathnames carry a random suffix and are never
+enumerable. The doc carries only a salted, truncated hash of the submitter
+IP (dossier._hash_ip) for abuse triage — never the raw address. To keep
+tips in a private store, point TIPS_BLOB_STORE_ID at one (the store id is
+read from the env; see _store_id).
 """
 import json
 import os

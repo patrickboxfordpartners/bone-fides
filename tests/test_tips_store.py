@@ -117,7 +117,8 @@ def test_route_stores_a_valid_tip_and_returns_200(oidc_env, monkeypatch):
         "/api/tip", "", "9.9.9.9",
         json.dumps({"type": "wrong venue", "venue": "Nopa", "note": "it moved"}).encode())
     assert status == 200 and json.loads(body) == {"ok": True}
-    assert seen["venue"] == "Nopa" and seen["status"] == "open" and seen["ip"] == "9.9.9.9"
+    assert seen["venue"] == "Nopa" and seen["status"] == "open"
+    assert "ip" not in seen and seen["ip_hash"] == dossier._hash_ip("9.9.9.9")
 
 
 def test_route_reports_503_when_the_store_fails(monkeypatch):

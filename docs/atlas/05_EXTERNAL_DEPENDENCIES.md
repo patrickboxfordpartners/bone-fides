@@ -39,8 +39,16 @@ MAPBOX_TOKEN; `ui/map.js` renders pins from precomputed
 ## Vercel
 
 The prod twin is a Python serverless function (`vercel-app/api/`). The
-filesystem is read-only: that constraint drove tips to an ES index and
-requires `build.sh` to copy every ui/ asset into the bundle.
+filesystem is read-only: that constraint drove tips to the Vercel Blob
+store (`src/tips_store.py`) and requires `build.sh` to copy every ui/ asset
+into the bundle.
+
+Optional integrations: Upstash Redis / Vercel KV REST (`UPSTASH_REDIS_REST_URL`
++ `UPSTASH_REDIS_REST_TOKEN`, or `KV_REST_API_URL` + `KV_REST_API_TOKEN`)
+makes `allow_request` a shared fixed-window counter across warm instances,
+falling back to in-process memory on any failure. Blob stores tips under
+`TIPS_BLOB_STORE_ID` when set (use a private store); the stored doc carries
+only a salted `ip_hash`, never the raw submitter IP.
 
 ## Google Fonts
 

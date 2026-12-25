@@ -75,5 +75,9 @@ branch push gets a preview deployment.
 
 Environment variables on the project: `MAPBOX_TOKEN` (the only one the
 request path needs) and `VENUE_IMAGES_READ_WRITE_TOKEN` (tips Blob writes).
-`ELASTIC_*` are offline-script-only now. The site's canonical host is
-`https://bonefides.app`.
+Optional: `TIPS_HASH_SALT` salts the submitter-IP hash stored on tips;
+`TIPS_BLOB_STORE_ID` points tips at a private Blob store;
+`UPSTASH_REDIS_REST_URL`/`UPSTASH_REDIS_REST_TOKEN` (or the Vercel KV
+`KV_REST_API_*` pair) switch rate limiting from per-instance memory to a
+shared Upstash/KV counter. `ELASTIC_*` are offline-script-only now. The
+site's canonical host is `https://bonefides.app`.

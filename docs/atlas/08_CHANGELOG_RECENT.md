@@ -7,6 +7,9 @@
 
 ## Changes by Category
 
+### Features
+- feat: canonical metadata, robots/sitemap, and legacy-host redirects
+
 ### Bug Fixes
 - fix: audit hardening, canonical bonefides.app domain, and corpus docs
 
@@ -33,4 +36,3 @@
 - Use the store-injected Blob token when the platform exposes no OIDC token
 - Store reader tips in Vercel Blob after the ES tips index died (#47)
 - Serve the lineage corpus from a committed file after the ES trial expired (#46)
-- The atlas recounts the tree after the audit landed
