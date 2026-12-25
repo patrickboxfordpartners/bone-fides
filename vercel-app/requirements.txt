@@ -1,2 +1,2 @@
-elasticsearch>=8.14,<9
-elastic-transport>=8.4
+# Stdlib only: the Vercel function imports nothing outside the Python
+# standard library. Do not add packages here.

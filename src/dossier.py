@@ -65,8 +65,8 @@ def _graph():
 # the last render carries url null and the tree-card endpoint falls back to
 # the brand card, which states no figure at all.
 _TREE_CARDS_FILE = {"path": None, "map": None}
-_BRAND_CARD = "https://bone-fides.vercel.app/og.png"
-_SITE = "https://bone-fides.vercel.app"
+_BRAND_CARD = "https://bonefides.app/og.png"
+_SITE = "https://bonefides.app"
 
 
 def _tree_cards():
@@ -1106,8 +1106,8 @@ _HOOD_VOCAB = {
 # with the corpus instead of going stale. The era note describes the raw
 # date field — the filter itself runs on era_bucket, which a date that
 # yields no citable year never gets.
-_ERA_COVERAGE = "dates on 16% of cited moves"
-_HOOD_COVERAGE = "neighborhoods on 41% of cited moves"
+_ERA_COVERAGE = "dates on 23% of cited moves"
+_HOOD_COVERAGE = "neighborhoods on 44% of cited moves"
 
 
 def _coverage_notes(es):
@@ -1275,16 +1275,17 @@ def assemble_dossier(q, lin, role=None, era=None, hood=None, es=None):
         # the facet note travels with the payload so the UI can say what the
         # filter did without a second request
         out["role_filter"] = role
-    if era:
-        out["era_filter"] = era
-        # dates exist on only 15.6% of edges and not all carry a citable
-        # year — an era-filtered dossier must say so or it lies by omission
-        out["era_coverage"] = _ERA_COVERAGE
-    if hood:
-        out["hood_filter"] = hood
-        # hood stamps exist for SF venues the city file can place — 43% of
-        # edge docs — so the filter discloses partial coverage
-        out["hood_coverage"] = _HOOD_COVERAGE
+    if era or hood:
+        # measured live from the same cached coverage /api/method reports, so
+        # a resolved filtered dossier and the facet-empty state cannot
+        # disagree about how much of the corpus carries dates or hoods
+        era_note, hood_note = _coverage_notes(es)
+        if era:
+            out["era_filter"] = era
+            out["era_coverage"] = era_note
+        if hood:
+            out["hood_filter"] = hood
+            out["hood_coverage"] = hood_note
     return out
 
 def _graph_kitchen_block(name):
@@ -1698,6 +1699,16 @@ def _is_junk_venue(name):
             return True
     return False
 
+_VENUES_GEO = {"key": None, "value": None}
+
+
+def _file_stamp(path):
+    try:
+        return os.stat(path).st_mtime_ns
+    except OSError:
+        return None
+
+
 def venues_geo(es=None):
     """Venues for the map: the full SF permitted-food universe (ui/city_venues.json,
     written by scripts/pull_city.py) merged with the curated geocode cache (ui/venues_geo.json).
@@ -1705,7 +1716,19 @@ def venues_geo(es=None):
     Quiet-dot curation: only eateries keep a dot. Chains, corporate cafeterias,
     tobacco shops, pushcarts, schools and other permitted-but-not-a-kitchen
     rows are dropped so the universe layer reads as "San Francisco restaurants".
-    Lineaged/michelin rows always survive."""
+    Lineaged/michelin rows always survive.
+
+    The merged list is parsed once per warm instance (keyed on the source
+    files and their mtimes): /api/venues, /api/numbers and the unresolved-search
+    venue profile all read it, and re-parsing ~1.6MB of JSON per request was
+    the slowest thing on those paths."""
+    city = data_path("city_venues.json")
+    curated = data_path("venues_geo.json")
+    booking_file = data_path("venue_booking.json")
+    key = (city, curated, booking_file,
+           _file_stamp(city), _file_stamp(curated), _file_stamp(booking_file))
+    if _VENUES_GEO["key"] == key and _VENUES_GEO["value"] is not None:
+        return _VENUES_GEO["value"]
     KEEP_TYPES = ("H24", "H25", "H26", "H28", "H29", "H86", "H87", "H88")
 
     def keep_type(t):
@@ -1719,11 +1742,9 @@ def venues_geo(es=None):
         return keep_type(v.get("permit_type")) and not _is_junk_venue(v.get("name"))
 
     venues = []
-    city = data_path("city_venues.json")
     if os.path.exists(city):
         with open(city) as f:
             venues = [v for v in json.load(f)["venues"] if keep(v)]
-    curated = data_path("venues_geo.json")
     if os.path.exists(curated):
         with open(curated) as f:
             by_name = {v["name"].lower(): v for v in venues}
@@ -1739,7 +1760,6 @@ def venues_geo(es=None):
     # Verified reservation pages (scripts/build_venue_booking.py). Only pins
     # whose Resy/OpenTable/Tock page provably names them get one; the map
     # shows no booking button rather than a guess.
-    booking_file = data_path("venue_booking.json")
     if os.path.exists(booking_file):
         with open(booking_file) as f:
             booking = json.load(f)
@@ -1747,6 +1767,7 @@ def venues_geo(es=None):
             links = booking.get(v.get("name"))
             if links:
                 v["booking"] = links
+    _VENUES_GEO["key"], _VENUES_GEO["value"] = key, venues
     return venues
 
 
@@ -1932,7 +1953,9 @@ _LIMITS = {"search": ("search", 30, 60), "suggest": ("suggest", 90, 60),
            "tip": ("tips", 5, 3600), "tree": ("graph", 60, 60),
            "connect": ("graph", 60, 60), "ledger": ("ledger", 12, 60),
            "nodes": ("nodes", 120, 60), "numbers": ("numbers", 30, 60),
-           "tree-card": ("graph", 60, 60),
+           "tree-card": ("graph", 60, 60), "stats": ("stats", 30, 60),
+           "method": ("method", 30, 60), "venues": ("venues", 30, 60),
+           "map.js": ("map", 60, 60),
            # only crawlers reach dispatch on /explorer (the rewrite gates
            # it), so this limit applies to share-bot traffic, not visitors
            "explorer": ("graph", 60, 60)}

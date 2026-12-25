@@ -1,6 +1,6 @@
 # Test Matrix
 
-34 files, 596 tests, all hermetic (no network, no real credentials;
+39 files, 629 tests, all hermetic (no network, no real credentials;
 env var NAMES may appear, values never).
 
 ## Running
@@ -41,6 +41,24 @@ credentials.
 | test_pipeline.py | 3 | Source-stamped edges, accumulation, survives a failed source |
 | test_fetch.py | 2 | Fetch behavior |
 | test_sources.py | 4 | Row-tolerant reading-list loading — malformed rows skip, never fatal |
+
+| test_citation_gate.py | 15 | Widened gate: pattern hashes pinned, cue hash matches gate_stamp.json, labelled-sample families |
+| test_graph_api.py | 20 | /api/tree, /api/connect, /api/ledger, /api/numbers, /api/nodes routing, cache headers, rate-limit buckets |
+| test_graph_artifact.py | 9 | ui/graph.json integrity: every move passes the gate and names a person |
+| test_graph_build.py | 14 | Graph builder: kitchens, hops, homonym flags, starred counts, bay-area anchors |
+| test_graph.py | 12 | Graph read layer: resolve, tree, connect, ledger, nodes |
+| test_booking_links.py | 12 | Verified booking pages only: exact-name rule, dossier/map links |
+| test_venue_profile.py | 8 | Venue profile folds formatting but not branches; no lineage is not no restaurant |
+| test_flagship_pages.py | 10 | Shared page chrome, nav, og:image, design invariants |
+| test_explorer_ux.py | 8 | Explorer rail/UX behaviour |
+| test_tree_cards.py | 8 | Share-card page, figures, fingerprint, domain |
+| test_build_graph.py | 4 | build_graph CLI check/write behaviour |
+| test_corpus_store.py | 8 | SQLite write store: idempotent ingest, resume ledger, counts |
+| test_tips_store.py | 7 | Blob tip writes: credential precedence, headers, random suffix |
+| test_recover_corpus.py | 6 | Recovery runner parsing, budget accounting |
+| test_restamp.py | 4 | Restamp corpus facet backfill |
+| test_publish_venue_images.py | 8 | Blob publish script |
+| test_chrome.py | 5 | Headless Chrome helper |
 
 ## Hermetic categories
 

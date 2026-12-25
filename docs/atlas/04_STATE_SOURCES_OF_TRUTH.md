@@ -6,10 +6,10 @@ The hosted Elasticsearch trial cluster that held `bone-fides-edges` expired
 in December 2026 (its hostname is NXDOMAIN). The corpus was accumulated
 once and is read-only at request time, so it now ships as a committed file:
 
-- `ui/edges.json` (~3.6MB) — 4,436 cited moves, ES-doc-shaped (same fields
-  as `src/es.py:build_edge_doc`). Rebuilt from `ui/graph.json` by
-  `scripts/export_edges.py`; every row passes `citation_reason`
-  (locked by `tests/test_local_index.py`).
+- `ui/edges.json` (~4.6MB) — 6,288 cited moves, ES-doc-shaped (same fields
+  as `src/es.py:build_edge_doc`). Built by `scripts/export_edges.py` from
+  `crawl/corpus.sqlite` (unioned with the previous served file); every row
+  passes `citation_reason` (locked by `tests/test_local_index.py`).
 - `src/local_index.py` serves it through the same `search()` / `count()`
   interface `src/dossier.py` already called; `dossier.make_client` is that
   local index. build.sh ships both into the Vercel bundle.
@@ -21,8 +21,12 @@ once and is read-only at request time, so it now ships as a committed file:
 - The export deduplicates: 402 rows of the ES era were the same move
   extracted twice (no unique key then). The store blocks new duplicates;
   `export_edges.py --force` is required for any intentional shrink.
-- `ui/graph.json` was built from ES; with ES gone, a future corpus update
-  needs a new ingest target before graph.json can be rebuilt.
+- `ui/graph.json` is rebuilt from the local corpus (`scripts/build_graph.py`,
+  which unions `crawl/corpus.sqlite` with `ui/edges.json`). Note the two
+  paths merge rows differently: `build_graph.py` lets store rows win while
+  `export_edges.py` keeps the richest row per move identity, so
+  `build_graph.py --check` currently passes only with the local store
+  present (it reports stale from `ui/edges.json` alone).
 
 ## Elasticsearch (historical — the cluster is gone)
 

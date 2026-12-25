@@ -11,6 +11,7 @@
 - Docs: the local corpus in CLAUDE.md/README, plus the recovery runbook (#58)
 
 ### Other
+- Serve the recovered corpus: 6,288 cited moves (was 4,436)
 - Retire the last ES remnants; maintenance tools read the local corpus (#57)
 - Collapse duplicate move identities in the served corpus (#56)
 - Regenerate the atlas changelog after the rebase
@@ -29,4 +30,3 @@
 - The atlas recounts the tree after the audit landed
 - The latest click owns the rail; an article is not a branch
 - The card never borrows another room; a pin click always reaches the rail
-- A restaurant click never leaves the rail empty; the search survives its index

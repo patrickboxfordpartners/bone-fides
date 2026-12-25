@@ -58,7 +58,7 @@ Commit, PR, merge (merge = deploy). Then verify live:
 
 ```bash
 # stats edges should match the export count; a dossier should render
-python3 -I -c "import urllib.request,json;print(json.load(urllib.request.urlopen('https://bone-fides.vercel.app/api/stats')))"
+python3 -I -c "import urllib.request,json;print(json.load(urllib.request.urlopen('https://bonefides.app/api/stats')))"
 ```
 
 ## Housekeeping

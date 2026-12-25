@@ -31,7 +31,7 @@ code. `tests/test_shared_core.py` keeps it that way.
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-cp .env.example .env          # ELASTIC_ENDPOINT, ELASTIC_API_KEY, MISTRAL_API_KEY; MAPBOX_TOKEN for the map
+cp .env.example .env          # MISTRAL_API_KEY for ingest; MAPBOX_TOKEN for the map (ELASTIC_* offline only)
 .venv/bin/python ui/server.py # http://127.0.0.1:8017
 .venv/bin/python -m pytest -q
 ```
@@ -73,5 +73,7 @@ the Root Directory" on. `build.sh` copies the pages into `public/` (the only
 static output) and the dossier modules and data files into `api/_lib/`. Every
 branch push gets a preview deployment.
 
-Environment variables on the project: `ELASTIC_ENDPOINT`, `ELASTIC_API_KEY`,
-`MAPBOX_TOKEN`, `VENUE_IMAGES_READ_WRITE_TOKEN`.
+Environment variables on the project: `MAPBOX_TOKEN` (the only one the
+request path needs) and `VENUE_IMAGES_READ_WRITE_TOKEN` (tips Blob writes).
+`ELASTIC_*` are offline-script-only now. The site's canonical host is
+`https://bonefides.app`.

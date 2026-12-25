@@ -4,8 +4,9 @@ Bone Fides is a kitchen-lineage explorer for San Francisco restaurants:
 type a chef or a kitchen, get back where the kitchen's people came from,
 where its alumni went, and a cited source link on every move. The corpus
 is built by Mistral structured extraction over public food-media articles,
-gated by a citation check, indexed into Elasticsearch, and served by two
-thin HTTP adapters over one shared core (`src/dossier.py`).
+gated by a citation check, stored in the local corpus store
+(`crawl/corpus.sqlite`) and exported to the committed `ui/edges.json`, and
+served by two thin HTTP adapters over one shared core (`src/dossier.py`).
 
 ## Layers
 
@@ -13,10 +14,10 @@ thin HTTP adapters over one shared core (`src/dossier.py`).
 READING-LIST.md (curated 3-column source list)
         |
         v
-src/            fetch -> extract -> build_edge_doc -> index_edges
+src/            fetch -> extract -> build_edge_doc -> corpus_store (sqlite)
         |
         v
-Elasticsearch   bone-fides-edges (canonical corpus, ~9.3k docs)
+ui/edges.json   committed served corpus (6,288 cited moves), read by local_index
         |
         v
 src/dossier.py  (one shared web core: dispatch + all handlers)
@@ -42,8 +43,11 @@ dossier function.
   both servers route through. Server logic is implemented once, here.
 - `es_query.py` — the query construction dossier uses (kept importable by
   the Vercel bundle).
-- `es.py` — ES client (`make_client()`), `find_edges` (RRF hybrid search),
-  index/bulk helpers. All project scripts use `make_client()`.
+- `es.py` — offline doc builder (`build_edge_doc`) and the legacy ES client
+  for writers; the request path uses `local_index.py` instead.
+- `local_index.py` — in-memory BM25/fuzzy index over `ui/edges.json`;
+  `dossier.make_client` returns it.
+- `corpus_store.py` — local SQLite write store and per-URL resume ledger.
 - `extract.py` — Mistral structured extraction + `parse_extraction` gates.
 - `fetch.py` — article fetch + published-date patterns (`_PUB_PATTERNS`).
 - `sources.py` — loads the 3-column READING-LIST.md format.
@@ -95,8 +99,8 @@ single shared core makes structurally impossible.
 Scrape planning and growth: `plan_chron.py` / `grow_chron.py`
 (`grow_chron` expects `crawl/chron_urls.json` from `plan_chron` and
 records processed URLs in `crawl/seen_urls.json`), `plan_corpus.py` /
-`grow_corpus.py`. Corpus backfills: `stamp_role_buckets.py`,
-`stamp_era_hoods.py`, `stamp_score_sample.py`. Photo discovery:
+`grow_corpus.py`. Corpus backfills: `restamp_corpus.py`,
+`stamp_score_sample.py`, `export_edges.py`. Photo discovery:
 `src/venue_images.py`, `scripts/backfill_images.py` (official sites
 only, license-clean), published to Blob by
 `scripts/publish_venue_images.py`. Tips triage: `review_tips.py`. Plus
