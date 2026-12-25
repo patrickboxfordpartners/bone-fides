@@ -25,6 +25,9 @@
   document.head.appendChild(js);
 
   const SF = [-122.433, 37.78];
+  // camera moves are motion too: jump instead of flying under reduced motion
+  const REDUCE_MOTION = !!(window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   function init() {
     mapboxgl.accessToken = TOKEN;
@@ -203,7 +206,7 @@
           const idx = special.indexOf(hit);
           if (pinEls[idx]) {
             pinEls[idx].classList.add('active');
-            map.easeTo({ center: [hit.lng, hit.lat], zoom: Math.max(map.getZoom(), 13.5), duration: 600 });
+            map.easeTo({ center: [hit.lng, hit.lat], zoom: Math.max(map.getZoom(), 13.5), duration: REDUCE_MOTION ? 0 : 600 });
           }
         }
       };

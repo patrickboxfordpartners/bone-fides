@@ -66,10 +66,23 @@ sizes are fluid via clamp; small labels fixed.
 
 ## Motion
 
-- Reduced-motion respected: `@media (prefers-reduced-motion: reduce)` kills smooth scroll
-- Slideshow: slow Ken Burns (`transform 7.5s ease-out`), 1s crossfade, captions
-  rise 10px on .5s ease
-- Image legibility floor: bottom gradient to `#171310` under captions
+Motion is sparse and evidentiary — it reveals the record, never decorates it.
+Every animation has a `prefers-reduced-motion: reduce` path that shows the
+final state immediately.
+
+- Landing lineage ring: arcs draw in (`bf-ring-draw` 0.8s / 0.6s), dots and
+  nodes fade in (`bf-ring-in` 0.35s), and the ring turns once every 240s
+  (`bf-ring-spin`, paused on hover/focus). Triggered when the section scrolls
+  into view via `IntersectionObserver`.
+- Numbers figure bars grow from zero (`grow` 0.8s ease-out, `scaleX`); skipped
+  entirely under reduced motion.
+- Connect line: each cited step fades in in order (120ms stagger, capped at
+  600ms).
+- Explorer micro-transitions only: hover `transform .2s`, controls `all .15s`,
+  loading bar `width .6s`. No keyframes.
+- Map camera: a 600ms `easeTo` when a venue is picked; `duration: 0` under
+  reduced motion.
+- Reduced motion also disables smooth scrolling and every transition globally.
 
 ## Voice
 

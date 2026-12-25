@@ -78,6 +78,13 @@ def test_the_fingerprint_covers_what_the_drawing_shows():
     assert fp == render_tree_cards.tree_fingerprint(booked)
     assert fp != render_tree_cards.tree_fingerprint(renamed)
     assert fp != render_tree_cards.tree_fingerprint(restarred)
+    # the site host is printed on the card, so a domain change re-renders it
+    old_site = render_tree_cards.SITE
+    try:
+        render_tree_cards.SITE = "https://example.test"
+        assert fp != render_tree_cards.tree_fingerprint(base)
+    finally:
+        render_tree_cards.SITE = old_site
 
 
 def test_the_plan_keeps_a_card_only_while_its_figures_and_tree_hold():

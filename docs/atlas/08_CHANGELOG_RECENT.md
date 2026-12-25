@@ -8,6 +8,7 @@
 ## Changes by Category
 
 ### Features
+- feat: private tip IPs, shared rate limiter, CSP, and gate-sample tooling
 - feat: canonical metadata, robots/sitemap, and legacy-host redirects
 
 ### Bug Fixes
@@ -18,6 +19,9 @@
 
 ### Documentation
 - Docs: the local corpus in CLAUDE.md/README, plus the recovery runbook (#58)
+
+### Chores
+- chore: re-render all 152 share cards with the bonefides.app host
 
 ### Other
 - Serve the recovered corpus: 6,288 cited moves (was 4,436)
@@ -34,5 +38,3 @@
 - Local corpus write store: crawl/corpus.sqlite instead of ES (#49)
 - Blob boolean headers are "1"/"0", not "true"/"false" (#48)
 - Use the store-injected Blob token when the platform exposes no OIDC token
-- Store reader tips in Vercel Blob after the ES tips index died (#47)
-- Serve the lineage corpus from a committed file after the ES trial expired (#46)

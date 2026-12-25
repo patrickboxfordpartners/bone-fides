@@ -238,16 +238,17 @@ def card_page(t):
 
 # Bumped whenever the card template or the drawing changes, so kept cards
 # re-render instead of serving the old design forever.
-TEMPLATE_VERSION = "2"
+TEMPLATE_VERSION = "3"
 
 
 def tree_fingerprint(t):
     """A hash of exactly what the card draws: the kitchen's name and the
-    claim's figures, plus every drawn node's name and stars, recursively.
-    The drawing prints descendant names — renaming a starred descendant or
-    changing a star rating must re-render the card even when the root's
-    own figures hold. Bookings and citations never appear on the card, so
-    they must not churn the fingerprint."""
+    claim's figures, plus every drawn node's name and stars, recursively,
+    plus the site host printed on the card. The drawing prints descendant
+    names — renaming a starred descendant or changing a star rating must
+    re-render the card even when the root's own figures hold, and a domain
+    change (SITE) must too. Bookings and citations never appear on the
+    card, so they must not churn the fingerprint."""
     def node(n):
         return [n.get("name"), min(n.get("stars") or 0, 3),
                 [node(c) for c in (n.get("children") or [])]]
@@ -257,7 +258,8 @@ def tree_fingerprint(t):
     body = json.dumps([node(t.get("root") or {}),
                        [node(c) for c in (t.get("children") or [])]],
                       sort_keys=True, ensure_ascii=False)
-    body += "|%s|%s|%s" % (s.get("reach"), s.get("starred"), TEMPLATE_VERSION)
+    body += "|%s|%s|%s|%s" % (s.get("reach"), s.get("starred"), SITE,
+                               TEMPLATE_VERSION)
     return hashlib.sha256(body.encode("utf-8")).hexdigest()[:16]
 
 
