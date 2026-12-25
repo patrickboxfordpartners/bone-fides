@@ -112,30 +112,17 @@ def build_docs(graph, source_images, maps):
     return docs
 
 
-def _richness(doc):
-    """Which of two same-identity rows to keep: the one carrying more
-    citable detail (a date, a year, a mentor, an image)."""
-    return sum(bool(doc.get(f)) for f in
-               ("date", "year", "mentor", "source_image", "role", "confidence"))
-
-
 def dedupe_docs(docs):
     """Collapse rows with the same move identity (dossier._edge_key) to one.
 
     The ES era had no unique key: re-ingesting an article could land the
     same move twice, sometimes with divergent fields (different mentor,
     different date). The store blocks new duplicates; the export collapses
-    the historical ones, keeping the richest row per identity."""
-    best = {}
-    order = []
-    for d in docs:
-        k = dossier._edge_key(d)
-        if k not in best:
-            best[k] = d
-            order.append(k)
-        elif _richness(d) > _richness(best[k]):
-            best[k] = d
-    return [best[k] for k in order]
+    the historical ones with the same merge policy the graph builder uses
+    (src/corpus_store.py:merge_docs), so the served corpus and the graph
+    agree on which duplicate row is current."""
+    from src import corpus_store
+    return corpus_store.merge_docs(docs)
 
 
 def main(force=False):

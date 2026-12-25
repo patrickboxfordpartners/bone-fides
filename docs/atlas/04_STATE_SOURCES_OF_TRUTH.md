@@ -22,11 +22,12 @@ once and is read-only at request time, so it now ships as a committed file:
   extracted twice (no unique key then). The store blocks new duplicates;
   `export_edges.py --force` is required for any intentional shrink.
 - `ui/graph.json` is rebuilt from the local corpus (`scripts/build_graph.py`,
-  which unions `crawl/corpus.sqlite` with `ui/edges.json`). Note the two
-  paths merge rows differently: `build_graph.py` lets store rows win while
-  `export_edges.py` keeps the richest row per move identity, so
-  `build_graph.py --check` currently passes only with the local store
-  present (it reports stale from `ui/edges.json` alone).
+  which unions `crawl/corpus.sqlite` with `ui/edges.json` through the same
+  merge policy the export uses — `src/corpus_store.py:merge_docs`: the
+  extraction-richest row wins, ties go to the store row, and `source_image`
+  carries over). Because both artifacts use one merge, `build_graph.py
+  --check --edges ui/edges.json` passes without the local store and runs in
+  CI.
 
 ## Elasticsearch (historical — the cluster is gone)
 

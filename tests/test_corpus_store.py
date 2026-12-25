@@ -90,6 +90,28 @@ def test_export_collapses_duplicate_identities_keeping_the_richest(store, tmp_pa
     assert out[0]["mentor"] == "Thomas Keller"
 
 
+def test_merge_docs_ties_go_to_the_later_store_row_and_carry_source_image(store):
+    """The export and the graph builder share one merge policy: the
+    extraction-richest row wins, ties go to the later row (callers pass
+    served rows first and store rows last, since the store is fresher), and
+    discovery-layer source_image is carried over so the fresher extraction
+    never drops a photo."""
+    served = dict(_doc(), evidence="Old quote.", source="eater",
+                  source_image="https://img/x.jpg")
+    stored = dict(_doc(), evidence="Fresher quote.", source="sfgate")
+    out = corpus_store.merge_docs([served, stored])
+    assert len(out) == 1
+    assert out[0]["evidence"] == "Fresher quote."
+    assert out[0]["source"] == "sfgate"
+    assert out[0]["source_image"] == "https://img/x.jpg"
+
+    # a row with more extraction detail beats a later lean one
+    rich = dict(_doc(), mentor="Thomas Keller")
+    lean = _doc()
+    out = corpus_store.merge_docs([rich, lean])
+    assert out[0]["mentor"] == "Thomas Keller"
+
+
 def test_export_unions_with_the_served_corpus_by_default(store, tmp_path, monkeypatch):
     out = tmp_path / "edges.json"
     out.write_text(json.dumps({"v": 1, "docs": [_doc(), _doc(tv="Zuni"),

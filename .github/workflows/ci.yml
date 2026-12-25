@@ -30,3 +30,6 @@ jobs:
 
       - name: Atlas drift check
         run: make atlas-check
+
+      - name: Graph drift check
+        run: .venv/bin/python scripts/build_graph.py --check --edges ui/edges.json

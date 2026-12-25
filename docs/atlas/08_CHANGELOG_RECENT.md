@@ -7,6 +7,9 @@
 
 ## Changes by Category
 
+### Bug Fixes
+- fix: audit hardening, canonical bonefides.app domain, and corpus docs
+
 ### Documentation
 - Docs: the local corpus in CLAUDE.md/README, plus the recovery runbook (#58)
 
@@ -29,4 +32,3 @@
 - Serve the lineage corpus from a committed file after the ES trial expired (#46)
 - The atlas recounts the tree after the audit landed
 - The latest click owns the rail; an article is not a branch
-- The card never borrows another room; a pin click always reaches the rail

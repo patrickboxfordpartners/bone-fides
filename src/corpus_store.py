@@ -142,3 +142,46 @@ def counts(conn=None):
 
 def exists(path=None):
     return os.path.exists(path or os.environ.get("CORPUS_DB") or DEFAULT_PATH)
+
+
+# Extraction-layer fields that make one row of a duplicate move identity
+# richer than another. source_image is discovery-layer state joined at
+# export, so it is carried over from whichever row has it rather than
+# counted as richness (a served row with a photo is not a richer record
+# than the store's fresher extraction of the same move).
+_RICHNESS_FIELDS = ("date", "year", "mentor", "role", "confidence")
+_CARRY_FIELDS = ("source_image",)
+
+
+def _richness(doc):
+    return sum(bool(doc.get(f)) for f in _RICHNESS_FIELDS)
+
+
+def merge_docs(rows):
+    """Collapse duplicate move identities (dossier._edge_key) to one row.
+
+    One merge policy for both consumers — scripts/export_edges.py (the served
+    corpus) and scripts/build_graph.py (the committed graph) — so the two
+    artifacts cannot disagree about which row of a duplicate identity is
+    current. The extraction-richest row is the base; ties go to the LATER row,
+    because callers pass served rows first and store rows last (the store is
+    fresher). Discovery-layer fields such as source_image are carried over
+    from the other row so a richer extraction never drops a photo."""
+    from .dossier import _edge_key
+    best, order = {}, []
+    for d in rows:
+        k = _edge_key(d)
+        if k not in best:
+            best[k] = d
+            order.append(k)
+            continue
+        cur = best[k]
+        if _richness(d) >= _richness(cur):
+            base, other = dict(d), cur
+        else:
+            base, other = dict(cur), d
+        for f in _CARRY_FIELDS:
+            if not base.get(f) and other.get(f):
+                base[f] = other[f]
+        best[k] = base
+    return [best[k] for k in order]

@@ -38,13 +38,15 @@ EDGES_JSON = os.path.join(BASE, "ui", "edges.json")
 
 def load_edges():
     """The corpus: the local write store UNIONED with the committed served
-    corpus, by move identity (store rows win — they are fresher).
+    corpus, by move identity, through the same merge policy the export uses
+    (src/corpus_store.py:merge_docs): extraction-richest row wins, ties go
+    to the store row (passed last, it is fresher).
 
     A partial recovery pass re-extracts only part of the archive; reading
     the store alone would shrink the graph to that fraction. The served
     corpus already contains the historical moves, so the union is the full
     record."""
-    from src import corpus_store, dossier
+    from src import corpus_store
     served = []
     has_store = corpus_store.exists()
     if not os.path.exists(EDGES_JSON) and not has_store:
@@ -55,14 +57,7 @@ def load_edges():
             data = json.load(f)
         served = data["docs"] if isinstance(data, dict) else data
     stored = corpus_store.all_docs() if has_store else []
-    best = {}
-    order = []
-    for d in served + stored:  # stored last: fresher rows overwrite
-        k = dossier._edge_key(d)
-        if k not in best:
-            order.append(k)
-        best[k] = d
-    return [best[k] for k in order]
+    return corpus_store.merge_docs(served + stored)
 
 
 def build_graph(edges):
