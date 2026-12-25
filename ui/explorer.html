@@ -349,12 +349,21 @@
          display: flex; align-items: center; justify-content: center; }
   .pin .d { width: 13px; height: 13px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg);
             box-shadow: 0 0 0 1px var(--accent), 0 2px 8px rgba(0,0,0,.6); transition: all .15s; }
-  /* Michelin pins use a dedicated champagne (much lighter than --gold) so they
-     stay clearly distinct from the orange lineage pins on the dark map. */
-  .pin.star .d { background: var(--stargold); box-shadow: 0 0 0 1px var(--stargold), 0 2px 8px rgba(0,0,0,.6); }
+  /* Michelin restaurants wear a star, not a dot: shape is the first cue,
+     champagne and size the second, so the mark never depends on hue alone
+     against the orange lineage pins. */
+  .pin.star { z-index: 2; }
+  .pin.star .d { width: 24px; height: 24px; border-radius: 0; background: transparent; border: 0;
+                 box-shadow: none; color: var(--stargold); font-size: 24px; line-height: 24px;
+                 text-align: center; font-style: normal;
+                 text-shadow: 0 0 10px rgba(239,217,160,.6), 0 1px 4px rgba(0,0,0,.9); }
+  .pin.star .d::before { content: '★'; display: block; }
   .pin:hover .d { transform: scale(1.4); box-shadow: 0 0 0 1px var(--accent), 0 0 12px rgba(208,129,82,.5), 0 2px 8px rgba(0,0,0,.6); }
-  .pin.star:hover .d { box-shadow: 0 0 0 1px var(--stargold), 0 0 12px rgba(239,217,160,.55), 0 2px 8px rgba(0,0,0,.6); }
+  .pin.star:hover .d { transform: scale(1.25);
+                       text-shadow: 0 0 16px rgba(239,217,160,.95), 0 1px 4px rgba(0,0,0,.9); }
   .pin.active .d { background: var(--accent); transform: scale(1.6); box-shadow: 0 0 0 2px var(--accent), 0 0 18px rgba(208,129,82,.55); }
+  .pin.star.active .d { background: transparent; box-shadow: none; transform: scale(1.4);
+                        color: var(--stargold); text-shadow: 0 0 20px rgba(239,217,160,1), 0 1px 4px rgba(0,0,0,.9); }
   .mappop .badge { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold);
                    margin: -2px 0 6px; }
   .mappop a.trace { background: var(--gold); color: var(--bg); border-color: var(--gold); font-weight: 600; }
@@ -562,7 +571,7 @@
 
   <div class="stage">
     <div id="map" aria-label="Map of current kitchens"></div>
-    <div class="stagehint" id="stagehint">Every permitted food business in SF — <b>orange</b> = cited lineage, <b class="g">champagne</b> = Michelin starred</div>
+    <div class="stagehint" id="stagehint">Every permitted food business in SF — <b>orange dot</b> = cited lineage, <b class="g">★</b> = Michelin starred</div>
   </div>
 </div>
 
