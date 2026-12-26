@@ -73,7 +73,7 @@
   /* The dossier is the product: the rail may grow to a full reading measure
      (about 66ch at body size) before the map takes the rest. */
   .app { display: grid; grid-template-columns: clamp(400px, 40vw, 600px) 1fr; height: calc(100dvh - 60px); }
-  .rail { overflow-y: auto; border-right: 1px solid var(--faint); padding: 26px 36px 30px;
+  .rail { overflow-y: auto; border-right: 1px solid var(--faint); padding: clamp(20px,2.4vw,26px) clamp(20px,3.2vw,36px) clamp(22px,3vw,30px);
           background: linear-gradient(180deg, rgba(208,129,82,.05), transparent 320px); }
   .stage { position: relative; }
   #map { position: absolute; inset: 0; }
@@ -475,6 +475,8 @@
     body { overflow: auto; }
     .app { display: block; height: auto; }
     .rail { border-right: 0; padding: 20px 20px 26px; }
+    .railmeta { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .bf-foot { margin-top: 28px; padding-left: 20px; padding-right: 20px; }
     h1 { font-size: 34px; }
     .seg { display: flex; gap: 4px; margin-top: 14px; border: 1px solid var(--faint); border-radius: 999px; padding: 3px; width: max-content; }
     .seg button { font: 500 11px/1 'Fraunces', Georgia, serif; letter-spacing: .18em; text-transform: uppercase;
@@ -551,7 +553,7 @@
 
     <form class="searchbar" role="search" onsubmit="event.preventDefault(); run();">
       <label for="q" class="sr-only">Search a kitchen or chef</label>
-      <input id="q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg" placeholder="Try “Betelnut”, “Gitane”, “Cotogna”, a chef’s name…" autocomplete="off" spellcheck="false">
+      <input id="q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg" placeholder="Try “Betelnut”, “Cotogna”, a chef’s name…" autocomplete="off" spellcheck="false">
       <button class="go" type="submit">Trace</button>
       <div class="sugg" id="sugg" role="listbox" aria-label="Suggestions"></div>
     </form>

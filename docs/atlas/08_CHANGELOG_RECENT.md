@@ -8,6 +8,7 @@
 ## Changes by Category
 
 ### Features
+- feat: add the Bone Fides favicon and refresh og.png's domain
 - feat: Michelin map pins are prominent champagne stars, not dots
 - feat: private tip IPs, shared rate limiter, CSP, and gate-sample tooling
 - feat: canonical metadata, robots/sitemap, and legacy-host redirects
@@ -37,4 +38,3 @@
 - Parallel recovery: --workers N with locked budget and WAL store (#52)
 - Fix recovery runner against mistralai 3.x and count billed-but-unparseable calls (#51)
 - Budget-capped corpus recovery runner (#50)
-- Local corpus write store: crawl/corpus.sqlite instead of ES (#49)

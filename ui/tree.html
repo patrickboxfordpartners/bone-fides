@@ -104,7 +104,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 
 .treepage{display:block}
 .stage{position:relative}
-.side{padding:26px 32px 4px;max-width:1180px}
+.side{padding:clamp(20px,3vw,26px) clamp(20px,4vw,32px) 4px;max-width:1180px}
 .side h1{font-size:clamp(26px,3vw,38px);line-height:1.05;font-weight:380;letter-spacing:-.01em;margin-top:10px}
 .side .sub{font-size:14px;color:var(--dim);font-style:italic;font-weight:340;line-height:1.45;margin-top:12px;max-width:60ch}
 .grow{position:relative;margin-top:18px;width:214px;float:left;clear:none}
@@ -180,14 +180,15 @@ details.cite[open] summary::after{content:'▴';color:var(--accent)}
   .side{padding:24px 20px 0}
   .grow{width:100%;float:none}
   .dirtoggle{float:none}
-  .tstats{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--faint);border:1px solid var(--faint)}
-  .tstat{border-bottom:0;border-right:1px solid var(--faint);padding:14px 12px 12px}
-  .tstat:last-child{border-right:0}
-  .tstat b{font-size:30px}
+  .tstats{width:100%;display:grid;grid-template-columns:1fr;gap:1px;background:var(--faint);border:1px solid var(--faint)}
+  .tstat{display:flex;align-items:baseline;gap:12px;border-right:0;border-bottom:1px solid var(--faint);padding:12px 14px}
+  .tstat:last-child{border-bottom:0}
+  .tstat b{font-size:28px;flex:none;min-width:2.1em}
+  .tstat span{margin-top:0;font-size:10.5px;letter-spacing:.1em;line-height:1.4}
   .gens{display:flex;gap:3px;margin-top:14px}
   .gens div{min-width:0}
   .gens i{display:block;height:5px;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--gold))}
-  .gens span{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:7px;line-height:1.4;white-space:nowrap}
+  .gens span{display:block;font-size:10.5px;letter-spacing:.02em;text-transform:uppercase;color:var(--dim);margin-top:7px;line-height:1.4;white-space:nowrap}
   .gens b{color:var(--ink);font-weight:550;font-variant-numeric:tabular-nums}
   .dirtoggle{margin-top:16px}
   .ptools{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
@@ -350,7 +351,7 @@ details.cite[open] summary::after{content:'▴';color:var(--accent)}
     ['1st', '2nd', '3rd'].forEach(function (lbl, i) {
       var d = document.createElement('div');
       d.style.flex = Math.max(1, s.generations[i] || 0);
-      d.innerHTML = '<i></i><span>' + lbl + ' move <b>' + fmt(s.generations[i] || 0) + '</b></span>';
+      d.innerHTML = '<i></i><span>' + lbl + ' <b>' + fmt(s.generations[i] || 0) + '</b></span>';
       gens.appendChild(d);
     });
     $('dir-down').setAttribute('aria-pressed', t.direction !== 'up');
