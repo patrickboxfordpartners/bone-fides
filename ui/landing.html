@@ -209,6 +209,29 @@
   .vt-rest a { color: var(--dim); border-bottom: 1px solid var(--faint); }
   .vt-rest a:hover { color: var(--accent); }
   .vt-rest .sep { color: var(--dotsep); margin: 0 2px; }
+  /* motion: the hero tree draws in once, and a hovered branch lights its path */
+  @keyframes vt-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes vt-draw { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes vt-tick { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .vtree.vt-anim .vt-root { animation: vt-in .35s ease-out both; }
+  .vtree.vt-anim .vt-list { position: relative; border-left-color: transparent; }
+  .vtree.vt-anim .vt-list::before { content: ""; position: absolute; left: -1px; top: 0; bottom: 0;
+    border-left: 1px solid var(--dim); transform-origin: top; animation: vt-draw .55s ease-out both; }
+  .vtree.vt-anim .vt-b, .vtree.vt-anim .vt-rest { animation: vt-in .4s ease-out both;
+    animation-delay: calc(var(--i, 0) * 90ms); }
+  .vtree.vt-anim .vt-kids li { animation: vt-in .35s ease-out both;
+    animation-delay: calc(var(--i, 0) * 90ms + 140ms); }
+  .vtree.vt-anim .vt-b::before, .vtree.vt-anim .vt-kids li::before { transform-origin: left;
+    animation: vt-tick .35s ease-out both; animation-delay: calc(var(--i, 0) * 90ms + 80ms); }
+  .vt-lit-root::before { box-shadow: 0 0 0 3.5px var(--bg), 0 0 0 4.7px var(--accent), 0 0 12px rgba(208,129,82,.6); }
+  .vt-b.vt-lit > .vt-k a, .vt-b.vt-lit > .vt-k { color: var(--accent); }
+  .vt-b.vt-lit > .vt-p { color: var(--ink); }
+  .vt-b.vt-lit > .vt-p a { color: var(--accent); border-bottom-color: var(--accent); }
+  .vt-b.vt-lit::before { border-top-color: var(--accent); }
+  .vt-kids li.vt-lit > a { color: var(--accent); }
+  .vt-kids li.vt-lit > i { color: var(--ink); }
+  .vt-kids li.vt-lit::before { border-top-color: var(--accent); }
+
   .treefail { font-size: 14px; font-style: italic; color: var(--dim); padding: 18px 0; }
 
   /* ── Three ways in ──────────────────────── */
@@ -520,6 +543,7 @@ window.addEventListener('DOMContentLoaded', function () {
   'use strict';
   var L = window.Lineage;
   if (!L) return;
+  var REDUCE = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   function $(id) { return document.getElementById(id); }
   /* a figure the payload could not supply stays an em dash rather than
      becoming "NaN" — /api/numbers serves 200 with live: null when
@@ -613,9 +637,10 @@ window.addEventListener('DOMContentLoaded', function () {
     var shown = d.children.slice(0, 4);
     var rest = d.children.slice(4, 12);
     var kidsShown = 0;
-    shown.forEach(function (c) {
+    shown.forEach(function (c, idx) {
       var li = document.createElement('li');
       li.className = 'vt-b';
+      li.style.setProperty('--i', idx);
       var k = document.createElement('p');
       k.className = 'vt-k';
       k.innerHTML = '<a href="' + dossierHref(c.name) + '">' + L.esc(c.name) + '</a>' +
@@ -635,6 +660,7 @@ window.addEventListener('DOMContentLoaded', function () {
         ul.className = 'vt-kids';
         kids.forEach(function (k2) {
           var li2 = document.createElement('li');
+          li2.style.setProperty('--i', idx + 0.5);
           li2.innerHTML = '<a href="' + dossierHref(k2.name) + '">' + L.esc(k2.name) + '</a>' +
             ((k2.via && k2.via[0]) ? '<i>' + L.esc(k2.via[0].person) + '</i>' : '');
           ul.appendChild(li2);
@@ -646,6 +672,7 @@ window.addEventListener('DOMContentLoaded', function () {
     if (rest.length) {
       var li3 = document.createElement('li');
       li3.className = 'vt-rest';
+      li3.style.setProperty('--i', shown.length);
       var names = rest.map(function (c) {
         return '<a href="' + dossierHref(c.name) + '">' + L.esc(c.name) + '</a>';
       }).join('<span class="sep"> · </span>');
@@ -657,6 +684,8 @@ window.addEventListener('DOMContentLoaded', function () {
       }
       ol.appendChild(li3);
     }
+    if (!REDUCE) panel.classList.add('vt-anim');
+
     /* the proof anatomy shows the same most-corroborated starred branch */
     var cand = d.children.filter(function (c) { return c.stars > 0 && c.booking; })
       .sort(function (a, b) {
@@ -903,6 +932,38 @@ window.addEventListener('DOMContentLoaded', function () {
       if (mrow) mrow.hidden = false;
     }
   }
+
+  /* Hovering or focusing a branch lights the path from the root to it. */
+  (function () {
+    var ol = $('hero-branches'), root = $('hero-root');
+    if (!ol) return;
+    function clearLit() {
+      ol.querySelectorAll('.vt-lit').forEach(function (el) { el.classList.remove('vt-lit'); });
+      if (root) root.classList.remove('vt-lit-root');
+    }
+    function setLit(li) {
+      clearLit();
+      if (!li) return;
+      var x = li;
+      while (x && x !== ol) {
+        if (x.tagName === 'LI') x.classList.add('vt-lit');
+        x = x.parentElement;
+      }
+      if (root) root.classList.add('vt-lit-root');
+    }
+    ol.addEventListener('mouseover', function (e) {
+      setLit(e.target.closest ? e.target.closest('li') : null);
+    });
+    ol.addEventListener('mouseout', function (e) {
+      if (!e.relatedTarget || !ol.contains(e.relatedTarget)) clearLit();
+    });
+    ol.addEventListener('focusin', function (e) {
+      setLit(e.target.closest ? e.target.closest('li') : null);
+    });
+    ol.addEventListener('focusout', function (e) {
+      if (!e.relatedTarget || !ol.contains(e.relatedTarget)) clearLit();
+    });
+  })();
 
   /* The ring emblem draws in once, when its section first enters the
      viewport. Without JavaScript it rests in its final state. */

@@ -19,6 +19,7 @@
 - fix: audit hardening, canonical bonefides.app domain, and corpus docs
 
 ### Refactoring
+- refactor: lighten the landing Proof section
 - refactor: trim the landing page to its essentials
 - refactor: unify corpus merge policy for export and graph build
 
@@ -37,4 +38,3 @@
 - Remove the recovery runtime files from tracking (ignore rules alone didn't) (#55)
 - Untrack the live run's runtime files (#54)
 - Rebuild the graph from the local corpus, not the dead ES cluster (#53)
-- Parallel recovery: --workers N with locked budget and WAL store (#52)

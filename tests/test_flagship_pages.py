@@ -95,6 +95,16 @@ def test_numbers_contact_link():
     assert "sample export" not in _visible_text(html).lower()
 
 
+def test_landing_hero_tree_motion_has_a_reduced_path():
+    """The hero tree draws in on load and a hovered branch lights its path;
+    reduced motion skips the draw-in and shows the final state."""
+    html = _page("landing.html")
+    assert "@keyframes vt-in" in html and "@keyframes vt-draw" in html
+    assert "vt-lit" in html and "vt-lit-root" in html
+    assert "prefers-reduced-motion" in html
+    assert "if (!REDUCE) panel.classList.add('vt-anim')" in html
+
+
 def test_landing_edges_label():
     html = _page("landing.html")
     assert re.search(r'id="n-edges"', html)

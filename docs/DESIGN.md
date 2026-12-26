@@ -70,6 +70,10 @@ Motion is sparse and evidentiary — it reveals the record, never decorates it.
 Every animation has a `prefers-reduced-motion: reduce` path that shows the
 final state immediately.
 
+- Landing hero tree: the trunk draws down (`vt-draw` 0.55s), branch ticks
+  extend (`vt-tick`), and each kitchen rises in with a 90ms stagger
+  (`vt-in`). Hovering or focusing a branch lights the path from the root to
+  it (`vt-lit`). Reduced motion skips the draw-in entirely.
 - Landing lineage ring: arcs draw in (`bf-ring-draw` 0.8s / 0.6s), dots and
   nodes fade in (`bf-ring-in` 0.35s), and the ring turns once every 240s
   (`bf-ring-spin`, paused on hover/focus). Triggered when the section scrolls
