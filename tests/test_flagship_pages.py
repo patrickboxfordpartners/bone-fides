@@ -163,3 +163,18 @@ def test_robots_and_sitemap_ship_and_name_the_canonical_host():
         assert f"<loc>{loc}</loc>" in sitemap, loc
     build = open(os.path.join(os.path.dirname(UI), "vercel-app", "build.sh")).read()
     assert "ui/robots.txt" in build and "ui/sitemap.xml" in build
+
+
+def test_every_page_names_the_favicon_and_build_ships_it():
+    build = open(os.path.join(os.path.dirname(UI), "vercel-app", "build.sh")).read()
+    for asset in ("ui/favicon.svg", "ui/favicon.ico",
+                  "ui/favicon-32.png", "ui/apple-touch-icon.png"):
+        assert asset in build, asset
+        assert os.path.exists(os.path.join(os.path.dirname(UI), asset)), asset
+    ico = open(os.path.join(UI, "favicon.ico"), "rb").read(6)
+    assert ico == b"\x00\x00\x01\x00\x02\x00", "favicon.ico is not a 2-image ICO"
+    for page in PAGES:
+        html = _page(page)
+        assert '<link rel="icon" href="/favicon.svg" type="image/svg+xml">' in html, page
+        assert '<link rel="icon" href="/favicon.ico" sizes="32x32">' in html, page
+        assert '<link rel="apple-touch-icon" href="/apple-touch-icon.png">' in html, page

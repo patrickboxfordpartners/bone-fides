@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Bone Fides">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#171310" stroke="#efe6d3" stroke-opacity=".18" stroke-width="1.5"/>
+  <circle cx="32" cy="32" r="21" fill="none" stroke="#c2a05a" stroke-width="3.2"/>
+  <circle cx="32" cy="32" r="12.5" fill="none" stroke="#d08152" stroke-width="3.2"/>
+  <circle cx="32" cy="32" r="4.4" fill="#d08152"/>
+  <circle cx="32" cy="11" r="2.6" fill="#efd9a0"/>
+  <circle cx="14.6" cy="44.5" r="2.2" fill="#efd9a0"/>
+  <circle cx="49.4" cy="44.5" r="2.2" fill="#efd9a0"/>
+</svg>

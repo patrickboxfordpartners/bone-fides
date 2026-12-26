@@ -8,10 +8,12 @@
 ## Changes by Category
 
 ### Features
+- feat: Michelin map pins are prominent champagne stars, not dots
 - feat: private tip IPs, shared rate limiter, CSP, and gate-sample tooling
 - feat: canonical metadata, robots/sitemap, and legacy-host redirects
 
 ### Bug Fixes
+- fix: reduced-motion map camera, real motion docs, site in card fingerprint
 - fix: audit hardening, canonical bonefides.app domain, and corpus docs
 
 ### Refactoring
@@ -36,5 +38,3 @@
 - Fix recovery runner against mistralai 3.x and count billed-but-unparseable calls (#51)
 - Budget-capped corpus recovery runner (#50)
 - Local corpus write store: crawl/corpus.sqlite instead of ES (#49)
-- Blob boolean headers are "1"/"0", not "true"/"false" (#48)
-- Use the store-injected Blob token when the platform exposes no OIDC token
