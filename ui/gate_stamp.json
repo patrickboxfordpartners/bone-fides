@@ -1,37 +1,37 @@
 {
  "baseline_n": 200,
- "baseline_true": 167,
- "both_share": 0.3506,
+ "baseline_true": 191,
+ "both_share": 0.364,
  "by_family": {
   "credential": [
-   73,
-   69
+   78,
+   77
   ],
   "lead": [
-   16,
-   16
+   21,
+   20
   ],
   "opening": [
-   14,
-   14
+   12,
+   12
   ],
   "tenure": [
-   155,
-   153
+   157,
+   156
   ],
   "title": [
-   142,
-   134
+   132,
+   129
   ]
  },
  "cue_hash": "39df9220758e132197336324f5212706110693abb0981ec589de2f2094408925",
- "displayed": 4989,
- "displayed_before": 3388,
- "measured_at": "2026-11-25",
- "newly_displayed": 1601,
- "on_record": 9312,
- "precision": 0.965,
- "precision_low": 0.9421,
+ "displayed": 6288,
+ "displayed_before": 4259,
+ "measured_at": "2026-12-26",
+ "newly_displayed": 2029,
+ "on_record": 6288,
+ "precision": 0.985,
+ "precision_low": 0.9677,
  "sample_n": 400,
- "sample_true": 386
+ "sample_true": 394
 }

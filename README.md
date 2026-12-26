@@ -27,6 +27,11 @@ fuzzy matching — no hosted search service).
 `src.dossier.dispatch()`, so the local demo and the deployed site run the same
 code. `tests/test_shared_core.py` keeps it that way.
 
+`GET /api/health` returns `{"status":"ok","edges":<n>,"graph_built_at":...}`
+(503 when the index cannot be read). Errors are logged as one structured JSON
+line on stderr (`{"event":"search_error"|"dispatch_error"|"health_error",...}`)
+so Vercel log drains or alerts can match them.
+
 ## Run locally
 
 ```bash

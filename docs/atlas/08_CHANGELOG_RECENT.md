@@ -8,6 +8,7 @@
 ## Changes by Category
 
 ### Features
+- feat: Michelin-only mode for the main explorer search
 - feat: search inside the Michelin-starred roster
 - feat: neighborhood focus for the map and a calmer citywide view
 - feat: stagger the Three ways in cards on first scroll
@@ -37,4 +38,3 @@
 - Serve the recovered corpus: 6,288 cited moves (was 4,436)
 - Retire the last ES remnants; maintenance tools read the local corpus (#57)
 - Collapse duplicate move identities in the served corpus (#56)
-- Regenerate the atlas changelog after the rebase

@@ -80,6 +80,8 @@ final state immediately.
   into view via `IntersectionObserver`.
 - Landing "Three ways in": the three cards rise 10px and fade in once on
   scroll (`way-in` 0.45s, 110ms stagger); skipped under reduced motion.
+- Proof anatomy: the two gate checks tick in one after the other on first view
+  (`gate-in` 0.35s, 0.25s apart); skipped under reduced motion.
 - Numbers figure bars grow from zero (`grow` 0.8s ease-out, `scaleX`); skipped
   entirely under reduced motion.
 - Connect line: each cited step fades in in order (120ms stagger, capped at

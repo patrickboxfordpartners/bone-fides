@@ -133,3 +133,11 @@ def test_main_search_has_a_michelin_only_scope():
     assert 'function starredRows(' in HTML and 'function setMode(' in HTML
     assert "setMode(stars === '1' || (stars === null && !hasQ), true)" in HTML
     assert 'data-action="mode-all"' in HTML
+
+
+def test_mobile_view_switch_is_first_and_sticky():
+    """List | Map is the first control on mobile and sticks to the top so
+    the map stays one tap away while scrolling."""
+    assert HTML.index('id="viewseg"') < HTML.index('class="railmeta"')
+    assert 'position: sticky; top: 8px' in HTML
+    assert '.rail { border-right: 0; padding: 20px 20px 26px; overflow: visible; }' in HTML

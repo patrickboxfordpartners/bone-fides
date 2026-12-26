@@ -125,8 +125,10 @@ def test_cache_control_is_set_on_the_graph_endpoints():
     assert "s-maxage=86400" in headers.get("Cache-Control", "")
 
 
-def test_the_rate_limit_is_per_bucket():
-    # the nodes bucket: 120 in 60 s
+def test_the_rate_limit_is_per_bucket(monkeypatch):
+    # the nodes bucket: 120 in 60 s; the graph scan is stubbed so this only
+    # measures the limiter, not 120 walks over the real graph
+    monkeypatch.setattr(dossier._graph_mod, "nodes", lambda *a, **k: [])
     for i in range(120):
         status, _, _ = dossier.dispatch(*_q("/api/nodes?q=qui"), "limit-ip", client=lambda: Down())
         assert status == 200, i

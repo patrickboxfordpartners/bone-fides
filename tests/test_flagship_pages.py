@@ -102,6 +102,14 @@ def test_landing_ways_cards_stagger_without_motion_by_default():
     assert "if (!grid || REDUCE || !('IntersectionObserver' in window)) return;" in html
 
 
+def test_landing_proof_checks_tick_in_and_hero_has_no_rest_line():
+    html = _page("landing.html")
+    assert "@keyframes gate-in" in html and "gate-anim" in html
+    assert "if (!anat || REDUCE || !('IntersectionObserver' in window)) return;" in html
+    # the hero tree's trailing "Also one move out" line was removed for calm
+    assert "Also one move out" not in html
+
+
 def test_landing_hero_tree_motion_has_a_reduced_path():
     """The hero tree draws in on load and a hovered branch lights its path;
     reduced motion skips the draw-in and shows the final state."""

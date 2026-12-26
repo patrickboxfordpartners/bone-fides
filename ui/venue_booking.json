@@ -84,8 +84,7 @@
   "opentable": "https://www.opentable.com/r/bellota-san-francisco"
  },
  "Benu": {
-  "opentable": "https://www.opentable.com/r/benu-san-francisco",
-  "tock": "https://www.exploretock.com/benu"
+  "opentable": "https://www.opentable.com/r/benu-san-francisco"
  },
  "Beretta": {
   "opentable": "https://www.opentable.com/r/beretta-san-francisco"
@@ -177,9 +176,6 @@
  "Da Flora": {
   "opentable": "https://www.opentable.com/r/da-flora-san-francisco"
  },
- "Dabao Singapore": {
-  "tock": "https://www.exploretock.com/dabaosingapore"
- },
  "Dalida": {
   "opentable": "https://www.opentable.com/r/dalida-san-francisco"
  },
@@ -206,9 +202,6 @@
  },
  "El Lopo": {
   "opentable": "https://www.opentable.com/r/bar-el-lopo-san-francisco"
- },
- "Elixir": {
-  "tock": "https://www.exploretock.com/elixirsf"
  },
  "Empress By Boon": {
   "opentable": "https://www.opentable.com/r/the-empress-by-boon-san-francisco"
@@ -541,9 +534,6 @@
  "Saison Restaurant": {
   "opentable": "https://www.opentable.com/r/saison-san-francisco-2"
  },
- "San Ho Won": {
-  "tock": "https://www.exploretock.com/sanhowon"
- },
  "Sasa Japanese Restaurant": {
   "resy": "https://resy.com/cities/san-francisco-ca/venues/sasa-japanese-restaurant"
  },
@@ -692,8 +682,7 @@
   "opentable": "https://www.opentable.com/r/zazie-san-francisco"
  },
  "Zuni Cafe": {
-  "opentable": "https://www.opentable.com/zuni-cafe",
-  "tock": "https://www.exploretock.com/zunicafe/"
+  "opentable": "https://www.opentable.com/zuni-cafe"
  },
  "Zushi Puzzle Inc": {
   "opentable": "https://www.opentable.com/r/zushi-puzzle-san-francisco"

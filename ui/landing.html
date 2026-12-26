@@ -279,6 +279,10 @@
   .arow .gate { font-size: 14px; color: var(--ink); }
   .arow .gate span { display: block; }
   .arow .gate span::before { content: "\2713"; color: var(--ok); margin-right: 10px; font-style: normal; }
+  @keyframes gate-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  .anat.gate-anim .arow .gate span { opacity: 0; }
+  .anat.gate-anim.gate-seen .arow .gate span { animation: gate-in .35s ease-out both; }
+  .anat.gate-anim.gate-seen .arow .gate span:nth-child(2) { animation-delay: .25s; }
   .plist { border-top: 2px solid var(--ink); }
   .pitem { padding: 18px 0 18px; border-top: 1px solid var(--faint); }
   .pitem:first-child { border-top: 0; }
@@ -640,8 +644,6 @@ window.addEventListener('DOMContentLoaded', function () {
     var ol = $('hero-branches');
     ol.innerHTML = '';
     var shown = d.children.slice(0, 4);
-    var rest = d.children.slice(4, 12);
-    var kidsShown = 0;
     shown.forEach(function (c, idx) {
       var li = document.createElement('li');
       li.className = 'vt-b';
@@ -659,7 +661,6 @@ window.addEventListener('DOMContentLoaded', function () {
         li.appendChild(p);
       }
       var kids = (c.children || []).slice(0, 3);
-      kidsShown += kids.length;
       if (kids.length) {
         var ul = document.createElement('ul');
         ul.className = 'vt-kids';
@@ -674,21 +675,6 @@ window.addEventListener('DOMContentLoaded', function () {
       }
       ol.appendChild(li);
     });
-    if (rest.length) {
-      var li3 = document.createElement('li');
-      li3.className = 'vt-rest';
-      li3.style.setProperty('--i', shown.length);
-      var names = rest.map(function (c) {
-        return '<a href="' + dossierHref(c.name) + '">' + L.esc(c.name) + '</a>';
-      }).join('<span class="sep"> · </span>');
-      li3.innerHTML = 'Also one move out: ' + names + '.';
-      var remaining = d.summary.reach - 1 - shown.length - rest.length - kidsShown;
-      if (remaining > 0) {
-        li3.insertAdjacentHTML('beforeend', ' and <b>' + fmt(remaining) +
-          '</b> more kitchens within three moves.');
-      }
-      ol.appendChild(li3);
-    }
     if (!REDUCE) panel.classList.add('vt-anim');
 
     /* the proof anatomy shows the same most-corroborated starred branch */
@@ -968,6 +954,19 @@ window.addEventListener('DOMContentLoaded', function () {
     ol.addEventListener('focusout', function (e) {
       if (!e.relatedTarget || !ol.contains(e.relatedTarget)) clearLit();
     });
+  })();
+
+  /* Proof: the two gate checks tick in one after the other on first view. */
+  (function () {
+    var anat = document.querySelector('.anat');
+    if (!anat || REDUCE || !('IntersectionObserver' in window)) return;
+    anat.classList.add('gate-anim');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { anat.classList.add('gate-seen'); io.disconnect(); }
+      });
+    }, { threshold: 0.35 });
+    io.observe(anat);
   })();
 
   /* "Three ways in": the three cards rise in once, with a 110ms stagger. */

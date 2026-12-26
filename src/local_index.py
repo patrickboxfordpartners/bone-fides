@@ -128,6 +128,8 @@ class _FieldIndex:
                 d = 0 if cand == term else _edit_distance(term, cand, edits)
                 if d <= edits:
                     out.append((cand, d))
+        if len(self._expand_cache) >= 4096:
+            self._expand_cache.pop(next(iter(self._expand_cache)))
         self._expand_cache[key] = out
         return out
 

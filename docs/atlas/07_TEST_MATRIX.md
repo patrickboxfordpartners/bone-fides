@@ -1,6 +1,6 @@
 # Test Matrix
 
-39 files, 629 tests, all hermetic (no network, no real credentials;
+39 files, 645 tests, all hermetic (no network, no real credentials;
 env var NAMES may appear, values never).
 
 ## Running

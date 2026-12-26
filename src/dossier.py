@@ -19,6 +19,7 @@ import hashlib
 import json
 import os
 import re
+import sys
 import time
 import traceback
 import unicodedata
@@ -1869,6 +1870,15 @@ def _too_many():
     return _json_response(429, {"error": "too many requests"}, {"Retry-After": "60"})
 
 
+def _log_event(event, **fields):
+    """One structured JSON line on stderr, for Vercel log drains/alerts.
+    Keeps the human traceback too, but makes failures queryable."""
+    rec = {"event": event,
+           "ts": datetime.datetime.now(datetime.timezone.utc).isoformat()}
+    rec.update(fields)
+    print(json.dumps(rec, sort_keys=True), file=sys.stderr)
+
+
 def map_js():
     """map.js with the Mapbox token injected, so the token lives only in env
     and the response body, never in a committed file."""
@@ -1921,8 +1931,10 @@ def _search(es, q1):
                          and (not hood or hood in (e.get("venue_hoods") or []))]
                 lin = dedupe(lin + extra)
         out = assemble_dossier(q, lin, role=role, era=era, hood=hood, es=es)
-    except Exception:
+    except Exception as exc:
         traceback.print_exc()
+        _log_event("search_error", endpoint="/api/search",
+                   error_type=type(exc).__name__)
         out = {"query": q, "resolved": False, "lineage": [], "identity": [],
                "pedigree": None, "index_unreachable": True}
         prof = _venue_profile(q)
@@ -2107,6 +2119,18 @@ def dispatch(path, query_string="", ip="", body_bytes=None, client=make_client):
         bucket, limit, window = _LIMITS[endpoint]
         if not allow_request(bucket, ip, limit, window):
             return _too_many()
+    if endpoint == "health":
+        try:
+            n = client().count(index=INDEX)["count"]
+            g = _graph()
+            return _json_response(200, {
+                "status": "ok", "edges": n,
+                "graph_built_at": (g or {}).get("raw", {}).get("built_at"),
+            }, {"Cache-Control": "no-store"})
+        except Exception as exc:
+            _log_event("health_error", error_type=type(exc).__name__)
+            return _json_response(503, {"status": "error"},
+                                  {"Cache-Control": "no-store"})
     if endpoint == "map.js":
         return map_js()
     try:
@@ -2200,7 +2224,8 @@ def dispatch(path, query_string="", ip="", body_bytes=None, client=make_client):
         else:
             return _json_response(404, {"error": "unknown endpoint"})
         return _json_response(200, body)
-    except Exception:
+    except Exception as exc:
         traceback.print_exc()  # log the real cause; the response stays generic
+        _log_event("dispatch_error", path=path, error_type=type(exc).__name__)
         # exception text can leak index names / endpoints
         return _json_response(500, {"error": "search temporarily unavailable"})

@@ -102,6 +102,26 @@ def test_build_ships_the_share_card_every_page_points_at():
             f"ui/{page} lost its og:image card")
 
 
+def test_health_endpoint_reports_corpus():
+    status, headers, body = dossier.dispatch("/api/health", "", "t-health",
+                                             client=dossier.make_client)
+    import json
+    d = json.loads(body)
+    assert status == 200 and d["status"] == "ok" and d["edges"] > 0
+    assert "graph_built_at" in d
+    assert headers.get("Cache-Control") == "no-store"
+
+
+def test_health_endpoint_answers_503_when_the_index_fails():
+    class Broken:
+        def count(self, **kw):
+            raise RuntimeError("index down")
+
+    status, headers, body = dossier.dispatch("/api/health", "", "t-health2",
+                                             client=lambda: Broken())
+    assert status == 503 and b'"error"' in body
+
+
 def test_dispatch_routes_and_guards():
     class Down:
         def search(self, **kw):
