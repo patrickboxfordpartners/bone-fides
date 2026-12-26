@@ -226,7 +226,7 @@
 
   /* ── Proof ───────────────────────────────── */
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--faint);
-           border: 1px solid var(--faint); margin-top: clamp(30px, 5vw, 56px); }
+           border: 1px solid var(--faint); margin-top: clamp(24px, 3.5vw, 40px); }
   .stat { background: var(--bg); padding: 24px 22px 20px; }
   .stat b { display: block; font-size: clamp(30px, 3.6vw, 46px); font-weight: 420; line-height: 1;
             color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
@@ -234,7 +234,7 @@
                color: var(--dim); margin-top: 10px; }
   .stat small { display: block; font-size: 12.5px; color: var(--dim); font-style: italic;
                 margin-top: 6px; line-height: 1.4; font-variant-numeric: tabular-nums; }
-  .proofgrid { display: grid; grid-template-columns: 1fr minmax(0, 440px); gap: 64px; margin-top: 44px; align-items: start; }
+  .proofgrid { display: grid; grid-template-columns: 1fr minmax(0, 440px); gap: 64px; margin-top: 32px; align-items: start; }
   .anat { border: 1px solid var(--faint); background: var(--bg2); }
   .anat .anathead { display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
                     padding: 20px 28px 16px; border-bottom: 1px solid var(--faint); flex-wrap: wrap; }
@@ -252,7 +252,7 @@
   .arow .gate span { display: block; }
   .arow .gate span::before { content: "\2713"; color: var(--ok); margin-right: 10px; font-style: normal; }
   .plist { border-top: 2px solid var(--ink); }
-  .pitem { padding: 22px 0 22px; border-top: 1px solid var(--faint); }
+  .pitem { padding: 18px 0 18px; border-top: 1px solid var(--faint); }
   .pitem:first-child { border-top: 0; }
   .pitem b { display: block; font-size: clamp(32px, 3.2vw, 38px); font-weight: 420; line-height: 1; color: var(--accent);
              font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
@@ -315,7 +315,7 @@
     .herogrid { grid-template-columns: 1fr; gap: 34px; }
     .treepanel { min-height: 0; }
     table.led td.kn { white-space: normal; }
-    .proofgrid { grid-template-columns: 1fr; gap: 34px; margin-top: 30px; }
+    .proofgrid { grid-template-columns: 1fr; gap: 28px; margin-top: 24px; }
     .ltree > li { grid-template-columns: 1fr; gap: 4px; padding: 10px 0 10px 22px; }
     .ltree > li::before { width: 13px; }
     .ltree .kd { white-space: normal; display: block; padding-left: 0; }
@@ -438,9 +438,6 @@
        gate — only those whose quote itself states a career move — and <b><span data-fig="p-kept">—</span></b>
        join the graph with a named person and a real kitchen. A guest shift, a pop-up or a supplier credit
        stays off the page.</p>
-    <p class="sbody">The record is reported almost entirely by Eater SF (<span data-fig="src-eater">—</span>
-       moves) and SFGATE (<span data-fig="src-sfgate">—</span>); the Chronicle supplies
-       <span data-fig="src-chron">—</span>, and independent writers <span data-fig="src-other">—</span>.</p>
     <div class="stats" aria-label="The record in figures, live">
       <div class="stat"><b id="n-edges">—</b><span>Moves on record</span>
         <small><span data-fig="p-gate-2">—</span> pass the citation gate;
@@ -572,7 +569,6 @@ window.addEventListener('DOMContentLoaded', function () {
     var g = d.graph || {}, gate = d.gate || {};
     var st = g.starred || {}, bk = d.booking || {};
     var cov = (d.live && d.live.coverage) || {};
-    var tiers = (d.live && d.live.tiers) || {};
     setFig('lede-moves', fmt(g.gate_passed));
     setFig('p-gate', fmt(g.gate_passed));
     setFig('p-gate-2', fmt(g.gate_passed));
@@ -582,10 +578,6 @@ window.addEventListener('DOMContentLoaded', function () {
     setFig('st-total', fmt(st.total));
     setFig('bk-kitchens', fmt(bk.graph_kitchens));
     setFig('cv-date', fmt(cov.date));
-    setFig('src-eater', fmt(tiers.eater));
-    setFig('src-sfgate', fmt(tiers.sfgate));
-    setFig('src-chron', fmt(tiers.sfchronicle));
-    setFig('src-other', fmt(tiers.other));
   }).catch(function () {});
 
   /* ── /api/ledger: the featured tree and pair for the hero links ── */
