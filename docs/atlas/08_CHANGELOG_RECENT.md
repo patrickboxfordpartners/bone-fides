@@ -14,6 +14,7 @@
 - feat: canonical metadata, robots/sitemap, and legacy-host redirects
 
 ### Bug Fixes
+- fix: mobile layout polish and fluid page gutters
 - fix: reduced-motion map camera, real motion docs, site in card fingerprint
 - fix: audit hardening, canonical bonefides.app domain, and corpus docs
 
@@ -37,4 +38,3 @@
 - Rebuild the graph from the local corpus, not the dead ES cluster (#53)
 - Parallel recovery: --workers N with locked budget and WAL store (#52)
 - Fix recovery runner against mistralai 3.x and count billed-but-unparseable calls (#51)
-- Budget-capped corpus recovery runner (#50)

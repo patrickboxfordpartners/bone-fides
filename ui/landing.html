@@ -211,90 +211,18 @@
   .vt-rest .sep { color: var(--dotsep); margin: 0 2px; }
   .treefail { font-size: 14px; font-style: italic; color: var(--dim); padding: 18px 0; }
 
-  /* ── Feature plates ──────────────────────── */
-  .plates { margin-top: 38px; border-top: 2px solid var(--ink); counter-reset: plate; }
-  .plate { display: grid; grid-template-columns: 316px minmax(0, 1fr); gap: 64px;
-           padding: 46px 0 50px; border-top: 1px solid var(--faint); }
-  .plate:first-child { border-top: 0; }
-  .plate .n { font-size: 15px; color: var(--gold); letter-spacing: .1em; font-weight: 560; display: block; }
-  .plate .n::before { counter-increment: plate; content: counter(plate, decimal-leading-zero); }
-  .plate h3 { font-size: clamp(24px, 2.6vw, 32px); font-weight: 400; line-height: 1.15; margin-top: 10px; letter-spacing: -.005em; }
-  .plate .pb { color: var(--dim); font-size: 15.5px; margin-top: 14px; }
-  .plate .pb b { color: var(--ink); font-weight: 480; }
-  .plate .go { display: inline-flex; min-height: 44px; align-items: center; margin-top: 20px; font-size: 14.5px; }
-  .spechead { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin-bottom: 18px; flex-wrap: wrap; }
-  .spechead .t { font-size: 21px; font-weight: 480; }
-  .spechead .t .arr { color: var(--dim); margin: 0 10px; font-weight: 350; }
-  .spechead .m { font-size: 13.5px; color: var(--dim); font-style: italic; }
-  .spechead .m b { color: var(--accent); font-weight: 420; font-style: normal; font-size: 17px;
-                   font-variant-numeric: tabular-nums; }
-  .speccap { margin-top: 16px; }
-
-  /* list-form tree specimen (Chez Panisse plate) */
-  .ltree { border-left: 1px solid var(--dim); margin-left: 5px; }
-  .ltree > li { position: relative; display: grid; grid-template-columns: 220px minmax(0, 1fr);
-                gap: 24px; padding: 11px 0 11px 26px; }
-  .ltree > li::before { content: ""; position: absolute; left: 0; top: 24px; width: 16px; border-top: 1px solid var(--dim); }
-  .ltree > li:last-child { margin-bottom: -1px; }
-  .ltree > li:last-child::after { content: ""; position: absolute; left: -1px; top: 25px; bottom: 0; width: 1px; background: var(--bg); }
-  .ltree .k1 { font-size: 16.5px; font-weight: 480; line-height: 1.35; }
-  .ltree .k1 a { color: var(--ink); border: 0; }
-  .ltree .k1 a:hover { color: var(--accent); }
-  .ltree .p1 { display: block; font-size: 12.5px; font-style: italic; color: var(--dim); font-weight: 350; }
-  .ltree .kids { font-size: 14.5px; line-height: 1.75; color: var(--ink); }
-  .ltree .kd { white-space: nowrap; }
-  .ltree .kd a { color: var(--ink); border: 0; }
-  .ltree .kd a:hover { color: var(--accent); }
-  .ltree .kd i { font-size: 12.5px; color: var(--dim); margin-left: 6px; }
-  .ltree .kids .sep { color: var(--dotsep); margin: 0 10px; }
-  .ltree .kids .arr { color: var(--dim); margin-right: 10px; }
-  .ltree > li.also .k1 { font-size: 13.5px; font-weight: 350; color: var(--dim); font-style: italic; }
-  .ltree > li.also .kd { white-space: normal; }
-
-  /* the traced line (the Connect plate, drawn by Lineage.renderLine) */
-  ol.line li.station { position: relative; padding: 10px 0; }
-  ol.line li.station a { font: 420 19px/1.3 'Fraunces', Georgia, serif; color: var(--ink); border: 0; }
-  ol.line li.station a:hover { color: var(--accent); }
-  ol.line li.station .st { font-size: 12px; margin-left: 8px; }
-  li.hop { border-left: 1px solid var(--dim); margin-left: 9px; padding: 10px 0 16px 26px; position: relative; }
-  li.hop::before { content: ''; position: absolute; left: -6px; top: -6px; width: 11px; height: 11px; border-radius: 50%;
-                   background: var(--accent); box-shadow: 0 0 0 3px var(--bg); }
-  li.hop .dirmark { position: absolute; left: 5px; top: 14px; font-size: 16px; color: var(--ink); }
-  li.hop .dirmark.rev { color: var(--dim); }
-  li.hop .sent { font-size: 16.5px; color: var(--ink); }
-  li.hop .sent a { color: var(--ink); font-weight: 560; border-bottom: 1px solid var(--faint); }
-  li.hop .role { color: var(--dim); font-size: 13.5px; font-style: italic; margin-top: 2px; }
-  li.hop .role .yr { font-style: normal; color: var(--gold); font-size: 11.5px; letter-spacing: .06em; margin-left: 4px; }
-  li.hop .ev { margin-top: 10px; font-size: 14px; }
-  li.hop .src { margin-top: 6px; }
-  details.morecite { margin-top: 10px; }
-  details.morecite summary { display: inline-flex; align-items: center; cursor: pointer; list-style: none;
-    font-size: 12.5px; color: var(--gold); border: 0; background: none; padding: 0; min-height: 44px; }
-  details.morecite summary::-webkit-details-marker { display: none; }
-  details.morecite summary::after { content: '\25be'; color: var(--dim); font-size: 11px; margin-left: 6px; }
-  .citebody { margin-top: 8px; padding: 12px 18px 14px; background: rgba(208,129,82,.06);
-              border-left: 2px solid var(--accent); max-width: 78ch; }
-  .linenote { margin-top: 20px; max-width: 60ch; }
-
-  /* the Ledger plate: the two tables stack — the plate's specimen column is
-     never wide enough for them side by side inside the page's wrap */
-  .ledgergrid { display: grid; grid-template-columns: 1fr; gap: 30px; }
-  table.led { width: 100%; border-collapse: collapse; font-size: 15px; }
-  table.led caption { text-align: left; font-size: 13px; color: var(--dim); font-style: italic; padding-bottom: 8px; }
-  table.led th, table.led td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--faint);
-                               vertical-align: baseline; }
-  table.led th { font-weight: 500; font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
-  table.led td.r, table.led th.r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  table.led td.rk { color: var(--dim); font-variant-numeric: tabular-nums; width: 26px; }
-  table.led td.kn { font-weight: 480; white-space: nowrap; }
-  table.led td.kn a { color: var(--ink); border: 0; }
-  table.led td.kn a:hover { color: var(--accent); }
-  table.led tbody tr:last-child td { border-bottom: 0; }
-  .barcell { display: flex; align-items: center; gap: 10px; }
-  .barcell .bar { height: 3px; background: var(--ink); opacity: .8; flex: none; }
-  .barcell .bar.acc { background: var(--accent); opacity: 1; }
-  .barcell b { font-weight: 420; font-variant-numeric: tabular-nums; min-width: 28px; }
-  .alumnote { margin-top: 14px; max-width: 60ch; }
+  /* ── Three ways in ──────────────────────── */
+  .waysgrid { margin-top: 38px; border-top: 2px solid var(--ink); counter-reset: plate;
+              display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .way { padding: 26px clamp(20px, 2.4vw, 32px) 30px; border-right: 1px solid var(--faint); }
+  .way:first-child { padding-left: 0; }
+  .way:last-child { border-right: 0; padding-right: 0; }
+  .way .n { font-size: 15px; color: var(--gold); letter-spacing: .1em; font-weight: 560; display: block; }
+  .way .n::before { counter-increment: plate; content: counter(plate, decimal-leading-zero); }
+  .way h3 { font-size: clamp(22px, 2.2vw, 28px); font-weight: 400; line-height: 1.15; margin-top: 8px; letter-spacing: -.005em; }
+  .way .pb { color: var(--dim); font-size: 15.5px; margin-top: 10px; }
+  .way .pb b { color: var(--ink); font-weight: 480; }
+  .way .go { margin-top: 12px; }
 
   /* ── Proof ───────────────────────────────── */
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--faint);
@@ -396,6 +324,9 @@
     .ringwrap { position: static; transform: none; width: 200px; margin: 0 auto 34px; }
   }
   @media (max-width: 640px) {
+    .waysgrid { grid-template-columns: 1fr; }
+    .way { padding: 22px 0 24px; border-right: 0; border-bottom: 1px solid var(--faint); }
+    .way:last-child { border-bottom: 0; }
     .stats { grid-template-columns: repeat(2, 1fr); }
     .stat:nth-child(-n+2) { border-bottom: 1px solid var(--faint); }
     .dateline a { margin-left: 0; }
@@ -433,17 +364,6 @@
 
 <main id="main">
 
-  <div class="wrap">
-    <div class="dateline" aria-label="Live figures from the record">
-      <span class="live"><i aria-hidden="true"></i>Live from the record</span>
-      <span><b data-fig="dl-edges">—</b>moves on record</span>
-      <span><b data-fig="dl-gate">—</b>pass the citation gate</span>
-      <span><b data-fig="dl-linked">—</b>kitchens linked</span>
-      <span><b data-fig="dl-sources">—</b>source articles</span>
-      <a href="/numbers">By the numbers →</a>
-    </div>
-  </div>
-
   <!-- ── Hero: the tree, in list form, beside the headline ── -->
   <section class="wrap hero" aria-labelledby="hero-h">
     <div class="herogrid">
@@ -459,7 +379,6 @@
           </a>
           <a class="ctasecondary" id="cta-line" href="/connect">Trace a line</a>
         </div>
-        <div class="branch" id="hero-branch" hidden></div>
       </div>
       <div class="treepanel" aria-labelledby="tree-h">
         <div class="treehead">
@@ -485,70 +404,28 @@
   <section class="wrap" id="ways">
     <p class="slabel">Three ways in</p>
     <h2 class="shead">One graph. <em>Three</em> ways to read it.</h2>
-    <div class="plates">
-
-      <div class="plate" id="tree-plate">
-        <div>
-          <span class="n" aria-hidden="true"></span>
-          <h3>The Tree</h3>
-          <p class="pb">A kitchen&rsquo;s family tree: who left, where they went, and where their own cooks
-             went next, out to three moves. Starred kitchens are marked.
-             <b>Every branch is a cited move by a named person</b>, and every tree has a link you can share.</p>
-          <a class="go" id="tree-plate-link" href="/tree">Open the record-holding tree →</a>
-        </div>
-        <div class="spec">
-          <div class="spechead"><span class="t" id="cp-name">—</span><span class="m" id="cp-meta">—</span></div>
-          <ol class="ltree" id="cp-tree" aria-label="A family tree, list form"></ol>
-          <p class="cap speccap">A sample of the tree, in list form. Each name in italics is the person
-             whose cited move draws that branch.</p>
-        </div>
+    <div class="waysgrid">
+      <div class="way">
+        <span class="n" aria-hidden="true"></span>
+        <h3>The Tree</h3>
+        <p class="pb">A kitchen&rsquo;s family tree out to three cited moves: who left, where they went,
+           and where their own cooks went next. <b>Every branch is a named person and a quoted sentence.</b></p>
+        <a class="go" href="/tree">Open a tree &rarr;</a>
       </div>
-
-      <div class="plate" id="connect-plate">
-        <div>
-          <span class="n" aria-hidden="true"></span>
-          <h3>Connect</h3>
-          <p class="pb">Pick two kitchens or chefs. Bone Fides finds the <b>shortest chain of cited moves</b>
-             between them and shows each link with its person, quoted sentence and source. When the record
-             holds no chain, it says so.</p>
-          <a class="go" href="/connect">Trace a line →</a>
-        </div>
-        <div class="spec">
-          <div class="spechead"><span class="t" id="pair-head">—</span><span class="m" id="pair-meta">—</span></div>
-          <ol class="line" id="pair-line" aria-label="The line, in order"></ol>
-          <p class="cap linenote">Each link is one named person cited at both kitchens. The arrow shows
-             which way that person moved. The line is the shortest route, not a timeline.</p>
-        </div>
+      <div class="way">
+        <span class="n" aria-hidden="true"></span>
+        <h3>Connect</h3>
+        <p class="pb">Pick two kitchens or chefs and see the <b>shortest chain of cited moves</b> between
+           them, each link with its person and source. When the record holds no chain, it says so.</p>
+        <a class="go" href="/connect">Trace a line &rarr;</a>
       </div>
-
-      <div class="plate" id="ledger-plate">
-        <div>
-          <span class="n" aria-hidden="true"></span>
-          <h3>The Ledger</h3>
-          <p class="pb">The kitchens the record shows the most people leaving, ranked: alumni, kitchens
-             within three moves, starred kitchens among them. <b>Every row opens its tree.</b></p>
-          <a class="go" href="/ledger">Read the Ledger →</a>
-        </div>
-        <div class="spec">
-          <div class="ledgergrid">
-            <table class="led">
-              <caption>Kitchens, by cited alumni</caption>
-              <thead><tr><th scope="col"><span class="vh">Rank</span></th><th scope="col">Kitchen</th>
-                <th scope="col">Alumni</th><th scope="col">Within three moves</th><th scope="col" class="r">Starred</th></tr></thead>
-              <tbody id="led-kitchens"></tbody>
-            </table>
-            <table class="led">
-              <caption>Mentors named in print, by chefs</caption>
-              <thead><tr><th scope="col"><span class="vh">Rank</span></th><th scope="col">Mentor</th>
-                <th scope="col" class="r">Chefs</th></tr></thead>
-              <tbody id="led-mentors"></tbody>
-            </table>
-          </div>
-          <p class="cap alumnote">Alumni are named people with a displayed cited move out of that kitchen.
-             Starred is the count of Michelin-starred kitchens within three moves.</p>
-        </div>
+      <div class="way">
+        <span class="n" aria-hidden="true"></span>
+        <h3>The Ledger</h3>
+        <p class="pb">The kitchens the record shows the most people leaving, ranked by cited alumni and
+           reach. <b>Every row opens its tree.</b></p>
+        <a class="go" href="/ledger">Read the Ledger &rarr;</a>
       </div>
-
     </div>
   </section>
 
@@ -663,24 +540,6 @@ window.addEventListener('DOMContentLoaded', function () {
     return n ? '<span class="st" aria-label="' + L.esc(L.starsLabel(n)) + '">' +
       L.starsTxt(Math.min(n, 3)) + '</span>' : '';
   }
-  /* Booking pills: the payload's booking field only, through the same
-     http(s) gate as every other view. No match, no button. */
-  function bookRow(b) {
-    var out = document.createElement('span');
-    out.className = 'bookrow';
-    [['tock', 'Book on Tock'], ['resy', 'Book on Resy'],
-     ['opentable', 'Book on OpenTable'], ['url', 'Book a table']]
-      .forEach(function (pair, i) {
-        var u = L.safeUrl(b[pair[0]]);
-        if (!u) return;
-        var a = document.createElement('a');
-        if (!out.childElementCount) a.className = 'res';
-        a.href = u; a.target = '_blank'; a.rel = 'noopener';
-        a.textContent = pair[1];
-        out.appendChild(a);
-      });
-    return out.childElementCount ? out : document.createElement('span');
-  }
   function citationBits(v) {
     var div = document.createElement('div');
     var ev = document.createElement('p');
@@ -704,8 +563,6 @@ window.addEventListener('DOMContentLoaded', function () {
     document.getElementById('n-people').textContent = fmt(d.people);
     document.getElementById('n-venues').textContent = fmt(d.venues);
     document.getElementById('n-sources').textContent = fmt(d.sources);
-    setFig('dl-edges', fmt(d.edges));
-    setFig('dl-sources', fmt(d.sources));
     setFig('p-edges', fmt(d.edges));
     setFig('cv-edges', fmt(d.edges));
   }).catch(function () {});
@@ -716,8 +573,6 @@ window.addEventListener('DOMContentLoaded', function () {
     var st = g.starred || {}, bk = d.booking || {};
     var cov = (d.live && d.live.coverage) || {};
     var tiers = (d.live && d.live.tiers) || {};
-    setFig('dl-gate', fmt(g.gate_passed));
-    setFig('dl-linked', fmt(g.kitchens_linked));
     setFig('lede-moves', fmt(g.gate_passed));
     setFig('p-gate', fmt(g.gate_passed));
     setFig('p-gate-2', fmt(g.gate_passed));
@@ -733,9 +588,8 @@ window.addEventListener('DOMContentLoaded', function () {
     setFig('src-other', fmt(tiers.other));
   }).catch(function () {});
 
-  /* ── /api/ledger: the featured names, the plate tables ── */
+  /* ── /api/ledger: the featured tree and pair for the hero links ── */
   fetch('/api/ledger').then(function (r) { return r.json(); }).then(function (led) {
-    renderLedgerPlate(led);
     var tree = led.featured && led.featured.tree;
     var pair = led.featured && led.featured.pairs && led.featured.pairs[0];
     if (tree) {
@@ -749,17 +603,6 @@ window.addEventListener('DOMContentLoaded', function () {
     if (pair) {
       $('cta-line').href = '/connect?a=' + encodeURIComponent(pair.a) +
                            '&b=' + encodeURIComponent(pair.b);
-      fetch('/api/connect?a=' + encodeURIComponent(pair.a) + '&b=' + encodeURIComponent(pair.b))
-        .then(function (r) { return r.json(); })
-        .then(renderPair)
-        .catch(function () {});
-    }
-    var lead = led.leaders && led.leaders.alumni;
-    if (lead && lead.slug) {
-      fetch('/api/tree?k=' + encodeURIComponent(lead.slug))
-        .then(function (r) { return r.json(); })
-        .then(renderPlateTree)
-        .catch(function () {});
     }
   }).catch(function () {});
 
@@ -822,7 +665,13 @@ window.addEventListener('DOMContentLoaded', function () {
       }
       ol.appendChild(li3);
     }
-    renderBranchCard(d.root, d.children, d.summary);
+    /* the proof anatomy shows the same most-corroborated starred branch */
+    var cand = d.children.filter(function (c) { return c.stars > 0 && c.booking; })
+      .sort(function (a, b) {
+        return (b.via.length + (b.more_via || 0)) - (a.via.length + (a.more_via || 0));
+      });
+    var pick = cand[0] || d.children.filter(function (c) { return c.via && c.via[0]; })[0];
+    if (pick) renderAnatomy(d.root, pick);
     buildRing(d);
   }
 
@@ -1030,50 +879,6 @@ window.addEventListener('DOMContentLoaded', function () {
       '<a href="/tree">Open the full tree →</a></p>';
   }
 
-  /* The selected branch: the most-corroborated starred child with a
-     verified booking — explore, trust and book, in the first screen. */
-  function renderBranchCard(root, children, summary) {
-    var card = $('hero-branch');
-    if (!card) return;
-    var cand = children.filter(function (c) { return c.stars > 0 && c.booking; })
-      .sort(function (a, b) {
-        return (b.via.length + (b.more_via || 0)) - (a.via.length + (a.more_via || 0));
-      });
-    var c = cand[0];
-    if (!c) return;
-    var v = c.via[0];
-    card.innerHTML = '';
-    var top = document.createElement('div');
-    top.className = 'branchtop';
-    top.innerHTML = '<p class="micro">Selected branch</p>';
-    var cl = document.createElement('p');
-    cl.className = 'chainline';
-    cl.innerHTML = '<span class="v">' + L.esc(root.name) + '</span>' +
-      '<span class="arr">→</span>' +
-      '<span class="v origin">' + L.esc(c.name) + '</span>' + starsSpan(c.stars);
-    top.appendChild(cl);
-    card.appendChild(top);
-    var whoRow = document.createElement('p');
-    whoRow.className = 'whoRow';
-    whoRow.innerHTML = '<span class="conf ' + L.esc(v.confidence || 'high') +
-      '" title="' + L.esc((v.confidence || 'high') + ' confidence') + '"></span>' +
-      '<span class="who">' + L.esc(v.person) +
-      '<span class="role">' + L.esc(v.role || '') +
-      (v.year ? ' · ' + L.esc(String(v.year)) : '') + '</span></span>';
-    card.appendChild(whoRow);
-    card.appendChild(citationBits(v));
-    var bookline = document.createElement('div');
-    bookline.className = 'bookline';
-    bookline.innerHTML = '<span class="micro">Verified booking</span>';
-    bookline.appendChild(bookRow(c.booking));
-    card.appendChild(bookline);
-    card.hidden = false;
-
-    /* the proof anatomy uses the same move, so the page cannot disagree
-       with itself about the citation it shows twice */
-    renderAnatomy(root, c);
-  }
-
   function renderAnatomy(root, c) {
     var v = c.via[0];
     var title = $('anat-title');
@@ -1104,111 +909,6 @@ window.addEventListener('DOMContentLoaded', function () {
           (c.more_via > 1 ? 's' : '') + ' on the record for this move.</span>';
       }
       if (mrow) mrow.hidden = false;
-    }
-  }
-
-  /* ── The Tree plate: the record holder for alumni, in list form ── */
-  function renderPlateTree(d) {
-    if (!d.resolved) return;
-    textSlot('cp-name', d.root.name);
-    var meta = $('cp-meta');
-    if (meta) {
-      meta.innerHTML = '<b>' + fmt(d.summary.alumni) + '</b> alumni · <b>' +
-        fmt(d.summary.reach) + '</b> kitchens within three moves';
-    }
-    var link = $('tree-plate-link');
-    if (link) {
-      link.href = treeHref(d.root);
-      link.textContent = 'Open ' + d.root.name + '’s tree →';
-    }
-    var ol = $('cp-tree');
-    if (!ol) return;
-    ol.setAttribute('aria-label', d.root.name + ' family tree, list form');
-    ol.innerHTML = '';
-    var withKids = d.children.filter(function (c) {
-      return (c.children || []).length > 0;
-    }).slice(0, 4);
-    var shown = [];
-    withKids.forEach(function (c) {
-      shown.push(c.name);
-      var li = document.createElement('li');
-      var k1 = document.createElement('span');
-      k1.className = 'k1';
-      k1.innerHTML = '<a href="' + dossierHref(c.name) + '">' + L.esc(c.name) + '</a>' +
-        ((c.via && c.via[0]) ? '<span class="p1">' + L.esc(c.via[0].person) + '</span>' : '');
-      li.appendChild(k1);
-      var kids = document.createElement('span');
-      kids.className = 'kids';
-      kids.innerHTML = '<span class="arr">→</span> ';
-      (c.children || []).slice(0, 3).forEach(function (k2, i) {
-        if (i) kids.insertAdjacentHTML('beforeend', '<span class="sep">·</span> ');
-        kids.insertAdjacentHTML('beforeend', '<span class="kd"><a href="' +
-          dossierHref(k2.name) + '">' + L.esc(k2.name) + '</a>' +
-          ((k2.via && k2.via[0]) ? '<i>' + L.esc(k2.via[0].person) + '</i>' : '') + '</span>');
-      });
-      li.appendChild(kids);
-      ol.appendChild(li);
-    });
-    var rest = d.children.filter(function (c) { return shown.indexOf(c.name) < 0; });
-    if (rest.length) {
-      var li2 = document.createElement('li');
-      li2.className = 'also';
-      var names = rest.slice(0, 8).map(function (c) {
-        return '<span class="kd"><a href="' + dossierHref(c.name) + '">' + L.esc(c.name) +
-          '</a><i>' + L.esc((c.via && c.via[0] && c.via[0].person) || '') + '</i></span>';
-      }).join('<span class="sep">·</span> ');
-      li2.innerHTML = '<span class="k1">also one move out</span><span class="kids">' + names + '</span>';
-      ol.appendChild(li2);
-    }
-  }
-
-  /* ── The Connect plate: the featured pair, drawn by renderLine ── */
-  function renderPair(d) {
-    var head = $('pair-head'), meta = $('pair-meta'), ol = $('pair-line');
-    if (!head || !meta || !ol) return;
-    if (!d.found) {
-      meta.textContent = 'The record holds no chain for this pair yet.';
-      return;
-    }
-    head.innerHTML = L.esc(d.a.name) + '<span class="arr">to</span>' +
-      L.esc(d.b.name) + ' ' + starsSpan(d.b.stars || 0);
-    meta.innerHTML = '<b>' + fmt(d.length) + '</b> cited move' + (d.length > 1 ? 's' : '');
-    L.renderLine(ol, d);
-  }
-
-  /* ── The Ledger plate: the record's own rankings ── */
-  function renderLedgerPlate(led) {
-    var kt = $('led-kitchens');
-    if (kt) {
-      kt.innerHTML = '';
-      var rows = (led.kitchens || []).slice(0, 6);
-      var maxA = 1, maxR = 1;
-      rows.forEach(function (r) {
-        maxA = Math.max(maxA, r.alumni); maxR = Math.max(maxR, r.kitchens || r.reach);
-      });
-      rows.forEach(function (r, i) {
-        var tr = document.createElement('tr');
-        tr.innerHTML = '<td class="rk">' + (i + 1) + '</td>' +
-          '<td class="kn"><a href="/tree?k=' + encodeURIComponent(r.kitchen.slug) + '">' +
-            L.esc(r.kitchen.name) + '</a></td>' +
-          '<td><span class="barcell"><b>' + fmt(r.alumni) + '</b>' +
-            '<span class="bar acc" style="width:' + Math.max(8, Math.round(r.alumni / maxA * 120)) + 'px"></span></span></td>' +
-          '<td><span class="barcell"><b>' + fmt(r.kitchens || r.reach) + '</b>' +
-            '<span class="bar" style="width:' + Math.max(8, Math.round((r.kitchens || r.reach) / maxR * 120)) + 'px"></span></span></td>' +
-          '<td class="r"><span class="st" aria-hidden="true">★</span> ' + fmt(r.starred || 0) + '</td>';
-        kt.appendChild(tr);
-      });
-    }
-    var mt = $('led-mentors');
-    if (mt) {
-      mt.innerHTML = '';
-      (led.mentors || []).slice(0, 6).forEach(function (m, i) {
-        var tr = document.createElement('tr');
-        tr.innerHTML = '<td class="rk">' + (i + 1) + '</td>' +
-          '<td class="kn">' + L.esc(m.mentor) + '</td>' +
-          '<td class="r">' + fmt(m.chefs) + '</td>';
-        mt.appendChild(tr);
-      });
     }
   }
 
