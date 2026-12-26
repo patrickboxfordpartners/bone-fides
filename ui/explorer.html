@@ -312,6 +312,16 @@
                max-width: calc(100% - 24px); overflow: hidden; text-overflow: ellipsis; }
   /* The legend is the part readers actually need — never let it truncate.
      Desktop keeps the one-line pill; phones wrap to two lines. */
+  /* neighborhood focus picker over the map stage */
+  .hoodbar { position: absolute; top: 14px; left: 14px; z-index: 12; }
+  .hoodbar select { appearance: none; -webkit-appearance: none; font: 500 12px/1 'Fraunces', Georgia, serif;
+                    letter-spacing: .12em; text-transform: uppercase; color: var(--ink);
+                    background: rgba(23,19,16,.86); backdrop-filter: blur(8px);
+                    border: 1px solid var(--faint); border-radius: 999px;
+                    padding: 0 36px 0 16px; min-height: 38px; cursor: pointer; max-width: 78vw; }
+  .hoodbar select:hover, .hoodbar select:focus-visible { border-color: var(--accent); color: var(--accent); }
+  .hoodbar::after { content: '\25be'; position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+                    color: var(--dim); font-size: 11px; pointer-events: none; }
   .stagehint b { color: var(--accent); font-weight: 550; font-style: normal; }
   .stagehint b.g { color: var(--stargold); }
   @media (max-width: 900px) {
@@ -495,6 +505,7 @@
     body.mapview .rail > :not(.seg) { display: none; }
     body.mapview .seg { margin: 0; background: rgba(23,19,16,.85); backdrop-filter: blur(8px);
                         box-shadow: 0 4px 18px rgba(0,0,0,.4); }
+    body.mapview .hoodbar { top: 66px; }
   }
 
   /* ── touch targets ──
@@ -576,7 +587,11 @@
 
   <div class="stage">
     <div id="map" aria-label="Map of current kitchens"></div>
-    <div class="stagehint" id="stagehint">Every permitted food business in SF — <b>orange dot</b> = cited lineage, <b class="g">★</b> = Michelin starred</div>
+    <div class="hoodbar" id="hoodbar" hidden>
+      <label class="vh" for="hoodpick">Focus the map on a neighborhood</label>
+      <select id="hoodpick" aria-label="Focus the map on a neighborhood"></select>
+    </div>
+    <div class="stagehint" id="stagehint">Pick a neighborhood or zoom in — <b>orange</b> = lineage, <b class="g">★</b> = Michelin</div>
   </div>
 </div>
 

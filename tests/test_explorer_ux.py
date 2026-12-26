@@ -105,3 +105,12 @@ def test_a_late_suggestion_cannot_reopen_over_the_dossier():
     hide = re.search(r"function hideSugg\(\)\{(.*?)\}", HTML).group(1)
     assert "clearTimeout(sugTimer)" in hide and "sugSeq++" in hide
     assert "if(mine !== sugSeq) return;" in HTML
+
+
+def test_map_has_a_neighborhood_focus_picker():
+    """The map opens citywide with only the Michelin stars visible; a
+    neighborhood picker filters quiet dots and pins and fits its bounds."""
+    assert 'id="hoodpick"' in HTML and 'id="hoodbar"' in HTML
+    assert 'function applyHood(' in MAPJS and 'function syncQuiet(' in MAPJS
+    assert "hoodpick.addEventListener('change'" in MAPJS
+    assert "map.getZoom() >= 12.6 || m.v.michelin" in MAPJS

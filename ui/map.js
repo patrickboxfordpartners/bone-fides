@@ -190,9 +190,79 @@
         pin.addEventListener('keydown', ev => {
           if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); activate(); }
         });
-        new mapboxgl.Marker({ element: pin }).setLngLat([v.lng, v.lat]).addTo(map);
-        markers.push(v);
+        const marker = new mapboxgl.Marker({ element: pin }).setLngLat([v.lng, v.lat]).addTo(map);
+        markers.push({ v: v, marker: marker });
       });
+
+      // ── neighborhood focus ──────────────────────────────────────────
+      // The citywide map is 4,700 venues; on a phone that is a smear. A
+      // neighborhood picker filters quiet dots and pins to one hood and
+      // fits its bounds, and at city zoom the quiet dots stay hidden so
+      // only the 598 lineage/star pins remain until the reader zooms in.
+      const hoodpick = document.getElementById('hoodpick');
+      const hoodbar = document.getElementById('hoodbar');
+      const hoodCounts = {};
+      all.forEach(v => {
+        if (v.neighborhood) hoodCounts[v.neighborhood] = (hoodCounts[v.neighborhood] || 0) + 1;
+      });
+      let currentHood = 'all';
+      function inHood(v) { return currentHood === 'all' || v.neighborhood === currentHood; }
+      function syncQuiet() {
+        if (!map.getLayer('quiet-dots')) return;
+        const show = currentHood !== 'all' || map.getZoom() >= 13.2;
+        map.setLayoutProperty('quiet-dots', 'visibility', show ? 'visible' : 'none');
+      }
+      function syncMarkers() {
+        markers.forEach(m => {
+          const inH = inHood(m.v);
+          // at the citywide view keep only the Michelin stars; lineage pins
+          // appear as the reader zooms in or picks a neighborhood
+          const detail = currentHood !== 'all' || map.getZoom() >= 12.6 || m.v.michelin;
+          m.marker.getElement().style.display = (inH && detail) ? '' : 'none';
+        });
+      }
+      function syncAll() { syncQuiet(); syncMarkers(); }
+      function applyHood(hood) {
+        currentHood = hood || 'all';
+        if (map.getSource('quiet')) {
+          map.getSource('quiet').setData({ type: 'FeatureCollection',
+            features: quiet.filter(inHood).map(v => ({
+              type: 'Feature', geometry: { type: 'Point', coordinates: [v.lng, v.lat] },
+              properties: { name: v.name } })) });
+        }
+        syncAll();
+        if (currentHood === 'all') {
+          map.easeTo({ center: SF, zoom: 12.0, duration: REDUCE_MOTION ? 0 : 600 });
+          return;
+        }
+        const vs = all.filter(inHood);
+        if (!vs.length) return;
+        let w = Infinity, e = -Infinity, s = Infinity, n = -Infinity;
+        vs.forEach(v => {
+          w = Math.min(w, v.lng); e = Math.max(e, v.lng);
+          s = Math.min(s, v.lat); n = Math.max(n, v.lat);
+        });
+        map.fitBounds([[w, s], [e, n]], {
+          padding: 48, maxZoom: 15, duration: REDUCE_MOTION ? 0 : 600 });
+      }
+      if (hoodpick && hoodbar) {
+        const opts = Object.keys(hoodCounts).sort((a, b) =>
+          hoodCounts[b] - hoodCounts[a] || a.localeCompare(b));
+        const allOpt = document.createElement('option');
+        allOpt.value = 'all';
+        allOpt.textContent = 'All San Francisco · ' + all.length;
+        hoodpick.appendChild(allOpt);
+        opts.forEach(name => {
+          const o = document.createElement('option');
+          o.value = name;
+          o.textContent = name + ' · ' + hoodCounts[name];
+          hoodpick.appendChild(o);
+        });
+        hoodpick.addEventListener('change', () => applyHood(hoodpick.value));
+        hoodbar.hidden = false;
+      }
+      map.on('zoom', syncAll);
+      syncAll();
 
       window.__bfHighlight = name => {
         document.querySelectorAll('.pin.active').forEach(p => p.classList.remove('active'));

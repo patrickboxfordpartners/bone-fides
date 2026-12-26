@@ -8,6 +8,7 @@
 ## Changes by Category
 
 ### Features
+- feat: stagger the Three ways in cards on first scroll
 - feat: animate the hero tree in and light a hovered branch's path
 - feat: add the Bone Fides favicon and refresh og.png's domain
 - feat: Michelin map pins are prominent champagne stars, not dots
@@ -37,4 +38,3 @@
 - Regenerate the atlas changelog after the rebase
 - The share cards print the short domain, and every tag follows
 - Remove the recovery runtime files from tracking (ignore rules alone didn't) (#55)
-- Untrack the live run's runtime files (#54)
