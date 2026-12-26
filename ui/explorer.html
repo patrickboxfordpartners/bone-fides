@@ -125,6 +125,18 @@
   .sugg div { padding: 12px 18px; cursor: pointer; font-size: 15px; font-weight: 380; min-height: 44px;
               display: flex; align-items: center; }
   .sugg div + div { border-top: 1px solid var(--faint); }
+  .sugg .ss { color: var(--stargold); margin-left: 8px; letter-spacing: .06em; font-size: 12px; flex: none; }
+  .sugg .sh { margin-left: auto; padding-left: 12px; color: var(--dim); font-size: 12px; font-style: italic; flex: none; }
+  .searchmode { display: flex; gap: 4px; margin-top: 12px; border: 1px solid var(--faint); border-radius: 999px;
+                padding: 3px; width: max-content; max-width: 100%; }
+  .searchmode button { font: 500 11px/1 'Fraunces', Georgia, serif; letter-spacing: .14em; text-transform: uppercase;
+                       padding: 9px 14px; border: 0; border-radius: 999px; background: transparent;
+                       color: var(--dim); cursor: pointer; min-height: 36px; white-space: nowrap; }
+  .searchmode button:hover { color: var(--accent); }
+  .searchmode button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+  .searchmode button[aria-pressed="true"]:hover { color: var(--bg); }
+  .searchmode .st { color: var(--stargold); }
+  .searchmode button[aria-pressed="true"] .st { color: var(--bg); }
   .sugg div:hover, .sugg div[aria-selected="true"] { background: rgba(208,129,82,.14); color: var(--accent); }
   .chips { display: flex; gap: 4px 16px; flex-wrap: wrap; margin: 18px 0 34px; align-items: baseline; }
   .chips .lbl { font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--dim); margin-right: 4px; }
@@ -577,6 +589,10 @@
       <button class="go" type="submit">Trace</button>
       <div class="sugg" id="sugg" role="listbox" aria-label="Suggestions"></div>
     </form>
+    <div class="searchmode" role="group" aria-label="Search scope">
+      <button type="button" id="mode-stars" aria-pressed="true"><span class="st">★</span> Michelin</button>
+      <button type="button" id="mode-all" aria-pressed="false">All kitchens &amp; chefs</button>
+    </div>
     <div class="chips" id="chips"></div>
     <div class="chips watchtray" id="watchtray" hidden></div>
 
@@ -653,6 +669,59 @@ new MutationObserver(() => {
   else if(!CARD.querySelector('.loading')) document.body.classList.remove('has-dossier');
 }).observe(CARD, { childList: true });
 const SEEDS = ['Betelnut', 'Gitane', 'Cotogna', 'Outerlands', 'Finn Town', 'China Live', 'Maria Isabel'];
+const STAR_SEEDS = ['Benu', 'Quince', 'Californios', 'Lazy Bear', 'Kin Khao', 'San Ho Won'];
+let michelinOnly = false;
+let starRowsPromise = null;
+function starredRows(){
+  if(!starRowsPromise){
+    window.__bfVenuesPromise = window.__bfVenuesPromise ||
+      fetch('/api/venues').then(r => r.json());
+    starRowsPromise = window.__bfVenuesPromise.then(d => {
+      const by = new Map();
+      (d.venues || []).filter(v => v.michelin && typeof v.lat === 'number').forEach(v => {
+        const key = v.star_name || v.name;
+        if(!by.has(key)) by.set(key, v);
+      });
+      return [...by.entries()]
+        .sort((a, b) => a[0].localeCompare(b[0], 'en', { sensitivity: 'base' }))
+        .map(([star, v]) => ({
+          name: star, q: v.lineage_name || star, stars: v.stars || 1,
+          hood: v.neighborhood || '' }));
+    }).catch(() => []);
+  }
+  return starRowsPromise;
+}
+function starMatches(q){
+  const words = (q || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+  return starredRows().then(rows => {
+    if(!words.length) return [];
+    return rows.filter(r => {
+      const hay = [r.name, r.q, r.hood].join(' ').toLowerCase();
+      return words.every(w => hay.includes(w));
+    });
+  });
+}
+function drawSeeds(){
+  const seeds = michelinOnly ? STAR_SEEDS : SEEDS;
+  document.getElementById('chips').innerHTML =
+    '<span class="lbl">Start here</span>' +
+    seeds.map(s => `<button type="button" class="chip" data-pick="${esc(s)}">${esc(s)}</button>`).join('');
+}
+function setMode(on, silent){
+  michelinOnly = !!on;
+  document.getElementById('mode-stars').setAttribute('aria-pressed', String(michelinOnly));
+  document.getElementById('mode-all').setAttribute('aria-pressed', String(!michelinOnly));
+  Q.placeholder = michelinOnly
+    ? 'Search the Michelin-starred kitchens…'
+    : 'Try “Betelnut”, “Cotogna”, a chef’s name…';
+  drawSeeds();
+  hideSugg();
+  if(!silent){
+    const u = new URL(location);
+    u.searchParams.set('stars', michelinOnly ? '1' : '0');
+    history.replaceState(null, '', u);
+  }
+}
 
 function esc(s){ return (s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 /* Lineage is the one shared renderer (ui/lineage.js, loaded with defer):
@@ -877,7 +946,17 @@ let serverEra = null;
 let serverHood = null;
 let lastRunQ = null;
 async function run(opts){
-  const q = Q.value.trim(); if(!q){ Q.focus(); return; }
+  let q = Q.value.trim(); if(!q){ Q.focus(); return; }
+  if(michelinOnly){
+    const hits = await starMatches(q);
+    if(!hits.length){
+      CARD.innerHTML = '<div class="empty">No Michelin-starred kitchen matches “' + esc(q) +
+        '”. <button type="button" class="chip" data-action="mode-all">Search all kitchens &amp; chefs</button></div>';
+      return;
+    }
+    q = hits[0].q;
+    Q.value = q;
+  }
   CARD.dataset.mode = 'result';
   hideSugg();
   treeOn = false;  // a new query closes any open tree
@@ -1051,6 +1130,8 @@ document.addEventListener('click', e => {
   if(t){ e.preventDefault(); pick(t.getAttribute('data-pick')); return; }
   const a = e.target.closest('[data-action="retry"]');
   if(a){ run(); return; }
+  const m = e.target.closest('[data-action="mode-all"]');
+  if(m){ setMode(false); run(); return; }
   // role facet: re-render the kept dossier, filter is a view not a query —
   // unless a server-side role filter is active (roadmap 4.3): the payload
   // only holds rows the ES query passed, so a different bucket means a
@@ -1786,6 +1867,18 @@ Q.addEventListener('input', () => {
   if(v.length < 2){ hideSugg(); return; }
   const mine = ++sugSeq;
   sugTimer = setTimeout(async () => {
+    if(michelinOnly){
+      const hits = (await starMatches(v)).slice(0, 7);
+      if(mine !== sugSeq) return;
+      if(hits.length){
+        SUGG.innerHTML = hits.map((r,i) =>
+          `<div role="option" id="sg${i}" aria-selected="false" data-pick="${esc(r.q)}">` +
+          `${esc(r.name)}<span class="ss" aria-label="${r.stars} Michelin star${r.stars === 1 ? '' : 's'}">${'★'.repeat(r.stars)}</span>` +
+          (r.hood ? `<span class="sh">${esc(r.hood)}</span>` : '') + `</div>`).join('');
+        SUGG.style.display = 'block'; Q.setAttribute('aria-expanded','true'); sugIdx = -1;
+      } else hideSugg();
+      return;
+    }
     const r = await fetch('/api/suggest?q=' + encodeURIComponent(v));
     const d = await r.json();
     if(mine !== sugSeq) return;
@@ -1807,12 +1900,18 @@ Q.addEventListener('keydown', e => {
     sugIdx = (sugIdx + (e.key === 'ArrowDown' ? 1 : -1) + opts.length) % opts.length;
     opts.forEach((o,i) => o.setAttribute('aria-selected', i === sugIdx));
     Q.setAttribute('aria-activedescendant', opts[sugIdx].id);
-  } else if(e.key === 'Enter' && sugIdx >= 0){ e.preventDefault(); pick(opts[sugIdx].textContent); }
+  } else if(e.key === 'Enter' && sugIdx >= 0){ e.preventDefault(); pick(opts[sugIdx].getAttribute('data-pick') || opts[sugIdx].textContent); }
 });
 
-// ── seed chips ──
-document.getElementById('chips').innerHTML =
-  '<span class="lbl">Start here</span>' + SEEDS.map(s => `<button type="button" class="chip" data-pick="${esc(s)}">${esc(s)}</button>`).join('');
+// ── search scope: Michelin-starred (the default on a clean visit) or all ──
+document.getElementById('mode-stars').addEventListener('click', () => setMode(true));
+document.getElementById('mode-all').addEventListener('click', () => setMode(false));
+{
+  const u = new URL(location);
+  const stars = u.searchParams.get('stars');
+  const hasQ = !!u.searchParams.get('q');
+  setMode(stars === '1' || (stars === null && !hasQ), true);
+}
 
 /* ── watchlist (roadmap 2): "My kitchens", local-only bookmarks ──
    localStorage list of query strings, rendered as a chip tray under the

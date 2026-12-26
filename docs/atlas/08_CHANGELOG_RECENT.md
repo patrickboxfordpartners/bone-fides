@@ -8,6 +8,7 @@
 ## Changes by Category
 
 ### Features
+- feat: search inside the Michelin-starred roster
 - feat: neighborhood focus for the map and a calmer citywide view
 - feat: stagger the Three ways in cards on first scroll
 - feat: animate the hero tree in and light a hovered branch's path
@@ -37,4 +38,3 @@
 - Retire the last ES remnants; maintenance tools read the local corpus (#57)
 - Collapse duplicate move identities in the served corpus (#56)
 - Regenerate the atlas changelog after the rebase
-- The share cards print the short domain, and every tag follows

@@ -123,3 +123,13 @@ def test_michelin_roster_has_its_own_search():
     assert 'id="rosterempty"' in HTML
     assert 'function rowHTML(star, v)' in HTML
     assert "input.addEventListener('input', draw)" in HTML
+
+
+def test_main_search_has_a_michelin_only_scope():
+    """The main search defaults to the 26 Michelin-starred kitchens on a
+    clean visit (deep links with ?q= start in All), with a one-tap switch
+    to all kitchens and chefs."""
+    assert 'id="mode-stars"' in HTML and 'id="mode-all"' in HTML
+    assert 'function starredRows(' in HTML and 'function setMode(' in HTML
+    assert "setMode(stars === '1' || (stars === null && !hasQ), true)" in HTML
+    assert 'data-action="mode-all"' in HTML
