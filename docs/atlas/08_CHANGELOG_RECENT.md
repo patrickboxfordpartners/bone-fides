@@ -8,6 +8,7 @@
 ## Changes by Category
 
 ### Features
+- feat: animate the hero tree in and light a hovered branch's path
 - feat: add the Bone Fides favicon and refresh og.png's domain
 - feat: Michelin map pins are prominent champagne stars, not dots
 - feat: private tip IPs, shared rate limiter, CSP, and gate-sample tooling
@@ -37,4 +38,3 @@
 - The share cards print the short domain, and every tag follows
 - Remove the recovery runtime files from tracking (ignore rules alone didn't) (#55)
 - Untrack the live run's runtime files (#54)
-- Rebuild the graph from the local corpus, not the dead ES cluster (#53)

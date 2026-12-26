@@ -95,6 +95,13 @@ def test_numbers_contact_link():
     assert "sample export" not in _visible_text(html).lower()
 
 
+def test_landing_ways_cards_stagger_without_motion_by_default():
+    html = _page("landing.html")
+    assert "@keyframes way-in" in html
+    assert "ways-anim" in html and "IntersectionObserver" in html
+    assert "if (!grid || REDUCE || !('IntersectionObserver' in window)) return;" in html
+
+
 def test_landing_hero_tree_motion_has_a_reduced_path():
     """The hero tree draws in on load and a hovered branch lights its path;
     reduced motion skips the draw-in and shows the final state."""

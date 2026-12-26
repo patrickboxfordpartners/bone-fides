@@ -78,6 +78,8 @@ final state immediately.
   nodes fade in (`bf-ring-in` 0.35s), and the ring turns once every 240s
   (`bf-ring-spin`, paused on hover/focus). Triggered when the section scrolls
   into view via `IntersectionObserver`.
+- Landing "Three ways in": the three cards rise 10px and fade in once on
+  scroll (`way-in` 0.45s, 110ms stagger); skipped under reduced motion.
 - Numbers figure bars grow from zero (`grow` 0.8s ease-out, `scaleX`); skipped
   entirely under reduced motion.
 - Connect line: each cited step fades in in order (120ms stagger, capped at
