@@ -114,3 +114,12 @@ def test_map_has_a_neighborhood_focus_picker():
     assert 'function applyHood(' in MAPJS and 'function syncQuiet(' in MAPJS
     assert "hoodpick.addEventListener('change'" in MAPJS
     assert "map.getZoom() >= 12.6 || m.v.michelin" in MAPJS
+
+
+def test_michelin_roster_has_its_own_search():
+    """The Michelin roster can be filtered by kitchen name or neighborhood,
+    with a live count and an empty state."""
+    assert 'id="roster-q"' in HTML and 'id="roster-count-shown"' in HTML
+    assert 'id="rosterempty"' in HTML
+    assert 'function rowHTML(star, v)' in HTML
+    assert "input.addEventListener('input', draw)" in HTML

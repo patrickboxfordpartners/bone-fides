@@ -161,8 +161,17 @@
   .rosterhead .cnt { color: var(--stargold); font-weight: 600; }
   .rosterhead .tw { transition: transform .2s ease; }
   .roster.open .rosterhead .tw { transform: rotate(180deg); }
-  .rosterlist { display: none; padding-bottom: 8px; }
-  .roster.open .rosterlist { display: block; }
+  .rosterpanel { display: none; padding-bottom: 8px; }
+  .roster.open .rosterpanel { display: block; }
+  .rostersearch { display: flex; align-items: center; gap: 10px; padding: 4px 0 8px; }
+  .rostersearch input { flex: 1; min-width: 0; background: transparent; border: 0;
+                        border-bottom: 1px solid var(--faint); color: var(--ink);
+                        font: 400 15px 'Fraunces', Georgia, serif; padding: 8px 0; }
+  .rostersearch input::placeholder { color: var(--dim); font-style: italic; }
+  .rostersearch input:focus-visible { outline: none; border-bottom-color: var(--accent); }
+  .rostercount { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase;
+                 color: var(--dim); white-space: nowrap; flex: none; }
+  .rosterempty { font-size: 13px; font-style: italic; color: var(--dim); padding: 12px 0; }
   .rosterlist button { display: flex; width: 100%; align-items: baseline; justify-content: space-between;
                        gap: 12px; padding: 6px 0; background: none; border: 0; cursor: pointer;
                        color: var(--ink); font: 380 15.5px 'Fraunces', Georgia, serif;
@@ -577,7 +586,15 @@
         <span><span class="cnt" id="roster-count">★ …</span> Michelin-starred kitchens</span>
         <span class="tw" aria-hidden="true">▾</span>
       </button>
-      <div class="rosterlist" id="rosterlist" role="list"></div>
+      <div class="rosterpanel" id="rosterpanel">
+        <div class="rostersearch">
+          <label class="vh" for="roster-q">Search Michelin-starred kitchens</label>
+          <input id="roster-q" type="search" placeholder="Search starred kitchens or a neighborhood…" autocomplete="off" spellcheck="false">
+          <span class="rostercount" id="roster-count-shown" role="status" aria-live="polite"></span>
+        </div>
+        <div class="rosterlist" id="rosterlist" role="list"></div>
+        <p class="rosterempty" id="rosterempty" hidden>No starred kitchen matches that search.</p>
+      </div>
     </div>
 
     <div id="card" class="card" aria-live="polite" aria-busy="false">
@@ -1909,7 +1926,10 @@ renderWatchTray();
   // would replace its native button role for screen readers. The trace badge
   // renders on every row — visibility:hidden when not lineaged — so the
   // neighborhood column doesn't stagger.
-  list.innerHTML = rows.map(([star, v]) => {
+  const input = document.getElementById('roster-q');
+  const shown = document.getElementById('roster-count-shown');
+  const empty = document.getElementById('rosterempty');
+  function rowHTML(star, v) {
     const q = v.lineage_name || star;
     const n = v.stars || 1;
     return `<li role="listitem">` +
@@ -1919,11 +1939,27 @@ renderWatchTray();
       `<span class="st" aria-label="${n} Michelin star${n === 1 ? '' : 's'}">${'★'.repeat(n)}</span>` +
       `<span class="lg${v.lineaged ? '' : ' off'}"${v.lineaged ? ' title="This kitchen is in the lineage graph — click to trace it"' : ''}>trace</span>` +
       `<span class="nb">${esc(v.neighborhood || '')}</span></span></button></li>`;
-  }).join('');
-  // <li> defaults don't apply to buttons' flex layout — list keeps spacing
-  list.querySelectorAll('li').forEach(li => {
-    li.style.listStyle = 'none'; li.style.padding = '0'; li.style.margin = '0';
-  });
+  }
+  function draw() {
+    const needle = (input ? input.value : '').trim().toLowerCase();
+    const words = needle ? needle.split(/\s+/) : [];
+    const hits = words.length
+      ? rows.filter(([star, v]) => {
+          const hay = [star, v.name, v.lineage_name || '', v.neighborhood || '']
+            .join(' ').toLowerCase();
+          return words.every(w => hay.includes(w));
+        })
+      : rows;
+    list.innerHTML = hits.map(([star, v]) => rowHTML(star, v)).join('');
+    if (empty) empty.hidden = hits.length > 0;
+    if (shown) shown.textContent = needle ? hits.length + ' of ' + rows.length : '';
+    // <li> defaults don't apply to buttons' flex layout — list keeps spacing
+    list.querySelectorAll('li').forEach(li => {
+      li.style.listStyle = 'none'; li.style.padding = '0'; li.style.margin = '0';
+    });
+  }
+  if (input) input.addEventListener('input', draw);
+  draw();
 })();
 
 // ── map (always via /api/map.js: the server injects the token there, so it
